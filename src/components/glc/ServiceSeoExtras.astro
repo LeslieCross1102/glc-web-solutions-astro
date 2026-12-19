@@ -6,6 +6,24 @@ interface Props {
 }
 
 const { extras } = Astro.props;
+
+const recentWork = [
+	{
+		title: "Waggz Dog Walking",
+		href: "/website-design-for-dog-walkers/",
+		text: "Scaling a local service provider through GEO-targeted SEO and a mobile-first responsive design that prioritises customer trust.",
+	},
+	{
+		title: "Bliss Stairs Ltd",
+		href: "/website-design-for-staircase-specialists/",
+		text: "A photography-led website for Kent staircase craftsmen — Get a Quote, WhatsApp, FAQs and a clear path to the Chatham workshop.",
+	},
+	{
+		title: "Talis Heating Solutions",
+		href: "/website-design-for-plumbers/",
+		text: "A trust-first website for a Sunningdale plumber and gas engineer — mobile call paths, service clarity and local search foundations.",
+	},
+];
 ---
 
 <section class="glc-home-section glc-home-section--surface" id="glc-recent-work" aria-labelledby="glc-recent-work-title">
@@ -14,27 +32,22 @@ const { extras } = Astro.props;
 			<span class="glc-eyebrow glc-eyebrow--micro">Recent work</span>
 			<h2 class="glc-home-heading__title" id="glc-recent-work-title">Recent work</h2>
 			<div class="glc-home-heading__intro">
-				<p>Case studies will sit here once the write-ups are ready. Until then, the published examples are on the work page.</p>
+				<p>Published website projects, with the brief and the pages that do the work.</p>
 			</div>
 		</header>
-		<div class="glc-service-placeholders">
-			<article>
-				<h3>Case study 1</h3>
-				<!-- TODO GARETH: add a real case study title, client name if approved, and the result. Do not invent figures. -->
-				<p>TODO GARETH: short summary of the first case study, using only facts you can stand behind.</p>
-			</article>
-			<article>
-				<h3>Case study 2</h3>
-				<!-- TODO GARETH: add a real case study title, client name if approved, and the result. Do not invent figures. -->
-				<p>TODO GARETH: short summary of the second case study, using only facts you can stand behind.</p>
-			</article>
-			<article>
-				<h3>Case study 3</h3>
-				<!-- TODO GARETH: add a real case study title, client name if approved, and the result. Do not invent figures. -->
-				<p>TODO GARETH: short summary of the third case study, using only facts you can stand behind.</p>
-			</article>
+		<div class="glc-service-work">
+			{
+				recentWork.map((project) => (
+					<article>
+						<h3>
+							<a href={project.href}>{project.title}</a>
+						</h3>
+						<p>{project.text}</p>
+					</article>
+				))
+			}
 		</div>
-		<p><a href="/our-work/">See the published website case studies</a></p>
+		<p><a href="/our-work/">See all published website case studies</a></p>
 	</div>
 </section>
 
@@ -57,25 +70,28 @@ const { extras } = Astro.props;
 </section>
 
 <style is:global>
-	.glc-service-placeholders {
+	.glc-service-work {
 		display: grid;
 		gap: 1rem;
 		margin: 1.25rem 0;
 	}
 	@media (min-width: 800px) {
-		.glc-service-placeholders {
+		.glc-service-work {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 	}
-	.glc-service-placeholders article {
+	.glc-service-work article {
 		padding: 1rem 1.1rem;
-		border: 1px dashed #9bb5ae;
+		border: 1px solid #d5e0db;
 		border-radius: 8px;
 		background: #f7faf9;
 	}
-	.glc-service-placeholders h3 {
+	.glc-service-work h3 {
 		margin: 0 0 0.4rem;
 		font-size: 1.05rem;
+	}
+	.glc-service-work a {
+		color: #0f766e;
 	}
 	.glc-service-articles {
 		margin: 0;
