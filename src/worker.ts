@@ -1,5 +1,6 @@
 import handler, { createScheduledHandler, PluginBridge } from "@emdash-cms/cloudflare/worker";
 
+import { specialistList } from "./data/glc/trades/specialists";
 import manifest from "./rendered/manifest.json";
 import {
 	CANONICAL_HOST,
@@ -39,6 +40,16 @@ const WP_PATHS = new Map<string, string>([[HOME_SLUG, "/"]]);
 for (const [path, page] of Object.entries(manifest)) {
 	if (path !== "/" && (page.kind === "page" || page.kind === "post")) {
 		WP_PATHS.set(path.split("/").filter(Boolean).pop()!, path);
+	}
+}
+/** Specialist trade pages are published at /services/<slug>/, matching the existing trade landings. */
+const SPECIALIST_PATHS = new Map<string, string>();
+for (const trade of specialistList) {
+	const canonical = `/services/${trade.slugs[0]}/`;
+	WP_PATHS.set(trade.slugs[0]!, canonical);
+	for (const slug of trade.slugs) {
+		SPECIALIST_PATHS.set(`/${slug}`, canonical);
+		SPECIALIST_PATHS.set(`/${slug}/`, canonical);
 	}
 }
 /** The blog, category and tag listings show every post on one page, so WordPress's page 2+ URLs go to page 1. */
@@ -112,10 +123,18 @@ function withCachePolicy(response: Response): Response {
 }
 
 function canonicalPath(pathname: string): string {
+	const specialist = SPECIALIST_PATHS.get(pathname) ?? SPECIALIST_PATHS.get(withTrailingSlash(pathname));
+	if (specialist) return specialist;
+
 	const posts = pathname.match(POSTS_PREFIX)?.[1];
-	if (posts) return `/${posts}/`;
+	if (posts) {
+		return SPECIALIST_PATHS.get(`/${posts}/`) ?? `/${posts}/`;
+	}
 	const pages = pathname.match(PAGES_PREFIX)?.[1];
-	if (pages) return pages === HOME_SLUG ? "/" : `/${pages}/`;
+	if (pages) {
+		if (pages === HOME_SLUG) return "/";
+		return SPECIALIST_PATHS.get(`/${pages}/`) ?? `/${pages}/`;
+	}
 
 	const listing = pathname.match(PAGED_LISTING)?.[1];
 	if (listing) return `/${listing}/`;

@@ -18,7 +18,7 @@ const { key, fullService: block } = trade;
 		aria-labelledby={`glc-${key}-service-title`}
 	>
 		<div class="glc-container">
-			<div class={`glc-case-brief glc-case-brief--with-media glc-${key}-service`}>
+			<div class={`glc-case-brief glc-case-brief--with-media glc-${key}-service glc-trade-service`}>
 				<div class="glc-case-brief__content">
 					<header class="glc-home-heading">
 						{block.eyebrow && <span class="glc-eyebrow glc-eyebrow--micro">{block.eyebrow}</span>}
@@ -44,7 +44,7 @@ const { key, fullService: block } = trade;
 					)}
 				</div>
 
-				<div class={`glc-${key}-service__device`} aria-hidden="true">
+				<div class={`glc-${key}-service__device glc-trade-service__device`} aria-hidden="true">
 					<Device trade={trade} device="phone" screen={block.screen} />
 				</div>
 			</div>

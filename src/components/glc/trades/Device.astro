@@ -4,6 +4,7 @@ import type { TradeData } from "../../../data/glc/trades/types";
 import ElectriciansEmergency from "./electricians/MockupEmergency.astro";
 import ElectriciansHome from "./electricians/MockupHome.astro";
 import ElectriciansQuote from "./electricians/MockupQuote.astro";
+import GenericMockup from "./generic/Mockup.astro";
 import LandscapersEstimator from "./landscapers/MockupEstimator.astro";
 import LandscapersGallery from "./landscapers/MockupGallery.astro";
 import LandscapersHome from "./landscapers/MockupHome.astro";
@@ -28,7 +29,8 @@ const mockups = {
 	landscapers: { home: LandscapersHome, gallery: LandscapersGallery, estimator: LandscapersEstimator },
 } as const;
 
-const Mockup = (mockups[trade.key] as Record<string, typeof ElectriciansHome>)[screen];
+const custom = mockups[trade.key as keyof typeof mockups] as Record<string, typeof ElectriciansHome> | undefined;
+const Mockup = custom?.[screen];
 const classes = ["glc-device", `glc-device--${device}`, trade.deviceClass, extraClass].filter(Boolean).join(" ");
 ---
 
@@ -45,6 +47,6 @@ const classes = ["glc-device", `glc-device--${device}`, trade.deviceClass, extra
 	)}
 
 	<div class="glc-device__screen">
-		<Mockup device={device} />
+		{Mockup ? <Mockup device={device} /> : <GenericMockup trade={trade} device={device} screen={screen} />}
 	</div>
 </div>

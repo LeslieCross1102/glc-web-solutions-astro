@@ -17,7 +17,7 @@ const { key, areas } = trade;
 		aria-labelledby={`glc-${key}-areas-title`}
 	>
 		<div class="glc-container">
-			<div class={`glc-${key}-areas`}>
+			<div class={`glc-${key}-areas glc-trade-areas`}>
 				<header class="glc-home-heading">
 					{areas.eyebrow && <span class="glc-eyebrow glc-eyebrow--micro">{areas.eyebrow}</span>}
 
@@ -31,7 +31,7 @@ const { key, areas } = trade;
 				</header>
 
 				{areas.places.length > 0 && (
-					<ul class={`glc-${key}-areas__list`}>
+					<ul class={`glc-${key}-areas__list glc-trade-areas__list`}>
 						{areas.places.map((place) => (
 							<li>
 								<span class="material-symbols-outlined" aria-hidden="true">location_on</span>

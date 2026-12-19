@@ -1,0 +1,116 @@
+---
+/** Data-driven device screen for specialist trade pages. Reuses the electrician mockup classes. */
+import type { TradeData } from "../../../../data/glc/trades/types";
+
+interface Props {
+	trade: TradeData;
+	device: "laptop" | "phone";
+	screen: string;
+}
+
+const { trade, device, screen } = Astro.props;
+const mock = trade.mockups;
+const mod = device === "phone" ? " glc-vm--phone" : "";
+const screenClass = screen === "action" ? " glc-vm--emergency" : screen === "quote" ? " glc-vm--quote" : " glc-vm--home";
+---
+
+{
+	mock && (
+		<div class={`glc-vm glc-vm--generic${screenClass}${mod}`} style={`--glc-vm-blue:${mock.accent}`}>
+			<header class="glc-vm__nav">
+				<span class="glc-vm__brand">
+					<span class="glc-vm__bolt" />
+					{mock.brand}
+				</span>
+				<nav class="glc-vm__links">
+					{mock.nav.map((item) => (
+						<span>{item}</span>
+					))}
+				</nav>
+				<span class="glc-vm__nav-cta">{screen === "action" ? mock.action.cta : mock.navCta}</span>
+			</header>
+
+			{screen === "home" && (
+				<>
+					<div class="glc-vm__hero">
+						<div class="glc-vm__copy">
+							<span class="glc-vm__pill">{mock.home.pill}</span>
+							<p class="glc-vm__headline">{mock.home.headline}</p>
+							<p class="glc-vm__lede">{mock.home.lede}</p>
+							<div class="glc-vm__actions">
+								<span class="glc-vm__btn glc-vm__btn--primary">{mock.home.primary}</span>
+								<span class="glc-vm__btn glc-vm__btn--warn">{mock.home.secondary}</span>
+							</div>
+						</div>
+					</div>
+					<div class="glc-vm__trust">
+						{mock.home.trust.map((item) => (
+							<span>{item}</span>
+						))}
+					</div>
+					<div class="glc-vm__cards">
+						{mock.home.cards.map((card) => (
+							<article class={card.urgent ? "glc-vm__cards-urgent" : undefined}>
+								<strong>{card.title}</strong>
+								<span>{card.text}</span>
+							</article>
+						))}
+					</div>
+				</>
+			)}
+
+			{screen === "action" && (
+				<>
+					<div class="glc-vm__centre">
+						<span class="glc-vm__alert">{mock.action.alert}</span>
+						<p class="glc-vm__headline">{mock.action.headline}</p>
+						<p class="glc-vm__lede">{mock.action.lede}</p>
+						<span class="glc-vm__btn glc-vm__btn--primary glc-vm__btn--wide">{mock.action.cta}</span>
+					</div>
+					<div class="glc-vm__faults">
+						{mock.action.items.map((item) => (
+							<article>
+								<span class="glc-vm__fault-ico">{item.icon}</span>
+								<strong>{item.title}</strong>
+								<span>{item.text}</span>
+							</article>
+						))}
+					</div>
+				</>
+			)}
+
+			{screen === "quote" && (
+				<div class="glc-vm__quote">
+					<div class="glc-vm__quote-main">
+						<p class="glc-vm__headline">{mock.quote.headline}</p>
+						<p class="glc-vm__lede">{mock.quote.lede}</p>
+						<div class="glc-vm__steps">
+							{mock.quote.steps.map((step, index) => (
+								<span class={index === 0 ? "is-active" : undefined}>{step}</span>
+							))}
+						</div>
+						<div class="glc-vm__quote-types">
+							{mock.quote.types.map((type, index) => (
+								<article class={index === 0 ? "is-active" : undefined}>
+									<strong>{type.title}</strong>
+									<span>{type.text}</span>
+								</article>
+							))}
+						</div>
+						<div class="glc-vm__fields">
+							{mock.quote.fields.map((field) => (
+								<span>{field}</span>
+							))}
+						</div>
+						<span class="glc-vm__btn glc-vm__btn--primary">{mock.quote.cta}</span>
+					</div>
+					<aside class="glc-vm__quote-side">
+						<strong>{mock.quote.sideTitle}</strong>
+						<p>{mock.quote.sideText}</p>
+						<span class="glc-vm__btn glc-vm__btn--warn">{mock.quote.sideCta}</span>
+					</aside>
+				</div>
+			)}
+		</div>
+	)
+}

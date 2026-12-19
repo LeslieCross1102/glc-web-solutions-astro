@@ -1,5 +1,6 @@
 import locationGroups from "../../generated/footer-locations.json";
 import { trailingSlash } from "../../rendered";
+import { specialistBySlug } from "./trades/specialists";
 
 /** Services offered on every location page, with the page that describes each one. */
 const SERVICES = [
@@ -113,7 +114,33 @@ function townServices(origin: string, path: string) {
 	}));
 }
 
+function specialistService(origin: string, path: string) {
+	const leaf = trailingSlash(path).split("/").filter(Boolean).pop();
+	const trade = leaf ? specialistBySlug(leaf) : undefined;
+	if (!trade) return [];
+	const pageUrl = `${origin}/services/${trade.slugs[0]}/`;
+	return [
+		{
+			"@type": "Service",
+			"@id": `${pageUrl}#service`,
+			name: trade.hero.titleLead,
+			serviceType: "Website design and development",
+			url: pageUrl,
+			provider: { "@id": `${origin}/#organization` },
+			areaServed: [
+				{ "@type": "AdministrativeArea", name: "London" },
+				{ "@type": "AdministrativeArea", name: "Kent" },
+				{ "@type": "AdministrativeArea", name: "South East England" },
+			],
+			description: trade.hero.lead,
+		},
+	];
+}
+
 /** JSON-LD graph for every page: the business, plus the four services on town pages. */
 export function businessJsonLd(origin: string, path: string) {
-	return { "@context": "https://schema.org", "@graph": [organization(origin), ...townServices(origin, path)] };
+	return {
+		"@context": "https://schema.org",
+		"@graph": [organization(origin), ...townServices(origin, path), ...specialistService(origin, path)],
+	};
 }

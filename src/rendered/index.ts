@@ -10,7 +10,7 @@ export interface RenderedPage {
 	description?: string;
 	bodyClass: string[];
 	sections: boolean;
-	trade: "electricians" | "pubs" | "landscapers" | null;
+	trade: "electricians" | "pubs" | "landscapers" | "trade" | null;
 }
 
 const pages = manifest as Record<string, RenderedPage>;

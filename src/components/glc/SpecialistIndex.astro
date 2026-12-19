@@ -1,0 +1,69 @@
+---
+import { specialistList } from "../../data/glc/trades/specialists";
+
+const labels: Record<string, string> = {
+	roofers: "Roofers",
+	builders: "Builders",
+	carpenters: "Carpenters and joiners",
+	painters: "Painters and decorators",
+	locksmiths: "Locksmiths",
+	"pest-control": "Pest control",
+	cleaners: "Cleaning companies",
+	"window-cleaners": "Window cleaners",
+	removals: "Removal companies",
+	"heating-engineers": "Heating engineers",
+	"kitchen-fitters": "Kitchen fitters",
+	"bathroom-fitters": "Bathroom fitters",
+	"tree-surgeons": "Tree surgeons",
+	driveways: "Driveway contractors",
+	solar: "Solar installers",
+	dentists: "Dentists",
+	physiotherapists: "Physiotherapists",
+	"hair-salons": "Hair salons",
+	"beauty-salons": "Beauty salons",
+	restaurants: "Restaurants",
+	accountants: "Accountants",
+	solicitors: "Solicitors",
+	"driving-instructors": "Driving instructors",
+	"estate-agents": "Estate agents",
+	"dog-groomers": "Dog groomers",
+};
+---
+
+<section class="glc-home-section glc-home-section--surface" id="glc-specialist-websites" aria-labelledby="glc-specialist-websites-title">
+	<div class="glc-container">
+		<header class="glc-home-heading">
+			<span class="glc-eyebrow glc-eyebrow--micro">Specialist websites</span>
+			<h2 class="glc-home-heading__title" id="glc-specialist-websites-title">Website design for specialist businesses</h2>
+			<div class="glc-home-heading__intro">
+				<p>Trade and local-business pages for firms that need a site built around how their customers actually enquire.</p>
+			</div>
+		</header>
+		<ul class="glc-specialist-index">
+			<li><a href="/services/website-design-for-electricians/">Electricians</a></li>
+			<li><a href="/services/website-design-for-pubs/">Pubs</a></li>
+			<li><a href="/services/website-design-for-landscape-gardeners/">Landscape gardeners</a></li>
+			{
+				specialistList.map((trade) => (
+					<li>
+						<a href={`/services/${trade.slugs[0]}/`}>{labels[trade.key] ?? trade.key}</a>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.glc-specialist-index {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+		gap: 0.65rem 1rem;
+		margin: 1.25rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	.glc-specialist-index a {
+		color: inherit;
+	}
+</style>

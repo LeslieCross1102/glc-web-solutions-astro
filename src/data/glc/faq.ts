@@ -1,3 +1,5 @@
+import { specialistFaq, specialistList } from "./trades/specialists";
+
 export interface FaqItem {
 	q: string;
 	a: string;
@@ -618,3 +620,7 @@ export const faqSections: Record<string, FaqSection> = {
 		]
 	}
 };
+
+for (const trade of specialistList) {
+	faqSections[trade.key] = specialistFaq(trade);
+}

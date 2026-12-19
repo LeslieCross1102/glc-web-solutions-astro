@@ -1,0 +1,86 @@
+---
+import PriceCard from "../shared/PriceCard.astro";
+import type { TradeIntro } from "../../../data/glc/trades/types";
+
+interface Props {
+	intro: TradeIntro;
+}
+
+const { intro } = Astro.props;
+
+const tiers = [
+	{
+		id: "professional-basic",
+		eyebrow: "Entry package",
+		title: "Professional Basic",
+		price: "£445",
+		period: "one-off",
+		lead: "A sharp, professional site for sole traders getting online properly.",
+		features: [
+			"Up to 5 pages",
+			"Mobile-responsive design",
+			"Contact form",
+			"Basic on-page SEO setup",
+			"SSL, daily backups and a test server",
+			"Search Console and Analytics",
+		],
+		cta: { url: "/costs/", label: "See what is included" },
+	},
+	{
+		id: "enterprise-plus",
+		eyebrow: "Most chosen",
+		title: "Enterprise Plus",
+		price: "£995",
+		period: "one-off",
+		lead: "The full brochure build for a business that needs more pages, tracking and a custom design system.",
+		features: [
+			"Up to 10 pages",
+			"Custom design system",
+			"Blog",
+			"Tag Manager",
+			"Two revision rounds",
+			"30 days of support",
+		],
+		featured: true,
+		cta: { url: "/costs/", label: "See what is included" },
+	},
+	{
+		id: "commerce-enterprise",
+		eyebrow: "Bookings and tools",
+		title: "Commerce Enterprise",
+		price: "£3,495",
+		period: "one-off",
+		lead: "For sites that need booking, quote or commerce tools, plus integrations.",
+		features: [
+			"Up to 20 pages",
+			"Booking, quote or commerce tools",
+			"Integrations",
+			"GEO readiness",
+			"60 days of support",
+		],
+		cta: { url: "/costs/", label: "See what is included" },
+	},
+];
+---
+
+<section class="glc-home-section glc-home-section--surface" id="glc-design-pricing" aria-labelledby="glc-design-pricing-title">
+	<div class="glc-container">
+		<header class="glc-home-heading glc-home-heading--center">
+			{intro.eyebrow && <span class="glc-eyebrow glc-eyebrow--micro">{intro.eyebrow}</span>}
+			<h2 class="glc-home-heading__title" id="glc-design-pricing-title">{intro.title}</h2>
+			{
+				intro.lead && (
+					<div class="glc-home-heading__intro">
+						<p>{intro.lead}</p>
+					</div>
+				)
+			}
+		</header>
+		<div class="glc-price-grid">
+			{tiers.map((tier) => <PriceCard tier={tier} />)}
+		</div>
+		<p class="glc-home-heading__intro">
+			<a href="/costs/">Full package details, including the optional managed service, are on the costs page.</a>
+		</p>
+	</div>
+</section>

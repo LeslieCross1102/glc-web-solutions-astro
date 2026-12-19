@@ -1,5 +1,51 @@
-export type TradeKey = "electricians" | "pubs" | "landscapers";
+export type TradeKey = string;
 export type TradeDevice = "laptop" | "phone";
+
+export interface TradeMockCard {
+	title: string;
+	text: string;
+	urgent?: boolean;
+}
+
+export interface TradeMockItem {
+	icon: string;
+	title: string;
+	text: string;
+}
+
+export interface TradeMockups {
+	brand: string;
+	accent: string;
+	nav: string[];
+	navCta: string;
+	home: {
+		pill: string;
+		headline: string;
+		lede: string;
+		primary: string;
+		secondary: string;
+		trust: string[];
+		cards: TradeMockCard[];
+	};
+	action: {
+		alert: string;
+		headline: string;
+		lede: string;
+		cta: string;
+		items: TradeMockItem[];
+	};
+	quote: {
+		headline: string;
+		lede: string;
+		steps: string[];
+		types: TradeMockCard[];
+		fields: string[];
+		cta: string;
+		sideTitle: string;
+		sideText: string;
+		sideCta: string;
+	};
+}
 
 export interface TradeIntro {
 	eyebrow: string;
@@ -71,4 +117,6 @@ export interface TradeData {
 		offerUrl: string;
 		formLead: string;
 	};
+	/** Data-driven device mockups for specialist pages that do not ship custom screen components. */
+	mockups?: TradeMockups;
 }

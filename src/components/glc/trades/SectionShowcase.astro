@@ -30,20 +30,20 @@ const { key, showcase: items, showcasePhones: phones, showcaseIntro: intro } = t
 				)}
 			</header>
 
-			<div class={`glc-${key}-gallery`}>
+			<div class={`glc-${key}-gallery glc-trade-gallery`}>
 				{items.map((item) => (
-					<figure class={`glc-${key}-gallery__item glc-${key}-gallery__item--${item.layout}`}>
-						<div class={`glc-${key}-gallery__stage`}>
-							<div class={`glc-${key}-gallery__frame`}>
+					<figure class={`glc-${key}-gallery__item glc-trade-gallery__item glc-${key}-gallery__item--${item.layout} glc-trade-gallery__item--${item.layout}`}>
+						<div class={`glc-${key}-gallery__stage glc-trade-gallery__stage`}>
+							<div class={`glc-${key}-gallery__frame glc-trade-gallery__frame`}>
 								<Device trade={trade} device={item.device} screen={item.screen} />
 							</div>
 							{item.layout === "feature" && (
-								<div class={`glc-${key}-gallery__phone`}>
+								<div class={`glc-${key}-gallery__phone glc-trade-gallery__phone`}>
 									<Device trade={trade} device="phone" screen={item.screen} />
 								</div>
 							)}
 						</div>
-						<figcaption class={`glc-${key}-gallery__caption`}>
+						<figcaption class={`glc-${key}-gallery__caption glc-trade-gallery__caption`}>
 							{item.title && <strong>{item.title}</strong>}
 							{item.caption && <span>{item.caption}</span>}
 						</figcaption>
@@ -52,10 +52,10 @@ const { key, showcase: items, showcasePhones: phones, showcaseIntro: intro } = t
 			</div>
 
 			{phones.length > 0 && (
-				<div class={`glc-${key}-phones`}>
-					<p class={`glc-eyebrow glc-eyebrow--micro glc-${key}-phones__label`}>The same journeys on a phone</p>
+				<div class={`glc-${key}-phones glc-trade-phones`}>
+					<p class={`glc-eyebrow glc-eyebrow--micro glc-${key}-phones__label glc-trade-phones__label`}>The same journeys on a phone</p>
 					{phones.map((phone) => (
-						<figure class={`glc-${key}-phones__item`}>
+						<figure class={`glc-${key}-phones__item glc-trade-phones__item`}>
 							<Device trade={trade} device="phone" screen={phone.screen} />
 							<figcaption>
 								{phone.title && <strong>{phone.title}</strong>}

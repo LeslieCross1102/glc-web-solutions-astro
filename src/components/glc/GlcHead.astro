@@ -12,7 +12,7 @@ interface Props {
 	renderedKey?: string | null;
 	/** Section layouts (home, location, service, about…) share home.css */
 	sections?: boolean;
-	trade?: "electricians" | "pubs" | "landscapers";
+	trade?: "electricians" | "pubs" | "landscapers" | "trade";
 }
 
 const { renderedKey, sections = true, trade } = Astro.props;

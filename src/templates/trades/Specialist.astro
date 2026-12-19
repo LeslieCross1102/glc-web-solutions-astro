@@ -1,0 +1,11 @@
+---
+import { tradeBySlug } from "../../data/glc/trades";
+import type { TemplateProps } from "../types";
+import TradeLanding from "./TradeLanding.astro";
+
+type Props = TemplateProps;
+
+const trade = tradeBySlug(Astro.props.slug);
+---
+
+{trade && <TradeLanding {...Astro.props} trade={trade} />}

@@ -16,8 +16,9 @@ const hasWhatsapp = hero.showWhatsapp && Boolean(whatsappNumber);
 const heroClass = [
 	"glc-home-hero glc-case-study-hero",
 	`glc-${key}-hero`,
+	"glc-trade-hero",
 	hasWhatsapp ? "glc-home-hero--has-strap" : "",
-	hero.character.src ? `glc-${key}-hero--has-character` : "",
+	hero.character.src ? `glc-${key}-hero--has-character glc-trade-hero--has-character` : "",
 ]
 	.filter(Boolean)
 	.join(" ");
@@ -30,7 +31,7 @@ const heroClass = [
 
 			<h1 class="glc-home-hero__title">
 				{hero.titleLead}
-				{hero.titleAccent && <em>{hero.titleAccent}</em>}
+				{hero.titleAccent && <> <em>{hero.titleAccent}</em></>}
 			</h1>
 
 			{hero.lead && <p class="glc-home-hero__lead">{hero.lead}</p>}
@@ -52,17 +53,17 @@ const heroClass = [
 			</div>
 		</div>
 
-		<div class={`glc-${key}-hero__stage`} aria-hidden="true">
-			<div class={`glc-${key}-hero__devices`}>
-				<div class={`glc-${key}-hero__laptop`}>
+		<div class={`glc-${key}-hero__stage glc-trade-hero__stage`} aria-hidden="true">
+			<div class={`glc-${key}-hero__devices glc-trade-hero__devices`}>
+				<div class={`glc-${key}-hero__laptop glc-trade-hero__laptop`}>
 					<Device trade={trade} device="laptop" screen="home" />
 				</div>
-				<div class={`glc-${key}-hero__phone`}>
+				<div class={`glc-${key}-hero__phone glc-trade-hero__phone`}>
 					<Device trade={trade} device="phone" screen="home" />
 				</div>
 			</div>
 			{hero.character.src && (
-				<figure class={`glc-${key}-hero__character`}>
+				<figure class={`glc-${key}-hero__character glc-trade-hero__character`}>
 					<img
 						src={hero.character.src}
 						alt=""

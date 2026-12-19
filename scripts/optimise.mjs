@@ -406,7 +406,7 @@ function cssSources({ sections, trade, reviews }) {
 		"public/glc/assets/css/components.css",
 		"public/glc/assets/css/astra-integration.css",
 		...(sections ? ["public/glc/assets/css/home.css"] : []),
-		...(trade ? [`public/glc/assets/css/${trade}.css`] : []),
+		...(trade ? [`public/glc/assets/css/${trade === "trade" ? "trade" : trade}.css`] : []),
 		"public/glc/style.css",
 		...wpStyles.after.map((p) => `public${p}`),
 		...(reviews ? ["public/glc/uploads/trustindex-google-widget.css", "public/glc/trustindex-static.css"] : []),
@@ -525,7 +525,7 @@ async function buildCss(pages) {
 		posts,
 	];
 	await fs.mkdir(path.join(BUILD_DIR, "css"), { recursive: true });
-	for (const trade of [null, "electricians", "pubs", "landscapers"]) {
+	for (const trade of [null, "electricians", "pubs", "landscapers", "trade"]) {
 		for (const sections of trade ? [true] : [true, false]) {
 			const name = `${sections ? "sections" : "plain"}-${trade ?? "none"}`;
 			const out = await purgeAndMinify(await bundleCss({ sections, trade, reviews: true }), everything, name);

@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 
 import { businessAddressText } from "../data/glc/business";
+import { specialistList } from "../data/glc/trades/specialists";
 
 /**
  * llms.txt (https://llmstxt.org) — a short map of the business for answer engines.
@@ -22,6 +23,10 @@ ${page("/website-design-and-development/", "Website design and development", "Be
 ${page("/seo-and-geo-services/", "SEO and GEO", "Visibility on Google and in AI answers. Practical changes, walked through one to one.")}
 ${page("/digital-paid-marketing/", "Google and Meta paid ads", "Setup and management when a business needs enquiries faster.")}
 ${page("/digital-consultancy/", "Digital and AI consultancy", "One conversation and a clear next step, including practical AI.")}
+${page("/services/website-design-for-electricians/", "Website design for electricians", "Trade landing for electrician websites.")}
+${page("/services/website-design-for-pubs/", "Website design for pubs", "Trade landing for pub websites.")}
+${page("/services/website-design-for-landscape-gardeners/", "Website design for landscape gardeners", "Trade landing for landscaper websites.")}
+${specialistList.map((trade) => page(`/services/${trade.slugs[0]}/`, trade.hero.titleLead, trade.hero.lead)).join("\n")}
 
 ## Company
 

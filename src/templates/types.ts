@@ -14,7 +14,7 @@ export interface GlcTemplate {
 	component: AstroComponentFactory;
 	/** glc-* body classes the live WordPress page carries (the CSS keys off some of them) */
 	bodyClass?: string[];
-	trade?: "electricians" | "pubs" | "landscapers";
+	trade?: "electricians" | "pubs" | "landscapers" | "trade";
 	/** Use this template instead of the page body rendered from WordPress (set once the port is verified). */
 	replaceRendered?: boolean;
 }

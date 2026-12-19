@@ -1,5 +1,6 @@
 ---
 import type { ServiceExtras } from "../../data/glc/service-extras";
+import { portfolio } from "../../data/glc/trades/shared";
 
 interface Props {
 	extras: ServiceExtras;
@@ -8,22 +9,13 @@ interface Props {
 const { extras } = Astro.props;
 
 const recentWork = [
-	{
-		title: "Waggz Dog Walking",
-		href: "/website-design-for-dog-walkers/",
-		text: "Scaling a local service provider through GEO-targeted SEO and a mobile-first responsive design that prioritises customer trust.",
-	},
-	{
-		title: "Bliss Stairs Ltd",
-		href: "/website-design-for-staircase-specialists/",
-		text: "A photography-led website for Kent staircase craftsmen — Get a Quote, WhatsApp, FAQs and a clear path to the Chatham workshop.",
-	},
-	{
-		title: "Talis Heating Solutions",
-		href: "/website-design-for-plumbers/",
-		text: "A trust-first website for a Sunningdale plumber and gas engineer — mobile call paths, service clarity and local search foundations.",
-	},
-];
+	"/website-design-for-dog-walkers/",
+	"/website-design-for-staircase-specialists/",
+	"/website-design-for-plumbers/",
+].flatMap((href) => {
+	const project = portfolio.find((item) => item.url === href);
+	return project ? [project] : [];
+});
 ---
 
 <section class="glc-home-section glc-home-section--surface" id="glc-recent-work" aria-labelledby="glc-recent-work-title">
@@ -39,8 +31,18 @@ const recentWork = [
 			{
 				recentWork.map((project) => (
 					<article>
+						<a class="glc-service-work__media" href={project.url} aria-label={`${project.title} website`}>
+							<img
+								src={project.image.src}
+								alt={project.image.alt}
+								width={project.image.width}
+								height={project.image.height}
+								loading="lazy"
+								decoding="async"
+							/>
+						</a>
 						<h3>
-							<a href={project.href}>{project.title}</a>
+							<a href={project.url}>{project.title}</a>
 						</h3>
 						<p>{project.text}</p>
 					</article>
@@ -81,14 +83,38 @@ const recentWork = [
 		}
 	}
 	.glc-service-work article {
-		padding: 1rem 1.1rem;
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
 		border: 1px solid #d5e0db;
 		border-radius: 8px;
 		background: #f7faf9;
 	}
+	.glc-service-work__media {
+		display: block;
+		aspect-ratio: 16 / 10;
+		background: #eef3f1;
+	}
+	.glc-service-work__media img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+		object-position: center;
+	}
+	.glc-service-work h3,
+	.glc-service-work p {
+		margin-left: 1.1rem;
+		margin-right: 1.1rem;
+	}
 	.glc-service-work h3 {
-		margin: 0 0 0.4rem;
+		margin-top: 0.9rem;
+		margin-bottom: 0.4rem;
 		font-size: 1.05rem;
+	}
+	.glc-service-work p {
+		margin-top: 0;
+		margin-bottom: 1rem;
 	}
 	.glc-service-work a {
 		color: #0f766e;

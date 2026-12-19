@@ -16,6 +16,7 @@ import { cachePublicPage } from "../../utils/page-cache";
 import { publicOrigin } from "../../utils/canonical";
 import { serviceExtrasFor } from "../../data/glc/service-extras";
 import ServiceSeoExtras from "../../components/glc/ServiceSeoExtras.astro";
+import SpecialistIndex from "../../components/glc/SpecialistIndex.astro";
 
 const slug = decodeSlug(Astro.params.slug);
 
@@ -70,6 +71,7 @@ const noIndex = slug === "glc-location-page-blocks" || Boolean(seo.robots?.inclu
 		<>
 			<RenderedBody page={renderedPage} />
 			{extras && <ServiceSeoExtras extras={extras} />}
+			{slug === "services" && <SpecialistIndex />}
 		</>
 	) : (
 	<article class="page-article">

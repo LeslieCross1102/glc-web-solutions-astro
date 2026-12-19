@@ -10,8 +10,8 @@ import SectionShowcase from "../../components/glc/trades/SectionShowcase.astro";
 import SectionStudies from "../../components/glc/trades/SectionStudies.astro";
 import type { TradeData } from "../../data/glc/trades/types";
 import SectionFaq from "../../components/glc/shared/SectionFaq.astro";
+import SectionPricing from "../../components/glc/trades/SectionPricing.astro";
 import type { TemplateProps } from "../types";
-// import SectionPricing from "../../components/glc/services/website-design/SectionPricing.astro";
 
 interface Props extends TemplateProps {
 	trade: TradeData;
@@ -25,7 +25,7 @@ const { trade } = Astro.props;
 <SectionFeatures trade={trade} />
 <SectionShowcase trade={trade} />
 <SectionProcess trade={trade} />
-{/* <SectionPricing intro={trade.pricingIntro} /> */}
+<SectionPricing intro={trade.pricingIntro} />
 <SectionAreas trade={trade} />
 <SectionStudies trade={trade} />
 <SectionFaq context={trade.key} />
