@@ -6,8 +6,8 @@ import { businessAddressText } from "../data/glc/business";
  * llms.txt (https://llmstxt.org) — a short map of the business for answer engines.
  * The address comes from the same object as the site-wide JSON-LD.
  */
-export const GET: APIRoute = ({ site, url }) => {
-	const origin = (site ?? new URL(url.origin)).origin;
+export const GET: APIRoute = ({ site }) => {
+	const origin = (site ?? new URL("https://glcwebsolutions.co.uk")).origin;
 	const page = (path: string, title: string, note: string) => `- [${title}](${origin}${path}): ${note}`;
 
 	const body = `# GLC Web Solutions

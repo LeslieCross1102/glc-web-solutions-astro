@@ -13,6 +13,9 @@ import RenderedBody from "../../components/glc/RenderedBody.astro";
 import { shareImage } from "../../data/glc/seo";
 import { resolveBlogSiteIdentity } from "../../utils/site-identity";
 import { cachePublicPage } from "../../utils/page-cache";
+import { publicOrigin } from "../../utils/canonical";
+import { serviceExtrasFor } from "../../data/glc/service-extras";
+import ServiceSeoExtras from "../../components/glc/ServiceSeoExtras.astro";
 
 const slug = decodeSlug(Astro.params.slug);
 
@@ -33,8 +36,8 @@ const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings());
 const hasSeoTitle = Boolean((page.seo ?? page.data.seo)?.title);
 const seo = getSeoMeta(page, {
 	siteTitle: hasSeoTitle ? undefined : siteTitle,
-	siteUrl: Astro.url.origin,
-	path: Astro.originPathname,
+	siteUrl: publicOrigin(Astro.url),
+	path: Astro.originPathname.endsWith("/") ? Astro.originPathname : `${Astro.originPathname}/`,
 });
 
 const pageTitle = typeof page.data.title === "string" ? page.data.title : "";
@@ -43,16 +46,18 @@ const rendered = getRenderedPage(Astro.originPathname);
 const template = matched && (matched.replaceRendered || !rendered) ? matched : null;
 const Template = template?.component;
 const renderedPage = template ? null : rendered;
+const extras = serviceExtrasFor(Astro.originPathname);
+const noIndex = slug === "glc-location-page-blocks" || Boolean(seo.robots?.includes("noindex"));
 ---
 
 <Base
 	title={seo.title}
 	exactTitle={hasSeoTitle}
 	pageTitle={seo.ogTitle}
-	image={seo.ogImage || shareImage(Astro.originPathname, Astro.url.origin)}
+	image={seo.ogImage || shareImage(Astro.originPathname, publicOrigin(Astro.url))}
 	description={seo.description || rendered?.description || fallbackDescription(rendered)}
 	canonical={seo.canonical}
-	robots={seo.robots}
+	robots={noIndex ? "noindex, follow" : seo.robots}
 	content={{ collection: "pages", id: page.data.id, slug }}
 	bodyClass={template?.bodyClass ?? renderedPage?.bodyClass}
 	trade={template?.trade ?? renderedPage?.trade ?? undefined}
@@ -62,7 +67,10 @@ const renderedPage = template ? null : rendered;
 	{Template ? (
 		<Template slug={slug} title={pageTitle} path={Astro.originPathname} />
 	) : renderedPage ? (
-		<RenderedBody page={renderedPage} />
+		<>
+			<RenderedBody page={renderedPage} />
+			{extras && <ServiceSeoExtras extras={extras} />}
+		</>
 	) : (
 	<article class="page-article">
 		<header class="page-header">

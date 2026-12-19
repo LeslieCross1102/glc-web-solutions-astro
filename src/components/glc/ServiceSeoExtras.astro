@@ -1,0 +1,87 @@
+---
+import type { ServiceExtras } from "../../data/glc/service-extras";
+
+interface Props {
+	extras: ServiceExtras;
+}
+
+const { extras } = Astro.props;
+---
+
+<section class="glc-home-section glc-home-section--surface" id="glc-recent-work" aria-labelledby="glc-recent-work-title">
+	<div class="glc-container">
+		<header class="glc-home-heading">
+			<span class="glc-eyebrow glc-eyebrow--micro">Recent work</span>
+			<h2 class="glc-home-heading__title" id="glc-recent-work-title">Recent work</h2>
+			<div class="glc-home-heading__intro">
+				<p>Case studies will sit here once the write-ups are ready. Until then, the published examples are on the work page.</p>
+			</div>
+		</header>
+		<div class="glc-service-placeholders">
+			<article>
+				<h3>Case study 1</h3>
+				<!-- TODO GARETH: add a real case study title, client name if approved, and the result. Do not invent figures. -->
+				<p>TODO GARETH: short summary of the first case study, using only facts you can stand behind.</p>
+			</article>
+			<article>
+				<h3>Case study 2</h3>
+				<!-- TODO GARETH: add a real case study title, client name if approved, and the result. Do not invent figures. -->
+				<p>TODO GARETH: short summary of the second case study, using only facts you can stand behind.</p>
+			</article>
+			<article>
+				<h3>Case study 3</h3>
+				<!-- TODO GARETH: add a real case study title, client name if approved, and the result. Do not invent figures. -->
+				<p>TODO GARETH: short summary of the third case study, using only facts you can stand behind.</p>
+			</article>
+		</div>
+		<p><a href="/our-work/">See the published website case studies</a></p>
+	</div>
+</section>
+
+<section class="glc-home-section" id="glc-related-articles" aria-labelledby="glc-related-articles-title">
+	<div class="glc-container">
+		<header class="glc-home-heading">
+			<span class="glc-eyebrow glc-eyebrow--micro">From the blog</span>
+			<h2 class="glc-home-heading__title" id="glc-related-articles-title">Related articles</h2>
+		</header>
+		<ul class="glc-service-articles">
+			{
+				extras.articles.map((article) => (
+					<li>
+						<a href={article.href}>{article.anchor}</a>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>
+
+<style is:global>
+	.glc-service-placeholders {
+		display: grid;
+		gap: 1rem;
+		margin: 1.25rem 0;
+	}
+	@media (min-width: 800px) {
+		.glc-service-placeholders {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+	.glc-service-placeholders article {
+		padding: 1rem 1.1rem;
+		border: 1px dashed #9bb5ae;
+		border-radius: 8px;
+		background: #f7faf9;
+	}
+	.glc-service-placeholders h3 {
+		margin: 0 0 0.4rem;
+		font-size: 1.05rem;
+	}
+	.glc-service-articles {
+		margin: 0;
+		padding-left: 1.2rem;
+	}
+	.glc-service-articles li {
+		margin: 0.45rem 0;
+	}
+</style>

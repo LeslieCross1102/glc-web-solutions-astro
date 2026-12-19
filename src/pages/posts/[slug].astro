@@ -16,6 +16,10 @@ import { resolveBlogSiteIdentity } from "../../utils/site-identity";
 import { contentUrl } from "../../utils/content-url";
 import { getRenderedPage, loadRenderedHtml } from "../../rendered";
 import { cachePublicPage } from "../../utils/page-cache";
+import { publicOrigin } from "../../utils/canonical";
+import { articleCtaFor } from "../../data/glc/article-cta";
+import ArticleCta from "../../components/glc/blog/ArticleCta.astro";
+import RelatedServices from "../../components/glc/blog/RelatedServices.astro";
 
 const slug = decodeSlug(Astro.params.slug);
 
@@ -60,8 +64,8 @@ const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings());
 const hasSeoTitle = Boolean((post.seo ?? post.data.seo)?.title);
 const seo = getSeoMeta(post, {
 	siteTitle: hasSeoTitle ? undefined : siteTitle,
-	siteUrl: Astro.url.origin,
-	path: Astro.originPathname,
+	siteUrl: publicOrigin(Astro.url),
+	path: Astro.originPathname.endsWith("/") ? Astro.originPathname : `${Astro.originPathname}/`,
 	defaultOgImage: featuredImageUrl,
 });
 
@@ -131,6 +135,7 @@ function rendererBody() {
 	);
 }
 const postBody = useRendered ? rendererBody() : null;
+const articleCta = articleCtaFor(slug);
 
 function openingText(blocks: unknown): string | null {
 	if (!Array.isArray(blocks)) return null;
@@ -169,7 +174,10 @@ cachePublicPage(Astro);
 	{renderedParts && renderedParts.length === 2 ? (
 		<>
 			<Fragment set:html={renderedParts[0]} />
+			{articleCta && <ArticleCta cta={articleCta} position="top" />}
 			<PortableText value={postBody} />
+			{articleCta && <ArticleCta cta={articleCta} position="end" />}
+			<RelatedServices />
 			<Fragment set:html={renderedParts[1]} />
 		</>
 	) : (<>
@@ -287,7 +295,10 @@ cachePublicPage(Astro);
 				</header>
 
 				<div class="article-content">
+					{articleCta && <ArticleCta cta={articleCta} position="top" />}
 					<PortableText value={post.data.content} />
+					{articleCta && <ArticleCta cta={articleCta} position="end" />}
+					<RelatedServices />
 				</div>
 
 				<div class="article-comments">

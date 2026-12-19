@@ -1,5 +1,6 @@
 import manifest from "./manifest.json";
 import descriptions from "../generated/descriptions.json";
+import { publicOrigin } from "../utils/canonical";
 
 export interface RenderedPage {
 	key: string;
@@ -24,7 +25,7 @@ export function trailingSlash(path: string): string {
 
 /** Self-referencing canonical in the WordPress trailing-slash form. */
 export function canonicalUrl(url: URL, path: string): string {
-	return new URL(trailingSlash(path), url.origin).href;
+	return new URL(trailingSlash(path), publicOrigin(url)).href;
 }
 
 /** Meta description taken from a rendered page's opening paragraph, for pages without an SEO description. */
@@ -60,7 +61,7 @@ function loadAsset(pathname: string, requestUrl: URL): Promise<string> {
 }
 
 export async function loadRenderedHtml(page: RenderedPage, requestUrl: URL): Promise<string> {
-	return (await loadAsset(`/glc/rendered/${page.key}.html`, requestUrl)).replaceAll("{{origin}}", requestUrl.origin);
+	return (await loadAsset(`/glc/rendered/${page.key}.html`, requestUrl)).replaceAll("{{origin}}", publicOrigin(requestUrl));
 }
 
 /** Purged stylesheet for a rendered page, or the shared bundle for its layout combination. */
