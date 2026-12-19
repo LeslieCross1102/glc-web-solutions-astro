@@ -6,6 +6,7 @@ import { canonicalUrl } from "../rendered";
 import { loadBlog, topicHeading } from "../utils/blog";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
 import { cachePublicPage } from "../utils/page-cache";
+import { publicOrigin } from "../utils/canonical";
 
 const [{ entry: page, cacheHint }, blog, settings] = await Promise.all([
 	getEmDashEntry("pages", "all-posts"),
@@ -21,7 +22,7 @@ cachePublicPage(Astro);
 
 const { siteTitle } = resolveBlogSiteIdentity(settings);
 const seoTitle = (page?.seo ?? page?.data.seo)?.title;
-const seo = page ? getSeoMeta(page, { siteUrl: Astro.url.origin, path: "/all-posts/" }) : null;
+const seo = page ? getSeoMeta(page, { siteUrl: publicOrigin(Astro.url), path: "/all-posts/" }) : null;
 const title = seoTitle || `Web Design, SEO and Digital Marketing Blog | ${siteTitle}`;
 const intro =
 	seo?.description ||
@@ -31,7 +32,7 @@ const headings = {
 	topics: Object.fromEntries(blog.topics.map((topic) => [topic.slug, topicHeading(topic, siteTitle)])),
 };
 
-const origin = Astro.url.origin;
+const origin = publicOrigin(Astro.url);
 const blogJsonLd = {
 	"@context": "https://schema.org",
 	"@type": "Blog",

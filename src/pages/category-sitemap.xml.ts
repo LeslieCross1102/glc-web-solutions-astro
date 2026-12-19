@@ -8,8 +8,8 @@ function flatten(terms: Term[]): Term[] {
 }
 
 /** Category archives that have posts, at the Yoast path submitted to Google Search Console. */
-export const GET: APIRoute = async ({ site, url }) => {
-	const base = site ?? new URL(url.origin);
+export const GET: APIRoute = async ({ site }) => {
+	const base = site ?? new URL("https://glcwebsolutions.co.uk");
 	const slugs = new Set(
 		flatten(await getTaxonomyTerms("category"))
 			.filter((term) => (term.count ?? 0) > 0)

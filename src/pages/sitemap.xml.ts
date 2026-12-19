@@ -6,8 +6,8 @@ import type { APIRoute } from "astro";
  */
 const SITEMAPS = ["page-sitemap.xml", "post-sitemap.xml", "category-sitemap.xml"];
 
-export const GET: APIRoute = ({ site, url }) => {
-	const base = site ?? new URL(url.origin);
+export const GET: APIRoute = ({ site }) => {
+	const base = site ?? new URL("https://glcwebsolutions.co.uk");
 	const entries = SITEMAPS.map(
 		(path) => `  <sitemap>\n    <loc>${new URL(path, base).href}</loc>\n  </sitemap>`,
 	);

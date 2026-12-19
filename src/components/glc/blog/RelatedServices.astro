@@ -1,0 +1,47 @@
+---
+import { RELATED_SERVICES } from "../../../data/glc/article-cta";
+---
+
+<section class="glc-related-services" aria-labelledby="glc-related-services-title">
+	<h2 id="glc-related-services-title">Related services</h2>
+	<ul>
+		{
+			RELATED_SERVICES.map((service) => (
+				<li>
+					<a href={service.href}>{service.anchor}</a>
+					<span>{service.text}</span>
+				</li>
+			))
+		}
+	</ul>
+</section>
+
+<style is:global>
+	.glc-related-services {
+		margin: 2rem 0 1rem;
+		padding: 1.25rem 0 0;
+		border-top: 1px solid #d5e0db;
+	}
+	.glc-related-services h2 {
+		margin: 0 0 0.85rem;
+		font-size: 1.25rem;
+	}
+	.glc-related-services ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		display: grid;
+		gap: 0.85rem;
+	}
+	.glc-related-services li {
+		display: grid;
+		gap: 0.15rem;
+	}
+	.glc-related-services a {
+		font-weight: 700;
+		color: #0f766e;
+	}
+	.glc-related-services span {
+		color: #3d524b;
+	}
+</style>

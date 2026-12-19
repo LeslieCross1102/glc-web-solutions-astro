@@ -6,6 +6,7 @@ import { canonicalUrl } from "../../rendered";
 import { loadBlog, topicHeading } from "../../utils/blog";
 import { resolveBlogSiteIdentity } from "../../utils/site-identity";
 import { cachePublicPage } from "../../utils/page-cache";
+import { publicOrigin } from "../../utils/canonical";
 
 const slug = decodeSlug(Astro.params.slug);
 const [blog, settings] = await Promise.all([loadBlog(), getSiteSettings()]);
@@ -35,7 +36,7 @@ const posts = blog.posts.filter((post) => post.topics.some((topic) => topic.slug
 	pageTitle={current.heading}
 	description={current.intro}
 	canonical={canonicalUrl(Astro.url, `/category/${term.slug}/`)}
-	image={posts[0]?.image && new URL(posts[0].image.src, Astro.url.origin).href}
+	image={posts[0]?.image && new URL(posts[0].image.src, publicOrigin(Astro.url)).href}
 	bodyClass={["glc-front", "glc-blog-index"]}
 >
 	<BlogIndex posts={posts} topics={blog.topics} headings={headings} active={term.slug} total={blog.posts.length} />

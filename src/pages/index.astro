@@ -5,6 +5,7 @@ import { getRenderedPage, loadRenderedHtml } from "../rendered";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
 import { cachePublicPage } from "../utils/page-cache";
 import { shareImage } from "../data/glc/seo";
+import { publicOrigin } from "../utils/canonical";
 import { loadBlog } from "../utils/blog";
 import { withLatestBlogCards } from "../utils/home-blog";
 
@@ -34,8 +35,8 @@ cachePublicPage(Astro);
 	title={frontSeo?.title || siteTitle}
 	exactTitle={Boolean(frontSeo?.title)}
 	description={frontSeo?.description || siteTagline}
-	image={frontSeo?.image ? new URL(frontSeo.image, Astro.url.origin).href : shareImage("/", Astro.url.origin)}
-	canonical={new URL("/", Astro.url.origin).href}
+	image={frontSeo?.image ? new URL(frontSeo.image, publicOrigin(Astro.url)).href : shareImage("/", publicOrigin(Astro.url))}
+	canonical={new URL("/", publicOrigin(Astro.url)).href}
 	bodyClass={rendered?.bodyClass}
 	sections={rendered?.sections ?? true}
 	renderedKey={rendered?.key}

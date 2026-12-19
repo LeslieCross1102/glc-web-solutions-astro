@@ -1,6 +1,12 @@
 import handler, { createScheduledHandler, PluginBridge } from "@emdash-cms/cloudflare/worker";
 
 import manifest from "./rendered/manifest.json";
+import {
+	CANONICAL_HOST,
+	CANONICAL_ORIGIN,
+	isPublicSiteHost,
+	withTrailingSlash,
+} from "./utils/canonical";
 
 export { PluginBridge };
 
@@ -18,7 +24,11 @@ const REDIRECTS = new Map<string, string>([
 	["/sitemap_index.xml", "/sitemap.xml"],
 	["/what-we-do", "/services/"],
 	["/what-we-do/", "/services/"],
+	["/posts", "/all-posts/"],
+	["/posts/", "/all-posts/"],
 ]);
+/** Catalogue page used to build location layouts. Keep it reachable, but out of the index. */
+const NOINDEX_PATHS = new Set(["/glc-location-page-blocks/", "/glc-location-page-blocks"]);
 /** EmDash entry that renders at "/". */
 const HOME_SLUG = "home-1";
 /**
@@ -35,6 +45,9 @@ for (const [path, page] of Object.entries(manifest)) {
 const PAGED_LISTING = /^\/(all-posts|category\/[^/]+|tag\/[^/]+)\/page\/\d+\/?$/;
 /** One public address for each category and tag. The slash form is the canonical. */
 const TAXONOMY_CANONICAL = /^\/(category|tag)\/([^/]+)$/;
+/** Old EmDash collection prefixes. Public posts and pages live at the root permalink. */
+const POSTS_PREFIX = /^\/posts\/([^/]+)\/?$/;
+const PAGES_PREFIX = /^\/pages\/([^/]+)\/?$/;
 const URL_ENTRY = /<url>[\s\S]*?<\/url>/g;
 /** Entry URLs only; `<image:loc>` is left alone. */
 const ENTRY_LOC = /<loc>(https?:\/\/[^/<]+)\/([^<]*?)\/?<\/loc>/g;
@@ -49,12 +62,13 @@ async function serveSitemapAlias(
 	const response = await handler.fetch!(new Request(new URL(target, request.url), request), env, ctx);
 	if (!response.ok) return response;
 	const xml = (await response.text()).replace(URL_ENTRY, (entry: string) => {
-		const rewritten = entry.replace(ENTRY_LOC, (_: string, origin: string, slug: string) => {
+		const rewritten = entry.replace(ENTRY_LOC, (_: string, _origin: string, slug: string) => {
 			const leaf = slug.split("/").pop() ?? "";
-			return `<loc>${origin}${WP_PATHS.get(leaf) ?? `/${slug}/`}</loc>`;
+			return `<loc>${CANONICAL_ORIGIN}${WP_PATHS.get(leaf) ?? `/${slug}/`}</loc>`;
 		});
 		const path = rewritten.match(LOC_PATH)?.[1];
-		return path && REDIRECTS.has(path) ? "" : rewritten;
+		if (path && (REDIRECTS.has(path) || NOINDEX_PATHS.has(path))) return "";
+		return rewritten.replaceAll("https://www.glcwebsolutions.co.uk", CANONICAL_ORIGIN);
 	});
 	const headers = new Headers(response.headers);
 	headers.delete("Content-Length");
@@ -97,29 +111,83 @@ function withCachePolicy(response: Response): Response {
 	return new Response(response.body, { status, statusText: response.statusText, headers });
 }
 
+function canonicalPath(pathname: string): string {
+	const posts = pathname.match(POSTS_PREFIX)?.[1];
+	if (posts) return `/${posts}/`;
+	const pages = pathname.match(PAGES_PREFIX)?.[1];
+	if (pages) return pages === HOME_SLUG ? "/" : `/${pages}/`;
+
+	const listing = pathname.match(PAGED_LISTING)?.[1];
+	if (listing) return `/${listing}/`;
+	const taxonomy = pathname.match(TAXONOMY_CANONICAL);
+	if (taxonomy) return `/${taxonomy[1]}/${taxonomy[2]}/`;
+
+	const mapped = REDIRECTS.get(pathname) ?? REDIRECTS.get(withTrailingSlash(pathname));
+	if (mapped) return mapped;
+	return withTrailingSlash(pathname);
+}
+
+function canonicalRedirect(request: Request): Response | null {
+	const url = new URL(request.url);
+	const nextPath = canonicalPath(url.pathname);
+	const publicHost = isPublicSiteHost(url.hostname);
+	const nextHost = publicHost ? CANONICAL_HOST : url.hostname;
+	const nextProtocol = publicHost ? "https:" : url.protocol;
+	if (nextPath === url.pathname && nextHost === url.hostname && nextProtocol === url.protocol) {
+		return null;
+	}
+	const dest = new URL(url.href);
+	dest.protocol = nextProtocol;
+	dest.hostname = nextHost;
+	dest.pathname = nextPath;
+	return withCachePolicy(Response.redirect(dest.href, 301));
+}
+
+async function rewritePublicHtml(response: Response): Promise<Response> {
+	const type = response.headers.get("Content-Type") ?? "";
+	if (response.status !== 200 || !type.includes("text/html")) return response;
+	const html = await response.text();
+	const rewritten = html
+		.replace(/href="\/posts\/([^"?#]+)\/?"/g, 'href="/$1/"')
+		.replace(/href="\/posts\/?"/g, 'href="/all-posts/"')
+		.replace(/href="\/pages\/([^"?#]+)\/?"/g, 'href="/$1/"')
+		.replace(/href="\/(category|tag)\/([^"?#]+)"/g, 'href="/$1/$2/"');
+	const headers = new Headers(response.headers);
+	headers.delete("Content-Length");
+	return new Response(rewritten, { status: response.status, statusText: response.statusText, headers });
+}
+
+function patchRobots(text: string): string {
+	const allowMedia = "Allow: /_emdash/api/media/";
+	let body = text;
+	if (!body.includes(allowMedia)) {
+		body = body.replace("Disallow: /_emdash/", `${allowMedia}\nDisallow: /_emdash/`);
+	}
+	const sitemap = `Sitemap: ${CANONICAL_ORIGIN}/sitemap.xml`;
+	if (!body.includes(sitemap)) {
+		body = `${body.trimEnd()}\n\n${sitemap}\n`;
+	}
+	const llms = `${CANONICAL_ORIGIN}/llms.txt`;
+	if (!body.includes(llms)) {
+		body = `${body.trimEnd()}\n\n# ${llms}\n`;
+	}
+	return body;
+}
+
 export default {
 	...handler,
 	async fetch(request, env, ctx) {
+		const redirect = canonicalRedirect(request);
+		if (redirect) return redirect;
+
 		const { pathname } = new URL(request.url);
-		const listing = pathname.match(PAGED_LISTING)?.[1];
-		const taxonomy = pathname.match(TAXONOMY_CANONICAL);
-		const redirect =
-			REDIRECTS.get(pathname) ??
-			(listing && `/${listing}/`) ??
-			(taxonomy && `/${taxonomy[1]}/${taxonomy[2]}/`);
-		if (redirect) {
-			return withCachePolicy(Response.redirect(new URL(redirect, request.url).href, 301));
-		}
 		const alias = SITEMAP_ALIASES[pathname];
 		if (alias) return withCachePolicy(await serveSitemapAlias(request, alias, env, ctx));
-		const response = withCachePolicy(await handler.fetch!(request, env, ctx));
+		const response = await rewritePublicHtml(withCachePolicy(await handler.fetch!(request, env, ctx)));
 		if (pathname !== "/robots.txt" || !response.ok) return response;
-		const text = await response.text();
-		const llms = `${new URL(request.url).origin}/llms.txt`;
 		const headers = new Headers(response.headers);
 		headers.delete("Content-Length");
-		const body = text.includes(llms) ? text : `${text.trimEnd()}\n\n# ${llms}\n`;
-		return new Response(body, { status: response.status, headers });
+		return new Response(patchRobots(await response.text()), { status: response.status, headers });
 	},
 	scheduled: createScheduledHandler(),
 } satisfies ExportedHandler;
