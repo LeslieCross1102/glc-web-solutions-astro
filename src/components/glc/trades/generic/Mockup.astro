@@ -49,7 +49,10 @@ const style = design
 						<div>
 							<span class="glc-xm__kicker">{mock.home.pill}</span>
 							<p class="glc-xm__headline">{mock.home.headline}</p>
-							<span class="glc-xm__btn">{mock.home.secondary}</span>
+							<div class="glc-xm__actions">
+								<span class="glc-xm__btn">{mock.home.secondary}</span>
+								<span class="glc-xm__btn glc-xm__btn--ghost">{mock.home.primary}</span>
+							</div>
 						</div>
 					</div>
 					<div class="glc-xm__cards">
@@ -71,7 +74,10 @@ const style = design
 							<span class="glc-xm__kicker">{mock.home.pill}</span>
 							<p class="glc-xm__headline">{mock.home.headline}</p>
 							<p class="glc-xm__lede">{mock.home.lede}</p>
-							<span class="glc-xm__btn">{mock.home.primary}</span>
+							<div class="glc-xm__actions">
+								<span class="glc-xm__btn">{mock.home.primary}</span>
+								<span class="glc-xm__btn glc-xm__btn--ghost">{mock.home.secondary}</span>
+							</div>
 						</div>
 					</div>
 					<div class="glc-xm__chips">
@@ -114,7 +120,10 @@ const style = design
 							<span class="glc-xm__kicker">{mock.home.pill}</span>
 							<p class="glc-xm__headline">{mock.home.headline}</p>
 							<p class="glc-xm__lede">{mock.home.lede}</p>
-							<span class="glc-xm__btn">{mock.home.primary}</span>
+							<div class="glc-xm__actions">
+								<span class="glc-xm__btn">{mock.home.primary}</span>
+								<span class="glc-xm__btn glc-xm__btn--ghost">{mock.home.secondary}</span>
+							</div>
 						</div>
 						<img src={design.photo} alt="" width="960" height="600" />
 					</div>
@@ -131,15 +140,33 @@ const style = design
 			)}
 
 			{screen === "home" && design.layout === "nightcall" && (
-				<div class="glc-xm__night">
-					<img src={design.photo} alt="" width="960" height="600" />
-					<div>
-						<span class="glc-xm__kicker">{mock.home.pill}</span>
-						<p class="glc-xm__headline">{mock.home.headline}</p>
-						<p class="glc-xm__lede">{mock.home.lede}</p>
-						<span class="glc-xm__btn glc-xm__btn--wide">{mock.home.primary}</span>
+				<>
+					<div class="glc-xm__night">
+						<div>
+							<span class="glc-xm__kicker">{mock.home.pill}</span>
+							<p class="glc-xm__headline">{mock.home.headline}</p>
+							<p class="glc-xm__lede">{mock.home.lede}</p>
+							<div class="glc-xm__actions">
+								<span class="glc-xm__btn">{mock.home.primary}</span>
+								<span class="glc-xm__btn glc-xm__btn--ghost">{mock.home.secondary}</span>
+							</div>
+							<div class="glc-xm__trust">
+								{mock.home.trust.map((item) => (
+									<span>{item}</span>
+								))}
+							</div>
+						</div>
+						<img src={design.photo} alt="" width="960" height="600" />
 					</div>
-				</div>
+					<div class="glc-xm__cards">
+						{mock.home.cards.map((card) => (
+							<article>
+								<strong>{card.title}</strong>
+								<span>{card.text}</span>
+							</article>
+						))}
+					</div>
+				</>
 			)}
 
 			{screen === "home" && design.layout === "checklist" && (
@@ -149,7 +176,10 @@ const style = design
 						<p class="glc-xm__headline">{mock.home.headline}</p>
 						<p class="glc-xm__lede">{mock.home.lede}</p>
 						<img src={design.photo} alt="" width="960" height="600" />
-						<span class="glc-xm__btn">{mock.home.primary}</span>
+						<div class="glc-xm__actions">
+							<span class="glc-xm__btn">{mock.home.primary}</span>
+							<span class="glc-xm__btn glc-xm__btn--ghost">{mock.home.secondary}</span>
+						</div>
 					</div>
 					<ol>
 						{mock.home.cards.map((card, index) => (
@@ -182,7 +212,10 @@ const style = design
 						<span>Thu</span>
 						<span>Fri</span>
 					</div>
-					<span class="glc-xm__btn">{mock.home.primary}</span>
+					<div class="glc-xm__actions">
+						<span class="glc-xm__btn">{mock.home.primary}</span>
+						<span class="glc-xm__btn glc-xm__btn--ghost">{mock.home.secondary}</span>
+					</div>
 				</>
 			)}
 
@@ -193,7 +226,10 @@ const style = design
 						<span class="glc-xm__kicker">{mock.home.pill}</span>
 						<p class="glc-xm__headline">{mock.home.headline}</p>
 						<p class="glc-xm__lede">{mock.home.lede}</p>
-						<span class="glc-xm__btn">{mock.home.primary}</span>
+						<div class="glc-xm__actions">
+							<span class="glc-xm__btn">{mock.home.primary}</span>
+							<span class="glc-xm__btn glc-xm__btn--ghost">{mock.home.secondary}</span>
+						</div>
 					</div>
 				</div>
 			)}
@@ -204,7 +240,11 @@ const style = design
 						<div>
 							<span class="glc-xm__kicker">{mock.home.pill}</span>
 							<p class="glc-xm__headline">{mock.home.headline}</p>
-							<span class="glc-xm__btn">{mock.home.primary}</span>
+							<p class="glc-xm__lede">{mock.home.lede}</p>
+							<div class="glc-xm__actions">
+								<span class="glc-xm__btn">{mock.home.primary}</span>
+								<span class="glc-xm__btn glc-xm__btn--ghost">{mock.home.secondary}</span>
+							</div>
 						</div>
 						<img src={design.photo} alt="" width="960" height="600" />
 					</div>
@@ -221,11 +261,20 @@ const style = design
 					<div class="glc-xm__alertbar">{mock.action.alert}</div>
 					<div class="glc-xm__split">
 						<div>
+							<span class="glc-xm__kicker">{mock.home.pill}</span>
 							<p class="glc-xm__headline">{mock.home.headline}</p>
 							<p class="glc-xm__lede">{mock.home.lede}</p>
-							<span class="glc-xm__btn">{mock.home.primary}</span>
+							<div class="glc-xm__actions">
+								<span class="glc-xm__btn">{mock.home.primary}</span>
+								<span class="glc-xm__btn glc-xm__btn--ghost">{mock.home.secondary}</span>
+							</div>
 						</div>
 						<img src={design.photo} alt="" width="960" height="600" />
+					</div>
+					<div class="glc-xm__trust">
+						{mock.home.trust.map((item) => (
+							<span>{item}</span>
+						))}
 					</div>
 				</>
 			)}
@@ -234,9 +283,13 @@ const style = design
 				<div class="glc-xm__look">
 					<img src={design.photo} alt="" width="960" height="600" />
 					<div>
-						<span class="glc-xm__kicker">{mock.brand}</span>
+						<span class="glc-xm__kicker">{mock.home.pill}</span>
 						<p class="glc-xm__headline">{mock.home.headline}</p>
-						<span class="glc-xm__btn">{mock.home.primary}</span>
+						<p class="glc-xm__lede">{mock.home.lede}</p>
+						<div class="glc-xm__actions">
+							<span class="glc-xm__btn">{mock.home.primary}</span>
+							<span class="glc-xm__btn glc-xm__btn--ghost">{mock.home.secondary}</span>
+						</div>
 					</div>
 				</div>
 			)}
@@ -249,7 +302,10 @@ const style = design
 							<span class="glc-xm__kicker">{mock.home.pill}</span>
 							<p class="glc-xm__headline">{mock.home.headline}</p>
 							<p class="glc-xm__lede">{mock.home.lede}</p>
-							<span class="glc-xm__btn">{mock.home.primary}</span>
+							<div class="glc-xm__actions">
+								<span class="glc-xm__btn">{mock.home.primary}</span>
+								<span class="glc-xm__btn glc-xm__btn--ghost">{mock.home.secondary}</span>
+							</div>
 						</div>
 					</div>
 					<div class="glc-xm__trust">
@@ -262,7 +318,18 @@ const style = design
 
 			{screen === "home" && design.layout === "material" && (
 				<>
-					<img class="glc-xm__wide" src={design.photo} alt="" width="960" height="600" />
+					<div class="glc-xm__materialhead">
+						<div>
+							<span class="glc-xm__kicker">{mock.home.pill}</span>
+							<p class="glc-xm__headline">{mock.home.headline}</p>
+							<p class="glc-xm__lede">{mock.home.lede}</p>
+							<div class="glc-xm__actions">
+								<span class="glc-xm__btn">{mock.home.primary}</span>
+								<span class="glc-xm__btn glc-xm__btn--ghost">{mock.home.secondary}</span>
+							</div>
+						</div>
+						<img src={design.photo} alt="" width="960" height="600" />
+					</div>
 					<div class="glc-xm__materials">
 						{mock.home.cards.map((card) => (
 							<article>
@@ -288,7 +355,10 @@ const style = design
 								</article>
 							))}
 						</div>
-						<span class="glc-xm__btn">{mock.home.primary}</span>
+						<div class="glc-xm__actions">
+							<span class="glc-xm__btn">{mock.home.primary}</span>
+							<span class="glc-xm__btn glc-xm__btn--ghost">{mock.home.secondary}</span>
+						</div>
 					</div>
 				</div>
 			)}
@@ -300,7 +370,10 @@ const style = design
 							<span class="glc-xm__kicker">{mock.home.pill}</span>
 							<p class="glc-xm__headline">{mock.home.headline}</p>
 							<p class="glc-xm__lede">{mock.home.lede}</p>
-							<span class="glc-xm__btn">{mock.home.primary}</span>
+							<div class="glc-xm__actions">
+								<span class="glc-xm__btn">{mock.home.primary}</span>
+								<span class="glc-xm__btn glc-xm__btn--ghost">{mock.home.secondary}</span>
+							</div>
 						</div>
 						<img src={design.photo} alt="" width="960" height="600" />
 					</div>
@@ -327,7 +400,10 @@ const style = design
 								</li>
 							))}
 						</ul>
-						<span class="glc-xm__btn">{mock.home.primary}</span>
+						<div class="glc-xm__actions">
+							<span class="glc-xm__btn">{mock.home.primary}</span>
+							<span class="glc-xm__btn glc-xm__btn--ghost">{mock.home.secondary}</span>
+						</div>
 					</div>
 				</div>
 			)}
@@ -345,7 +421,10 @@ const style = design
 								</li>
 							))}
 						</ul>
-						<span class="glc-xm__btn">{mock.home.primary}</span>
+						<div class="glc-xm__actions">
+							<span class="glc-xm__btn">{mock.home.primary}</span>
+							<span class="glc-xm__btn glc-xm__btn--ghost">{mock.home.secondary}</span>
+						</div>
 					</div>
 					<img src={design.photo} alt="" width="960" height="600" />
 				</div>
@@ -366,7 +445,10 @@ const style = design
 								</article>
 							))}
 						</div>
-						<span class="glc-xm__btn">{mock.home.primary}</span>
+						<div class="glc-xm__actions">
+							<span class="glc-xm__btn">{mock.home.primary}</span>
+							<span class="glc-xm__btn glc-xm__btn--ghost">{mock.home.secondary}</span>
+						</div>
 					</div>
 					<img src={design.photo} alt="" width="960" height="600" />
 				</div>
@@ -378,7 +460,10 @@ const style = design
 						<span class="glc-xm__kicker">{mock.home.pill}</span>
 						<p class="glc-xm__headline">{mock.home.headline}</p>
 						<p class="glc-xm__lede">{mock.home.lede}</p>
-						<span class="glc-xm__btn">{mock.home.primary}</span>
+						<div class="glc-xm__actions">
+							<span class="glc-xm__btn">{mock.home.primary}</span>
+							<span class="glc-xm__btn glc-xm__btn--ghost">{mock.home.secondary}</span>
+						</div>
 						<div class="glc-xm__trust">
 							{mock.home.trust.map((item) => (
 								<span>{item}</span>
@@ -400,21 +485,37 @@ const style = design
 							<span class="is-on">2 hr</span>
 							<span>Pass plan</span>
 						</div>
-						<span class="glc-xm__btn">{mock.home.primary}</span>
+						<div class="glc-xm__actions">
+							<span class="glc-xm__btn">{mock.home.primary}</span>
+							<span class="glc-xm__btn glc-xm__btn--ghost">{mock.home.secondary}</span>
+						</div>
 					</div>
 				</div>
 			)}
 
 			{screen === "home" && design.layout === "listings" && (
-				<div class="glc-xm__listing">
-					<img src={design.photo} alt="" width="960" height="600" />
-					<div>
-						<span class="glc-xm__kicker">{mock.home.pill}</span>
-						<p class="glc-xm__headline">{mock.home.headline}</p>
-						<p class="glc-xm__lede">{mock.home.lede}</p>
-						<span class="glc-xm__btn">{mock.home.primary}</span>
+				<>
+					<div class="glc-xm__listing">
+						<div>
+							<span class="glc-xm__kicker">{mock.home.pill}</span>
+							<p class="glc-xm__headline">{mock.home.headline}</p>
+							<p class="glc-xm__lede">{mock.home.lede}</p>
+							<div class="glc-xm__actions">
+								<span class="glc-xm__btn">{mock.home.primary}</span>
+								<span class="glc-xm__btn glc-xm__btn--ghost">{mock.home.secondary}</span>
+							</div>
+						</div>
+						<img src={design.photo} alt="" width="960" height="600" />
 					</div>
-				</div>
+					<div class="glc-xm__cards">
+						{mock.home.cards.map((card) => (
+							<article>
+								<strong>{card.title}</strong>
+								<span>{card.text}</span>
+							</article>
+						))}
+					</div>
+				</>
 			)}
 
 			{screen === "home" && design.layout === "groom" && (
@@ -431,7 +532,10 @@ const style = design
 								</article>
 							))}
 						</div>
-						<span class="glc-xm__btn">{mock.home.primary}</span>
+						<div class="glc-xm__actions">
+							<span class="glc-xm__btn">{mock.home.primary}</span>
+							<span class="glc-xm__btn glc-xm__btn--ghost">{mock.home.secondary}</span>
+						</div>
 					</div>
 				</div>
 			)}
@@ -442,7 +546,9 @@ const style = design
 						<span class="glc-xm__kicker">{mock.action.alert}</span>
 						<p class="glc-xm__headline">{mock.action.headline}</p>
 						<p class="glc-xm__lede">{mock.action.lede}</p>
-						<span class="glc-xm__btn glc-xm__btn--wide">{mock.action.cta}</span>
+						<div class="glc-xm__actions">
+							<span class="glc-xm__btn glc-xm__btn--wide">{mock.action.cta}</span>
+						</div>
 					</div>
 					<div class="glc-xm__cards glc-xm__cards--4">
 						{mock.action.items.map((item) => (

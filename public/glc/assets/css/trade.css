@@ -41,9 +41,9 @@
 
 .glc-trade-hero__phone {
 	position: absolute;
-	right: 4%;
-	bottom: -8%;
-	width: min(32%, 10.75rem);
+	right: 1.5%;
+	bottom: -6%;
+	width: min(28%, 11.25rem);
 	z-index: 2;
 	filter: drop-shadow(0 18px 28px rgba(15, 23, 42, 0.28));
 }
@@ -130,26 +130,31 @@
 }
 
 .glc-trade-gallery__item--feature .glc-trade-gallery__stage {
-	padding-bottom: 0;
+	padding: 0 0.55rem 2.15rem 0;
 }
 
 .glc-trade-gallery__phone {
-	display: none;
+	display: block;
+	position: absolute;
+	right: -0.1rem;
+	bottom: -0.15rem;
+	width: min(29%, 7.15rem);
+	z-index: 2;
+	filter: drop-shadow(0 18px 28px rgba(15, 23, 42, 0.28));
 }
 
 @media (min-width: 800px) {
 	.glc-trade-gallery__item--feature .glc-trade-gallery__stage {
-		padding: 0 1.5rem 5rem 0;
+		padding: 0 2.35rem 4.6rem 0;
+		max-width: 62rem;
+		width: 100%;
+		margin-inline: auto;
 	}
 
 	.glc-trade-gallery__phone {
-		display: block;
-		position: absolute;
-		right: 1.25rem;
-		bottom: 0.75rem;
-		width: min(30%, 11rem);
-		z-index: 2;
-		filter: drop-shadow(0 18px 28px rgba(15, 23, 42, 0.28));
+		right: 0.35rem;
+		bottom: 0.15rem;
+		width: min(24%, 12.35rem);
 	}
 }
 
@@ -790,15 +795,15 @@
 
 .glc-xm {
 	height: 100%;
-	padding: 0.8em 0.9em 0.9em;
+	padding: 0.95em 1.05em 1.05em;
 	color: var(--xm-ink);
 	background: var(--xm-paper);
 	font-family: var(--glc-font-body), system-ui, sans-serif;
 	font-size: clamp(10px, 2.7cqi, 15px);
-	line-height: 1.35;
+	line-height: 1.4;
 	display: flex;
 	flex-direction: column;
-	gap: 0.65em;
+	gap: 0.8em;
 	overflow: hidden;
 }
 
@@ -806,10 +811,36 @@
 	font-size: clamp(11px, 4.6cqi, 14px);
 }
 
+@container (max-width: 28rem) {
+	.glc-device--laptop .glc-xm {
+		font-size: clamp(8px, 2.35cqi, 11px);
+		padding: 0.68em 0.78em 0.72em;
+		gap: 0.52em;
+		line-height: 1.32;
+	}
+
+	.glc-device--laptop .glc-xm__headline {
+		font-size: 1.16em;
+		margin-bottom: 0.28em;
+	}
+
+	.glc-device--laptop .glc-xm__kicker {
+		margin-bottom: 0.28em;
+	}
+
+	.glc-device--laptop .glc-xm__btn {
+		padding: 0.42em 0.82em;
+	}
+
+	.glc-device--laptop .glc-xm__nav {
+		gap: 0.55em;
+	}
+}
+
 .glc-xm__nav {
 	display: flex;
 	align-items: center;
-	gap: 0.65em;
+	gap: 0.85em;
 	flex-shrink: 0;
 }
 
@@ -835,7 +866,7 @@
 
 .glc-xm__links {
 	display: none;
-	gap: 0.8em;
+	gap: 1.05em;
 	margin-left: auto;
 	color: var(--xm-muted);
 	font-size: 0.76em;
@@ -860,16 +891,16 @@
 .glc-xm__nav-cta {
 	margin-left: auto;
 	font-size: 0.7em;
-	padding: 0.32em 0.65em;
+	padding: 0.42em 0.85em;
 }
 
 .glc-device--laptop .glc-xm__nav-cta {
-	margin-left: 0.3em;
+	margin-left: 0.9em;
 }
 
 .glc-xm__btn {
-	font-size: 0.76em;
-	padding: 0.42em 0.75em;
+	font-size: 0.78em;
+	padding: 0.55em 1.05em;
 	align-self: flex-start;
 }
 
@@ -877,6 +908,13 @@
 	background: transparent;
 	color: var(--xm-ink);
 	border: 1px solid var(--xm-line);
+}
+
+.glc-xm__banner .glc-xm__btn--ghost,
+.glc-xm__bleed .glc-xm__btn--ghost,
+.glc-xm__look .glc-xm__btn--ghost {
+	color: #fff;
+	border-color: rgba(255, 255, 255, 0.45);
 }
 
 .glc-xm__btn--wide {
@@ -891,21 +929,21 @@
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
 	color: var(--xm-accent);
-	margin-bottom: 0.35em;
+	margin-bottom: 0.45em;
 }
 
 .glc-xm__headline {
-	margin: 0 0 0.35em;
+	margin: 0 0 0.45em;
 	font-family: var(--glc-font-headline), system-ui, sans-serif;
 	font-size: 1.28em;
 	font-weight: 750;
-	line-height: 1.15;
+	line-height: 1.18;
 	letter-spacing: -0.03em;
 	overflow-wrap: break-word;
 }
 
 .glc-xm__lede {
-	margin: 0 0 0.6em;
+	margin: 0 0 0.75em;
 	color: var(--xm-muted);
 	font-size: 0.8em;
 	overflow-wrap: break-word;
@@ -914,7 +952,9 @@
 .glc-xm__actions {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0.35em;
+	align-items: center;
+	gap: 0.7em;
+	margin-top: 0.15em;
 }
 
 .glc-xm img {
@@ -930,7 +970,7 @@
 .glc-xm__swatches {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 0.4em;
+	gap: 0.55em;
 }
 
 .glc-xm__cards--4 {
@@ -945,10 +985,10 @@
 	background: var(--xm-panel);
 	border: 1px solid var(--xm-line);
 	border-radius: 0.5em;
-	padding: 0.5em 0.55em;
+	padding: 0.62em 0.7em;
 	display: flex;
 	flex-direction: column;
-	gap: 0.12em;
+	gap: 0.22em;
 	min-width: 0;
 }
 
@@ -972,14 +1012,14 @@
 .glc-xm__slots {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0.35em;
+	gap: 0.5em;
 }
 
 .glc-xm__trust span,
 .glc-xm__slots span {
 	border: 1px solid var(--xm-line);
 	border-radius: 999px;
-	padding: 0.22em 0.5em;
+	padding: 0.32em 0.7em;
 	font-size: 0.68em;
 	color: var(--xm-muted);
 }
@@ -1009,9 +1049,10 @@
 .glc-xm__groom,
 .glc-xm__bookaction,
 .glc-xm__quote,
-.glc-xm__chambers {
+.glc-xm__chambers,
+.glc-xm__materialhead {
 	display: grid;
-	gap: 0.7em;
+	gap: 0.9em;
 	min-height: 0;
 	flex: 1;
 }
@@ -1050,15 +1091,16 @@
 	display: flex;
 	flex-direction: column;
 	justify-content: flex-end;
-	padding: 0.8em 28% 0.8em 0.8em;
-	background: linear-gradient(180deg, transparent 20%, rgba(0, 0, 0, 0.72));
+	gap: 0.15em;
+	padding: 1em 32% 1em 1em;
+	background: linear-gradient(180deg, transparent 18%, rgba(0, 0, 0, 0.74));
 	color: #fff;
 }
 
 .glc-xm--phone .glc-xm__banner > div,
 .glc-xm--phone .glc-xm__bleed > div,
 .glc-xm--phone .glc-xm__look > div {
-	padding-right: 0.8em;
+	padding: 0.9em;
 }
 
 .glc-xm__banner .glc-xm__kicker,
@@ -1085,24 +1127,62 @@
 .glc-xm__groom,
 .glc-xm__bookaction,
 .glc-xm__chambers,
-.glc-xm__editorial {
+.glc-xm__editorial,
+.glc-xm__materialhead {
 	grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
 	align-items: stretch;
 }
 
-.glc-xm__split {
+.glc-xm__split,
+.glc-xm__night,
+.glc-xm__clinic,
+.glc-xm__swatch,
+.glc-xm__gallery-hero,
+.glc-xm__spa,
+.glc-xm__salon,
+.glc-xm__menu,
+.glc-xm__lessons,
+.glc-xm__listing,
+.glc-xm__groom,
+.glc-xm__chambers,
+.glc-xm__editorial,
+.glc-xm__materialhead,
+.glc-xm__bookhead,
+.glc-xm__timehead,
+.glc-xm__survey {
 	align-items: stretch;
 }
 
-.glc-xm__split > div {
+.glc-xm__split > div,
+.glc-xm__night > div,
+.glc-xm__clinic > div,
+.glc-xm__swatch-copy,
+.glc-xm__gallery-hero > div,
+.glc-xm__spa > div,
+.glc-xm__salon > div,
+.glc-xm__menu > div,
+.glc-xm__lessons > div,
+.glc-xm__listing > div,
+.glc-xm__groom > div,
+.glc-xm__chambers > div,
+.glc-xm__editorial > div,
+.glc-xm__materialhead > div,
+.glc-xm__bookhead > div,
+.glc-xm__timehead > div,
+.glc-xm__survey > div,
+.glc-xm__check > div {
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
+	min-width: 0;
 }
 
-.glc-xm__split > img {
+.glc-xm__split > img,
+.glc-xm__night > img,
+.glc-xm__clinic > img,
+.glc-xm__materialhead > img {
 	height: 100%;
-	min-height: 11em;
+	min-height: 10.5em;
 }
 
 .glc-xm__gallery-hero img,
@@ -1120,9 +1200,11 @@
 .glc-xm__groom img,
 .glc-xm__bookaction img,
 .glc-xm__editorial img,
-.glc-xm__chambers img {
+.glc-xm__chambers img,
+.glc-xm__materialhead img {
 	border-radius: 0.55em;
 	min-height: 0;
+	height: 100%;
 }
 
 .glc-xm__survey {
@@ -1147,17 +1229,19 @@
 	padding: 0;
 	display: flex;
 	flex-direction: column;
-	gap: 0.4em;
+	gap: 0.55em;
 }
 
 .glc-xm__check {
-	align-items: start;
+	align-items: stretch;
 }
 
 .glc-xm__check img {
-	height: 5.4em;
+	height: 6.6em;
 	border-radius: 0.45em;
-	margin: 0.35em 0 0.5em;
+	margin: 0.2em 0 0.7em;
+	flex: 1;
+	min-height: 5.8em;
 }
 
 .glc-xm__check li div,
@@ -1169,24 +1253,33 @@
 .glc-xm__check li div {
 	display: flex;
 	flex-direction: column;
-	gap: 0.08em;
+	gap: 0.22em;
+	min-width: 0;
+}
+
+.glc-xm__check li strong,
+.glc-xm__salon li strong,
+.glc-xm__menu li strong {
+	display: block;
+	line-height: 1.25;
 }
 
 .glc-xm__check li span {
 	color: var(--xm-muted);
 	font-size: 0.7em;
+	line-height: 1.35;
 }
 
 .glc-xm__check li,
 .glc-xm__salon li,
 .glc-xm__menu li {
 	display: flex;
-	gap: 0.45em;
+	gap: 0.6em;
 	align-items: flex-start;
 	background: var(--xm-panel);
 	border: 1px solid var(--xm-line);
 	border-radius: 0.45em;
-	padding: 0.4em 0.5em;
+	padding: 0.55em 0.65em;
 }
 
 .glc-xm__check em {
@@ -1208,7 +1301,7 @@
 .glc-xm__steps li {
 	border: 1px solid var(--xm-line);
 	border-radius: 999px;
-	padding: 0.25em 0.55em;
+	padding: 0.35em 0.7em;
 	font-size: 0.7em;
 }
 
@@ -1217,7 +1310,7 @@
 	color: var(--xm-on-accent);
 	font-weight: 700;
 	font-size: 0.74em;
-	padding: 0.4em 0.6em;
+	padding: 0.5em 0.75em;
 	border-radius: 0.4em;
 }
 
@@ -1236,7 +1329,17 @@
 .glc-xm__brief {
 	display: flex;
 	flex-direction: column;
-	flex: 1;
+	gap: 0.2em;
+	flex: 0 0 auto;
+}
+
+.glc-xm--action {
+	justify-content: flex-start;
+}
+
+.glc-xm--action .glc-xm__cards,
+.glc-xm--action .glc-xm__btn {
+	margin-top: 0.35em;
 }
 
 .glc-xm__editorial {
@@ -1252,11 +1355,17 @@
 .glc-xm__rule {
 	height: 1px;
 	background: var(--xm-line);
-	margin: 0.2em 0 0.6em;
+	margin: 0.15em 0 0.7em;
 }
 
-.glc-xm__chambers .glc-xm__trust {
-	margin-top: 0.55em;
+.glc-xm__chambers .glc-xm__trust,
+.glc-xm__night .glc-xm__trust {
+	margin-top: 0.75em;
+}
+
+.glc-xm__editorial .glc-xm__cards,
+.glc-xm__survey .glc-xm__cards {
+	margin: 0.15em 0 0.7em;
 }
 
 .glc-xm__quote {
@@ -1273,14 +1382,14 @@
 .glc-xm__fields {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
-	gap: 0.35em;
-	margin: 0.5em 0;
+	gap: 0.5em;
+	margin: 0.65em 0 0.75em;
 }
 
 .glc-xm__fields span {
 	border: 1px solid var(--xm-line);
 	border-radius: 0.4em;
-	padding: 0.45em 0.5em;
+	padding: 0.55em 0.65em;
 	color: var(--xm-muted);
 	font-size: 0.72em;
 	background: color-mix(in srgb, var(--xm-paper) 70%, var(--xm-panel));
@@ -1305,6 +1414,7 @@
 .glc-xm--phone .glc-xm__quote,
 .glc-xm--phone .glc-xm__chambers,
 .glc-xm--phone .glc-xm__editorial,
+.glc-xm--phone .glc-xm__materialhead,
 .glc-xm--phone .glc-xm__cards,
 .glc-xm--phone .glc-xm__chips,
 .glc-xm--phone .glc-xm__materials,
@@ -1312,6 +1422,23 @@
 .glc-xm--phone .glc-xm__cards--4,
 .glc-xm--phone .glc-xm__fields {
 	grid-template-columns: 1fr;
+}
+
+.glc-xm--phone {
+	padding: 0.85em 0.8em 0.9em;
+	gap: 0.7em;
+}
+
+.glc-xm--phone .glc-xm__btn {
+	padding: 0.5em 0.9em;
+}
+
+.glc-xm--phone .glc-xm__actions {
+	gap: 0.55em;
+}
+
+.glc-xm--phone .glc-xm__headline {
+	font-size: 1.18em;
 }
 
 .glc-xm--phone .glc-xm__gallery-hero img,
@@ -1330,8 +1457,9 @@
 .glc-xm--phone .glc-xm__bookaction img,
 .glc-xm--phone .glc-xm__survey img,
 .glc-xm--phone .glc-xm__editorial img,
-.glc-xm--phone .glc-xm__chambers img {
-	height: 6.4em;
+.glc-xm--phone .glc-xm__chambers img,
+.glc-xm--phone .glc-xm__materialhead img {
+	height: 6.6em;
 }
 
 .glc-xm--phone .glc-xm__quote aside {
@@ -1350,13 +1478,62 @@
 .glc-xm--canopy,
 .glc-xm--dining,
 .glc-xm--lookbook {
-	padding: 0.7em;
+	padding: 0.8em;
 }
 
 .glc-xm--bleed .glc-xm__bleed,
 .glc-xm--canopy .glc-xm__bleed,
 .glc-xm--dining .glc-xm__bleed,
 .glc-xm--lookbook .glc-xm__look {
-	margin: 0 -0.7em -0.7em;
+	margin: 0 -0.8em -0.8em;
 	border-radius: 0;
+}
+
+/* Laptop homepage sits under an overlapping phone: keep copy left, photo right. */
+.glc-device--laptop .glc-xm--home .glc-xm__gallery-hero > img,
+.glc-device--laptop .glc-xm--home .glc-xm__night > img,
+.glc-device--laptop .glc-xm--home .glc-xm__spa > img,
+.glc-device--laptop .glc-xm--home .glc-xm__survey > img,
+.glc-device--laptop .glc-xm--home .glc-xm__salon > img,
+.glc-device--laptop .glc-xm--home .glc-xm__lessons > img,
+.glc-device--laptop .glc-xm--home .glc-xm__listing > img,
+.glc-device--laptop .glc-xm--home .glc-xm__groom > img {
+	order: 2;
+}
+
+.glc-device--laptop .glc-xm--home .glc-xm__gallery-hero > div,
+.glc-device--laptop .glc-xm--home .glc-xm__night > div,
+.glc-device--laptop .glc-xm--home .glc-xm__spa > div,
+.glc-device--laptop .glc-xm--home .glc-xm__survey > div,
+.glc-device--laptop .glc-xm--home .glc-xm__salon > div,
+.glc-device--laptop .glc-xm--home .glc-xm__lessons > div,
+.glc-device--laptop .glc-xm--home .glc-xm__listing > div,
+.glc-device--laptop .glc-xm--home .glc-xm__groom > div {
+	order: 1;
+}
+
+.glc-device--laptop .glc-xm--home .glc-xm__check {
+	grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+}
+
+.glc-trade-hero__laptop .glc-xm--home .glc-xm__cards,
+.glc-trade-hero__laptop .glc-xm--home .glc-xm__chips,
+.glc-trade-hero__laptop .glc-xm--home .glc-xm__materials,
+.glc-trade-hero__laptop .glc-xm--home .glc-xm__swatches,
+.glc-trade-hero__laptop .glc-xm--home .glc-xm__slots,
+.glc-trade-hero__laptop .glc-xm--home .glc-xm__trust,
+.glc-trade-hero__laptop .glc-xm--home .glc-xm__steps,
+.glc-trade-gallery__item--feature .glc-xm--home .glc-xm__cards,
+.glc-trade-gallery__item--feature .glc-xm--home .glc-xm__chips,
+.glc-trade-gallery__item--feature .glc-xm--home .glc-xm__materials,
+.glc-trade-gallery__item--feature .glc-xm--home .glc-xm__swatches,
+.glc-trade-gallery__item--feature .glc-xm--home .glc-xm__slots,
+.glc-trade-gallery__item--feature .glc-xm--home .glc-xm__trust,
+.glc-trade-gallery__item--feature .glc-xm--home .glc-xm__steps {
+	padding-right: 22%;
+}
+
+.glc-trade-hero__laptop .glc-xm--home .glc-xm__check ol,
+.glc-trade-gallery__item--feature .glc-xm--home .glc-xm__check ol {
+	padding-right: 20%;
 }
