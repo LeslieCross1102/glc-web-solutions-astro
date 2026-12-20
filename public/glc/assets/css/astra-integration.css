@@ -102,7 +102,7 @@ body {
 
 .ast-button,
 .ast-custom-button,
-button:not(.glc-nav__toggle):not(.glc-scheme-toggle):not(.glc-button):not(.glc-offer-banner__close),
+button:not(.glc-nav__toggle):not(.glc-scheme-toggle):not(.glc-button):not(.glc-offer-banner__close):not(.glc-home-blog-carousel__nav),
 .button,
 input[type="button"],
 input[type="submit"],
