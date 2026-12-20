@@ -1,6 +1,7 @@
 import manifest from "./manifest.json";
 import descriptions from "../generated/descriptions.json";
 import { publicOrigin } from "../utils/canonical";
+import { withTradeCarousel } from "../utils/trade-carousel";
 
 export interface RenderedPage {
 	key: string;
@@ -61,7 +62,11 @@ function loadAsset(pathname: string, requestUrl: URL): Promise<string> {
 }
 
 export async function loadRenderedHtml(page: RenderedPage, requestUrl: URL): Promise<string> {
-	return (await loadAsset(`/glc/rendered/${page.key}.html`, requestUrl)).replaceAll("{{origin}}", publicOrigin(requestUrl));
+	const html = (await loadAsset(`/glc/rendered/${page.key}.html`, requestUrl)).replaceAll(
+		"{{origin}}",
+		publicOrigin(requestUrl),
+	);
+	return withTradeCarousel(html);
 }
 
 /** Purged stylesheet for a rendered page, or the shared bundle for its layout combination. */

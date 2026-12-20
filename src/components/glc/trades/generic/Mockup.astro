@@ -1,5 +1,6 @@
 ---
-/** Data-driven device screen for specialist trade pages. Reuses the electrician mockup classes. */
+/** Data-driven device screen for specialist trade pages. Each trade has its own layout. */
+import { specialistDesigns } from "../../../../data/glc/trades/specialist-designs";
 import type { TradeData } from "../../../../data/glc/trades/types";
 
 interface Props {
@@ -10,47 +11,50 @@ interface Props {
 
 const { trade, device, screen } = Astro.props;
 const mock = trade.mockups;
-const mod = device === "phone" ? " glc-vm--phone" : "";
-const screenClass = screen === "action" ? " glc-vm--emergency" : screen === "quote" ? " glc-vm--quote" : " glc-vm--home";
+const design = specialistDesigns[trade.key];
+const phone = device === "phone" ? " glc-xm--phone" : "";
+const style = design
+	? [
+			`--xm-paper:${design.paper}`,
+			`--xm-ink:${design.ink}`,
+			`--xm-muted:${design.muted}`,
+			`--xm-panel:${design.panel}`,
+			`--xm-line:${design.line}`,
+			`--xm-accent:${design.accent}`,
+			`--xm-on-accent:${design.onAccent}`,
+		].join(";")
+	: "";
 ---
 
 {
-	mock && (
-		<div class={`glc-vm glc-vm--generic${screenClass}${mod}`} style={`--glc-vm-blue:${mock.accent}`}>
-			<header class="glc-vm__nav">
-				<span class="glc-vm__brand">
-					<span class="glc-vm__bolt" />
+	mock && design && (
+		<div class={`glc-xm glc-xm--${design.layout} glc-xm--${screen}${phone}`} style={style}>
+			<header class="glc-xm__nav">
+				<span class="glc-xm__brand">
+					<span class="glc-xm__mark">{design.mark}</span>
 					{mock.brand}
 				</span>
-				<nav class="glc-vm__links">
+				<nav class="glc-xm__links">
 					{mock.nav.map((item) => (
 						<span>{item}</span>
 					))}
 				</nav>
-				<span class="glc-vm__nav-cta">{screen === "action" ? mock.action.cta : mock.navCta}</span>
+				<span class="glc-xm__nav-cta">{screen === "action" ? mock.action.cta : mock.navCta}</span>
 			</header>
 
-			{screen === "home" && (
+			{screen === "home" && design.layout === "urgent" && (
 				<>
-					<div class="glc-vm__hero">
-						<div class="glc-vm__copy">
-							<span class="glc-vm__pill">{mock.home.pill}</span>
-							<p class="glc-vm__headline">{mock.home.headline}</p>
-							<p class="glc-vm__lede">{mock.home.lede}</p>
-							<div class="glc-vm__actions">
-								<span class="glc-vm__btn glc-vm__btn--primary">{mock.home.primary}</span>
-								<span class="glc-vm__btn glc-vm__btn--warn">{mock.home.secondary}</span>
-							</div>
+					<div class="glc-xm__banner">
+						<img src={design.photo} alt="" width="960" height="600" />
+						<div>
+							<span class="glc-xm__kicker">{mock.home.pill}</span>
+							<p class="glc-xm__headline">{mock.home.headline}</p>
+							<span class="glc-xm__btn">{mock.home.secondary}</span>
 						</div>
 					</div>
-					<div class="glc-vm__trust">
-						{mock.home.trust.map((item) => (
-							<span>{item}</span>
-						))}
-					</div>
-					<div class="glc-vm__cards">
+					<div class="glc-xm__cards">
 						{mock.home.cards.map((card) => (
-							<article class={card.urgent ? "glc-vm__cards-urgent" : undefined}>
+							<article>
 								<strong>{card.title}</strong>
 								<span>{card.text}</span>
 							</article>
@@ -59,18 +63,390 @@ const screenClass = screen === "action" ? " glc-vm--emergency" : screen === "quo
 				</>
 			)}
 
-			{screen === "action" && (
+			{screen === "home" && design.layout === "gallery" && (
 				<>
-					<div class="glc-vm__centre">
-						<span class="glc-vm__alert">{mock.action.alert}</span>
-						<p class="glc-vm__headline">{mock.action.headline}</p>
-						<p class="glc-vm__lede">{mock.action.lede}</p>
-						<span class="glc-vm__btn glc-vm__btn--primary glc-vm__btn--wide">{mock.action.cta}</span>
+					<div class="glc-xm__gallery-hero">
+						<img src={design.photo} alt="" width="960" height="600" />
+						<div>
+							<span class="glc-xm__kicker">{mock.home.pill}</span>
+							<p class="glc-xm__headline">{mock.home.headline}</p>
+							<p class="glc-xm__lede">{mock.home.lede}</p>
+							<span class="glc-xm__btn">{mock.home.primary}</span>
+						</div>
 					</div>
-					<div class="glc-vm__faults">
+					<div class="glc-xm__chips">
+						{mock.home.cards.map((card) => (
+							<article>
+								<strong>{card.title}</strong>
+								<span>{card.text}</span>
+							</article>
+						))}
+					</div>
+				</>
+			)}
+
+			{screen === "home" && design.layout === "split" && (
+				<>
+					<div class="glc-xm__split">
+						<div>
+							<span class="glc-xm__kicker">{mock.home.pill}</span>
+							<p class="glc-xm__headline">{mock.home.headline}</p>
+							<p class="glc-xm__lede">{mock.home.lede}</p>
+							<div class="glc-xm__actions">
+								<span class="glc-xm__btn">{mock.home.primary}</span>
+								<span class="glc-xm__btn glc-xm__btn--ghost">{mock.home.secondary}</span>
+							</div>
+						</div>
+						<img src={design.photo} alt="" width="960" height="600" />
+					</div>
+					<div class="glc-xm__trust">
+						{mock.home.trust.map((item) => (
+							<span>{item}</span>
+						))}
+					</div>
+				</>
+			)}
+
+			{screen === "home" && design.layout === "swatch" && (
+				<>
+					<div class="glc-xm__swatch">
+						<div class="glc-xm__swatch-copy">
+							<span class="glc-xm__kicker">{mock.home.pill}</span>
+							<p class="glc-xm__headline">{mock.home.headline}</p>
+							<p class="glc-xm__lede">{mock.home.lede}</p>
+							<span class="glc-xm__btn">{mock.home.primary}</span>
+						</div>
+						<img src={design.photo} alt="" width="960" height="600" />
+					</div>
+					<div class="glc-xm__swatches">
+						{mock.home.cards.map((card) => (
+							<article>
+								<i></i>
+								<strong>{card.title}</strong>
+								<span>{card.text}</span>
+							</article>
+						))}
+					</div>
+				</>
+			)}
+
+			{screen === "home" && design.layout === "nightcall" && (
+				<div class="glc-xm__night">
+					<img src={design.photo} alt="" width="960" height="600" />
+					<div>
+						<span class="glc-xm__kicker">{mock.home.pill}</span>
+						<p class="glc-xm__headline">{mock.home.headline}</p>
+						<p class="glc-xm__lede">{mock.home.lede}</p>
+						<span class="glc-xm__btn glc-xm__btn--wide">{mock.home.primary}</span>
+					</div>
+				</div>
+			)}
+
+			{screen === "home" && design.layout === "checklist" && (
+				<div class="glc-xm__check">
+					<div>
+						<span class="glc-xm__kicker">{mock.home.pill}</span>
+						<p class="glc-xm__headline">{mock.home.headline}</p>
+						<p class="glc-xm__lede">{mock.home.lede}</p>
+						<img src={design.photo} alt="" width="960" height="600" />
+						<span class="glc-xm__btn">{mock.home.primary}</span>
+					</div>
+					<ol>
+						{mock.home.cards.map((card, index) => (
+							<li>
+								<em>{index + 1}</em>
+								<div>
+									<strong>{card.title}</strong>
+									<span>{card.text}</span>
+								</div>
+							</li>
+						))}
+					</ol>
+				</div>
+			)}
+
+			{screen === "home" && design.layout === "booking" && (
+				<>
+					<div class="glc-xm__bookhead">
+						<div>
+							<span class="glc-xm__kicker">{mock.home.pill}</span>
+							<p class="glc-xm__headline">{mock.home.headline}</p>
+							<p class="glc-xm__lede">{mock.home.lede}</p>
+						</div>
+						<img src={design.photo} alt="" width="960" height="600" />
+					</div>
+					<div class="glc-xm__slots">
+						<span>Mon</span>
+						<span class="is-on">Tue</span>
+						<span>Wed</span>
+						<span>Thu</span>
+						<span>Fri</span>
+					</div>
+					<span class="glc-xm__btn">{mock.home.primary}</span>
+				</>
+			)}
+
+			{screen === "home" && (design.layout === "bleed" || design.layout === "canopy" || design.layout === "dining") && (
+				<div class="glc-xm__bleed">
+					<img src={design.photo} alt="" width="960" height="600" />
+					<div>
+						<span class="glc-xm__kicker">{mock.home.pill}</span>
+						<p class="glc-xm__headline">{mock.home.headline}</p>
+						<p class="glc-xm__lede">{mock.home.lede}</p>
+						<span class="glc-xm__btn">{mock.home.primary}</span>
+					</div>
+				</div>
+			)}
+
+			{screen === "home" && design.layout === "timeline" && (
+				<>
+					<div class="glc-xm__timehead">
+						<div>
+							<span class="glc-xm__kicker">{mock.home.pill}</span>
+							<p class="glc-xm__headline">{mock.home.headline}</p>
+							<span class="glc-xm__btn">{mock.home.primary}</span>
+						</div>
+						<img src={design.photo} alt="" width="960" height="600" />
+					</div>
+					<ol class="glc-xm__steps">
+						{mock.quote.steps.map((step) => (
+							<li>{step}</li>
+						))}
+					</ol>
+				</>
+			)}
+
+			{screen === "home" && design.layout === "alert" && (
+				<>
+					<div class="glc-xm__alertbar">{mock.action.alert}</div>
+					<div class="glc-xm__split">
+						<div>
+							<p class="glc-xm__headline">{mock.home.headline}</p>
+							<p class="glc-xm__lede">{mock.home.lede}</p>
+							<span class="glc-xm__btn">{mock.home.primary}</span>
+						</div>
+						<img src={design.photo} alt="" width="960" height="600" />
+					</div>
+				</>
+			)}
+
+			{screen === "home" && design.layout === "lookbook" && (
+				<div class="glc-xm__look">
+					<img src={design.photo} alt="" width="960" height="600" />
+					<div>
+						<span class="glc-xm__kicker">{mock.brand}</span>
+						<p class="glc-xm__headline">{mock.home.headline}</p>
+						<span class="glc-xm__btn">{mock.home.primary}</span>
+					</div>
+				</div>
+			)}
+
+			{screen === "home" && design.layout === "spa" && (
+				<>
+					<div class="glc-xm__spa">
+						<img src={design.photo} alt="" width="960" height="600" />
+						<div>
+							<span class="glc-xm__kicker">{mock.home.pill}</span>
+							<p class="glc-xm__headline">{mock.home.headline}</p>
+							<p class="glc-xm__lede">{mock.home.lede}</p>
+							<span class="glc-xm__btn">{mock.home.primary}</span>
+						</div>
+					</div>
+					<div class="glc-xm__trust">
+						{mock.home.trust.map((item) => (
+							<span>{item}</span>
+						))}
+					</div>
+				</>
+			)}
+
+			{screen === "home" && design.layout === "material" && (
+				<>
+					<img class="glc-xm__wide" src={design.photo} alt="" width="960" height="600" />
+					<div class="glc-xm__materials">
+						{mock.home.cards.map((card) => (
+							<article>
+								<strong>{card.title}</strong>
+								<span>{card.text}</span>
+							</article>
+						))}
+					</div>
+				</>
+			)}
+
+			{screen === "home" && design.layout === "survey" && (
+				<div class="glc-xm__survey">
+					<img src={design.photo} alt="" width="960" height="600" />
+					<div>
+						<span class="glc-xm__kicker">{mock.home.pill}</span>
+						<p class="glc-xm__headline">{mock.home.headline}</p>
+						<div class="glc-xm__cards">
+							{mock.home.cards.map((card) => (
+								<article>
+									<strong>{card.title}</strong>
+									<span>{card.text}</span>
+								</article>
+							))}
+						</div>
+						<span class="glc-xm__btn">{mock.home.primary}</span>
+					</div>
+				</div>
+			)}
+
+			{screen === "home" && (design.layout === "clinic" || design.layout === "care") && (
+				<>
+					<div class="glc-xm__clinic">
+						<div>
+							<span class="glc-xm__kicker">{mock.home.pill}</span>
+							<p class="glc-xm__headline">{mock.home.headline}</p>
+							<p class="glc-xm__lede">{mock.home.lede}</p>
+							<span class="glc-xm__btn">{mock.home.primary}</span>
+						</div>
+						<img src={design.photo} alt="" width="960" height="600" />
+					</div>
+					<div class="glc-xm__slots">
+						<span>09:00</span>
+						<span class="is-on">11:30</span>
+						<span>14:00</span>
+						<span>16:30</span>
+					</div>
+				</>
+			)}
+
+			{screen === "home" && design.layout === "salon" && (
+				<div class="glc-xm__salon">
+					<img src={design.photo} alt="" width="960" height="600" />
+					<div>
+						<span class="glc-xm__kicker">{mock.home.pill}</span>
+						<p class="glc-xm__headline">{mock.home.headline}</p>
+						<ul>
+							{mock.home.cards.map((card) => (
+								<li>
+									<strong>{card.title}</strong>
+									<span>{card.text}</span>
+								</li>
+							))}
+						</ul>
+						<span class="glc-xm__btn">{mock.home.primary}</span>
+					</div>
+				</div>
+			)}
+
+			{screen === "home" && design.layout === "menu" && (
+				<div class="glc-xm__menu">
+					<div>
+						<span class="glc-xm__kicker">{mock.home.pill}</span>
+						<p class="glc-xm__headline">{mock.home.headline}</p>
+						<ul>
+							{mock.home.cards.map((card) => (
+								<li>
+									<strong>{card.title}</strong>
+									<span>{card.text}</span>
+								</li>
+							))}
+						</ul>
+						<span class="glc-xm__btn">{mock.home.primary}</span>
+					</div>
+					<img src={design.photo} alt="" width="960" height="600" />
+				</div>
+			)}
+
+			{screen === "home" && design.layout === "editorial" && (
+				<div class="glc-xm__editorial">
+					<div>
+						<span class="glc-xm__kicker">{mock.home.pill}</span>
+						<p class="glc-xm__headline">{mock.home.headline}</p>
+						<p class="glc-xm__lede">{mock.home.lede}</p>
+						<div class="glc-xm__rule"></div>
+						<div class="glc-xm__cards">
+							{mock.home.cards.map((card) => (
+								<article>
+									<strong>{card.title}</strong>
+									<span>{card.text}</span>
+								</article>
+							))}
+						</div>
+						<span class="glc-xm__btn">{mock.home.primary}</span>
+					</div>
+					<img src={design.photo} alt="" width="960" height="600" />
+				</div>
+			)}
+
+			{screen === "home" && design.layout === "chambers" && (
+				<div class="glc-xm__chambers">
+					<div>
+						<span class="glc-xm__kicker">{mock.home.pill}</span>
+						<p class="glc-xm__headline">{mock.home.headline}</p>
+						<p class="glc-xm__lede">{mock.home.lede}</p>
+						<span class="glc-xm__btn">{mock.home.primary}</span>
+						<div class="glc-xm__trust">
+							{mock.home.trust.map((item) => (
+								<span>{item}</span>
+							))}
+						</div>
+					</div>
+					<img src={design.photo} alt="" width="960" height="600" />
+				</div>
+			)}
+
+			{screen === "home" && design.layout === "lessons" && (
+				<div class="glc-xm__lessons">
+					<img src={design.photo} alt="" width="960" height="600" />
+					<div>
+						<span class="glc-xm__kicker">{mock.home.pill}</span>
+						<p class="glc-xm__headline">{mock.home.headline}</p>
+						<div class="glc-xm__slots">
+							<span>1 hr</span>
+							<span class="is-on">2 hr</span>
+							<span>Pass plan</span>
+						</div>
+						<span class="glc-xm__btn">{mock.home.primary}</span>
+					</div>
+				</div>
+			)}
+
+			{screen === "home" && design.layout === "listings" && (
+				<div class="glc-xm__listing">
+					<img src={design.photo} alt="" width="960" height="600" />
+					<div>
+						<span class="glc-xm__kicker">{mock.home.pill}</span>
+						<p class="glc-xm__headline">{mock.home.headline}</p>
+						<p class="glc-xm__lede">{mock.home.lede}</p>
+						<span class="glc-xm__btn">{mock.home.primary}</span>
+					</div>
+				</div>
+			)}
+
+			{screen === "home" && design.layout === "groom" && (
+				<div class="glc-xm__groom">
+					<img src={design.photo} alt="" width="960" height="600" />
+					<div>
+						<span class="glc-xm__kicker">{mock.home.pill}</span>
+						<p class="glc-xm__headline">{mock.home.headline}</p>
+						<div class="glc-xm__chips">
+							{mock.home.cards.map((card) => (
+								<article>
+									<strong>{card.title}</strong>
+									<span>{card.text}</span>
+								</article>
+							))}
+						</div>
+						<span class="glc-xm__btn">{mock.home.primary}</span>
+					</div>
+				</div>
+			)}
+
+			{screen === "action" && design.kind === "call" && (
+				<>
+					<div class="glc-xm__call">
+						<span class="glc-xm__kicker">{mock.action.alert}</span>
+						<p class="glc-xm__headline">{mock.action.headline}</p>
+						<p class="glc-xm__lede">{mock.action.lede}</p>
+						<span class="glc-xm__btn glc-xm__btn--wide">{mock.action.cta}</span>
+					</div>
+					<div class="glc-xm__cards glc-xm__cards--4">
 						{mock.action.items.map((item) => (
 							<article>
-								<span class="glc-vm__fault-ico">{item.icon}</span>
 								<strong>{item.title}</strong>
 								<span>{item.text}</span>
 							</article>
@@ -79,35 +455,85 @@ const screenClass = screen === "action" ? " glc-vm--emergency" : screen === "quo
 				</>
 			)}
 
-			{screen === "quote" && (
-				<div class="glc-vm__quote">
-					<div class="glc-vm__quote-main">
-						<p class="glc-vm__headline">{mock.quote.headline}</p>
-						<p class="glc-vm__lede">{mock.quote.lede}</p>
-						<div class="glc-vm__steps">
-							{mock.quote.steps.map((step, index) => (
-								<span class={index === 0 ? "is-active" : undefined}>{step}</span>
+			{screen === "action" && design.kind === "choose" && (
+				<>
+					<p class="glc-xm__headline">{mock.action.headline}</p>
+					<p class="glc-xm__lede">{mock.action.lede}</p>
+					<div class="glc-xm__cards glc-xm__cards--4">
+						{mock.action.items.map((item) => (
+							<article>
+								<strong>{item.title}</strong>
+								<span>{item.text}</span>
+							</article>
+						))}
+					</div>
+					<span class="glc-xm__btn">{mock.action.cta}</span>
+				</>
+			)}
+
+			{screen === "action" && design.kind === "book" && (
+				<div class="glc-xm__bookaction">
+					<div>
+						<span class="glc-xm__kicker">{mock.action.alert}</span>
+						<p class="glc-xm__headline">{mock.action.headline}</p>
+						<p class="glc-xm__lede">{mock.action.lede}</p>
+						<div class="glc-xm__slots">
+							{mock.action.items.map((item, index) => (
+								<span class={index === 0 ? "is-on" : undefined}>{item.title}</span>
 							))}
 						</div>
-						<div class="glc-vm__quote-types">
-							{mock.quote.types.map((type, index) => (
-								<article class={index === 0 ? "is-active" : undefined}>
+						<span class="glc-xm__btn">{mock.action.cta}</span>
+					</div>
+					<img src={design.photo} alt="" width="960" height="600" />
+				</div>
+			)}
+
+			{screen === "action" && design.kind === "brief" && (
+				<div class="glc-xm__brief">
+					<span class="glc-xm__kicker">{mock.action.alert}</span>
+					<p class="glc-xm__headline">{mock.action.headline}</p>
+					<p class="glc-xm__lede">{mock.action.lede}</p>
+					<div class="glc-xm__cards">
+						{mock.action.items.slice(0, 3).map((item) => (
+							<article>
+								<strong>{item.title}</strong>
+								<span>{item.text}</span>
+							</article>
+						))}
+					</div>
+					<span class="glc-xm__btn">{mock.action.cta}</span>
+				</div>
+			)}
+
+			{screen === "quote" && (
+				<div class="glc-xm__quote">
+					<div>
+						<p class="glc-xm__headline">{mock.quote.headline}</p>
+						<p class="glc-xm__lede">{mock.quote.lede}</p>
+						<div class="glc-xm__slots">
+							{mock.quote.steps.map((step, index) => (
+								<span class={index === 0 ? "is-on" : undefined}>{step}</span>
+							))}
+						</div>
+						<div class="glc-xm__cards">
+							{mock.quote.types.map((type) => (
+								<article>
 									<strong>{type.title}</strong>
 									<span>{type.text}</span>
 								</article>
 							))}
 						</div>
-						<div class="glc-vm__fields">
+						<div class="glc-xm__fields">
 							{mock.quote.fields.map((field) => (
 								<span>{field}</span>
 							))}
 						</div>
-						<span class="glc-vm__btn glc-vm__btn--primary">{mock.quote.cta}</span>
+						<span class="glc-xm__btn">{mock.quote.cta}</span>
 					</div>
-					<aside class="glc-vm__quote-side">
+					<aside>
 						<strong>{mock.quote.sideTitle}</strong>
 						<p>{mock.quote.sideText}</p>
-						<span class="glc-vm__btn glc-vm__btn--warn">{mock.quote.sideCta}</span>
+						<span class="glc-xm__btn glc-xm__btn--ghost">{mock.quote.sideCta}</span>
 					</aside>
 				</div>
 			)}

@@ -781,3 +781,582 @@
 		max-width: 20ch;
 	}
 }
+
+/* Specialist example sites — each trade has its own layout ---------------- */
+
+.glc-device--xm .glc-device__screen {
+	background: #111;
+}
+
+.glc-xm {
+	height: 100%;
+	padding: 0.8em 0.9em 0.9em;
+	color: var(--xm-ink);
+	background: var(--xm-paper);
+	font-family: var(--glc-font-body), system-ui, sans-serif;
+	font-size: clamp(10px, 2.7cqi, 15px);
+	line-height: 1.35;
+	display: flex;
+	flex-direction: column;
+	gap: 0.65em;
+	overflow: hidden;
+}
+
+.glc-device--phone .glc-xm {
+	font-size: clamp(11px, 4.6cqi, 14px);
+}
+
+.glc-xm__nav {
+	display: flex;
+	align-items: center;
+	gap: 0.65em;
+	flex-shrink: 0;
+}
+
+.glc-xm__brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35em;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.glc-xm__mark {
+	width: 1.15em;
+	height: 1.15em;
+	border-radius: 0.28em;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--xm-accent);
+	color: var(--xm-on-accent);
+	font-size: 0.72em;
+}
+
+.glc-xm__links {
+	display: none;
+	gap: 0.8em;
+	margin-left: auto;
+	color: var(--xm-muted);
+	font-size: 0.76em;
+}
+
+.glc-device--laptop .glc-xm__links {
+	display: flex;
+}
+
+.glc-xm__nav-cta,
+.glc-xm__btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--xm-accent);
+	color: var(--xm-on-accent);
+	font-weight: 700;
+	border-radius: 999px;
+	white-space: nowrap;
+}
+
+.glc-xm__nav-cta {
+	margin-left: auto;
+	font-size: 0.7em;
+	padding: 0.32em 0.65em;
+}
+
+.glc-device--laptop .glc-xm__nav-cta {
+	margin-left: 0.3em;
+}
+
+.glc-xm__btn {
+	font-size: 0.76em;
+	padding: 0.42em 0.75em;
+	align-self: flex-start;
+}
+
+.glc-xm__btn--ghost {
+	background: transparent;
+	color: var(--xm-ink);
+	border: 1px solid var(--xm-line);
+}
+
+.glc-xm__btn--wide {
+	width: 100%;
+	align-self: stretch;
+}
+
+.glc-xm__kicker {
+	display: inline-flex;
+	font-size: 0.66em;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--xm-accent);
+	margin-bottom: 0.35em;
+}
+
+.glc-xm__headline {
+	margin: 0 0 0.35em;
+	font-family: var(--glc-font-headline), system-ui, sans-serif;
+	font-size: 1.28em;
+	font-weight: 750;
+	line-height: 1.15;
+	letter-spacing: -0.03em;
+	overflow-wrap: break-word;
+}
+
+.glc-xm__lede {
+	margin: 0 0 0.6em;
+	color: var(--xm-muted);
+	font-size: 0.8em;
+	overflow-wrap: break-word;
+}
+
+.glc-xm__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35em;
+}
+
+.glc-xm img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.glc-xm__cards,
+.glc-xm__chips,
+.glc-xm__materials,
+.glc-xm__swatches {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0.4em;
+}
+
+.glc-xm__cards--4 {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.glc-xm__cards article,
+.glc-xm__chips article,
+.glc-xm__materials article,
+.glc-xm__swatches article,
+.glc-xm__quote aside {
+	background: var(--xm-panel);
+	border: 1px solid var(--xm-line);
+	border-radius: 0.5em;
+	padding: 0.5em 0.55em;
+	display: flex;
+	flex-direction: column;
+	gap: 0.12em;
+	min-width: 0;
+}
+
+.glc-xm__cards strong,
+.glc-xm__chips strong,
+.glc-xm__materials strong,
+.glc-xm__swatches strong {
+	font-size: 0.8em;
+}
+
+.glc-xm__cards span,
+.glc-xm__chips span,
+.glc-xm__materials span,
+.glc-xm__swatches span {
+	color: var(--xm-muted);
+	font-size: 0.68em;
+	overflow-wrap: anywhere;
+}
+
+.glc-xm__trust,
+.glc-xm__slots {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35em;
+}
+
+.glc-xm__trust span,
+.glc-xm__slots span {
+	border: 1px solid var(--xm-line);
+	border-radius: 999px;
+	padding: 0.22em 0.5em;
+	font-size: 0.68em;
+	color: var(--xm-muted);
+}
+
+.glc-xm__slots .is-on {
+	background: var(--xm-accent);
+	border-color: transparent;
+	color: var(--xm-on-accent);
+	font-weight: 700;
+}
+
+.glc-xm__banner,
+.glc-xm__gallery-hero,
+.glc-xm__split,
+.glc-xm__swatch,
+.glc-xm__night,
+.glc-xm__check,
+.glc-xm__bookhead,
+.glc-xm__timehead,
+.glc-xm__spa,
+.glc-xm__survey,
+.glc-xm__clinic,
+.glc-xm__salon,
+.glc-xm__menu,
+.glc-xm__lessons,
+.glc-xm__listing,
+.glc-xm__groom,
+.glc-xm__bookaction,
+.glc-xm__quote,
+.glc-xm__chambers {
+	display: grid;
+	gap: 0.7em;
+	min-height: 0;
+	flex: 1;
+}
+
+.glc-xm__banner,
+.glc-xm__bleed,
+.glc-xm__look {
+	position: relative;
+	flex: 1;
+	min-height: 0;
+	border-radius: 0.6em;
+	overflow: hidden;
+}
+
+.glc-xm__banner img,
+.glc-xm__bleed img,
+.glc-xm__look img,
+.glc-xm__wide {
+	position: absolute;
+	inset: 0;
+}
+
+.glc-xm__wide {
+	position: relative;
+	height: 7.2em;
+	border-radius: 0.55em;
+	flex-shrink: 0;
+}
+
+.glc-xm__banner > div,
+.glc-xm__bleed > div,
+.glc-xm__look > div {
+	position: relative;
+	z-index: 1;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	padding: 0.8em 28% 0.8em 0.8em;
+	background: linear-gradient(180deg, transparent 20%, rgba(0, 0, 0, 0.72));
+	color: #fff;
+}
+
+.glc-xm--phone .glc-xm__banner > div,
+.glc-xm--phone .glc-xm__bleed > div,
+.glc-xm--phone .glc-xm__look > div {
+	padding-right: 0.8em;
+}
+
+.glc-xm__banner .glc-xm__kicker,
+.glc-xm__bleed .glc-xm__kicker,
+.glc-xm__look .glc-xm__kicker,
+.glc-xm__banner .glc-xm__lede,
+.glc-xm__bleed .glc-xm__lede {
+	color: #f8fafc;
+}
+
+.glc-xm__gallery-hero,
+.glc-xm__split,
+.glc-xm__swatch,
+.glc-xm__night,
+.glc-xm__check,
+.glc-xm__bookhead,
+.glc-xm__timehead,
+.glc-xm__spa,
+.glc-xm__clinic,
+.glc-xm__salon,
+.glc-xm__menu,
+.glc-xm__lessons,
+.glc-xm__listing,
+.glc-xm__groom,
+.glc-xm__bookaction,
+.glc-xm__chambers,
+.glc-xm__editorial {
+	grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+	align-items: stretch;
+}
+
+.glc-xm__split {
+	align-items: stretch;
+}
+
+.glc-xm__split > div {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}
+
+.glc-xm__split > img {
+	height: 100%;
+	min-height: 11em;
+}
+
+.glc-xm__gallery-hero img,
+.glc-xm__split > img,
+.glc-xm__swatch img,
+.glc-xm__night img,
+.glc-xm__bookhead img,
+.glc-xm__timehead img,
+.glc-xm__spa img,
+.glc-xm__clinic img,
+.glc-xm__salon img,
+.glc-xm__menu img,
+.glc-xm__lessons img,
+.glc-xm__listing img,
+.glc-xm__groom img,
+.glc-xm__bookaction img,
+.glc-xm__editorial img,
+.glc-xm__chambers img {
+	border-radius: 0.55em;
+	min-height: 0;
+}
+
+.glc-xm__survey {
+	grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+}
+
+.glc-xm__survey img {
+	border-radius: 0.55em;
+}
+
+.glc-xm__survey .glc-xm__cards {
+	grid-template-columns: 1fr;
+	margin-bottom: 0.5em;
+}
+
+.glc-xm__check ol,
+.glc-xm__steps,
+.glc-xm__salon ul,
+.glc-xm__menu ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 0.4em;
+}
+
+.glc-xm__check {
+	align-items: start;
+}
+
+.glc-xm__check img {
+	height: 5.4em;
+	border-radius: 0.45em;
+	margin: 0.35em 0 0.5em;
+}
+
+.glc-xm__check li div,
+.glc-xm__salon li,
+.glc-xm__menu li {
+	min-width: 0;
+}
+
+.glc-xm__check li div {
+	display: flex;
+	flex-direction: column;
+	gap: 0.08em;
+}
+
+.glc-xm__check li span {
+	color: var(--xm-muted);
+	font-size: 0.7em;
+}
+
+.glc-xm__check li,
+.glc-xm__salon li,
+.glc-xm__menu li {
+	display: flex;
+	gap: 0.45em;
+	align-items: flex-start;
+	background: var(--xm-panel);
+	border: 1px solid var(--xm-line);
+	border-radius: 0.45em;
+	padding: 0.4em 0.5em;
+}
+
+.glc-xm__check em {
+	font-style: normal;
+	font-weight: 800;
+	color: var(--xm-accent);
+}
+
+.glc-xm__salon li,
+.glc-xm__menu li {
+	justify-content: space-between;
+}
+
+.glc-xm__steps {
+	flex-direction: row;
+	flex-wrap: wrap;
+}
+
+.glc-xm__steps li {
+	border: 1px solid var(--xm-line);
+	border-radius: 999px;
+	padding: 0.25em 0.55em;
+	font-size: 0.7em;
+}
+
+.glc-xm__alertbar {
+	background: var(--xm-accent);
+	color: var(--xm-on-accent);
+	font-weight: 700;
+	font-size: 0.74em;
+	padding: 0.4em 0.6em;
+	border-radius: 0.4em;
+}
+
+.glc-xm__swatches i {
+	display: block;
+	height: 0.7em;
+	border-radius: 999px;
+	background: var(--xm-accent);
+	margin-bottom: 0.25em;
+}
+
+.glc-xm__swatches article:nth-child(2) i { background: #93c5fd; }
+.glc-xm__swatches article:nth-child(3) i { background: #1e3a8a; }
+
+.glc-xm__call,
+.glc-xm__brief {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+}
+
+.glc-xm__editorial {
+	display: grid;
+	flex: 1;
+}
+
+.glc-xm__editorial .glc-xm__headline,
+.glc-xm__chambers .glc-xm__headline {
+	font-size: 1.45em;
+}
+
+.glc-xm__rule {
+	height: 1px;
+	background: var(--xm-line);
+	margin: 0.2em 0 0.6em;
+}
+
+.glc-xm__chambers .glc-xm__trust {
+	margin-top: 0.55em;
+}
+
+.glc-xm__quote {
+	grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.75fr);
+	align-items: start;
+}
+
+.glc-xm__quote aside p {
+	margin: 0.3em 0 0.55em;
+	color: var(--xm-muted);
+	font-size: 0.74em;
+}
+
+.glc-xm__fields {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0.35em;
+	margin: 0.5em 0;
+}
+
+.glc-xm__fields span {
+	border: 1px solid var(--xm-line);
+	border-radius: 0.4em;
+	padding: 0.45em 0.5em;
+	color: var(--xm-muted);
+	font-size: 0.72em;
+	background: color-mix(in srgb, var(--xm-paper) 70%, var(--xm-panel));
+}
+
+.glc-xm--phone .glc-xm__gallery-hero,
+.glc-xm--phone .glc-xm__split,
+.glc-xm--phone .glc-xm__swatch,
+.glc-xm--phone .glc-xm__night,
+.glc-xm--phone .glc-xm__check,
+.glc-xm--phone .glc-xm__bookhead,
+.glc-xm--phone .glc-xm__timehead,
+.glc-xm--phone .glc-xm__spa,
+.glc-xm--phone .glc-xm__survey,
+.glc-xm--phone .glc-xm__clinic,
+.glc-xm--phone .glc-xm__salon,
+.glc-xm--phone .glc-xm__menu,
+.glc-xm--phone .glc-xm__lessons,
+.glc-xm--phone .glc-xm__listing,
+.glc-xm--phone .glc-xm__groom,
+.glc-xm--phone .glc-xm__bookaction,
+.glc-xm--phone .glc-xm__quote,
+.glc-xm--phone .glc-xm__chambers,
+.glc-xm--phone .glc-xm__editorial,
+.glc-xm--phone .glc-xm__cards,
+.glc-xm--phone .glc-xm__chips,
+.glc-xm--phone .glc-xm__materials,
+.glc-xm--phone .glc-xm__swatches,
+.glc-xm--phone .glc-xm__cards--4,
+.glc-xm--phone .glc-xm__fields {
+	grid-template-columns: 1fr;
+}
+
+.glc-xm--phone .glc-xm__gallery-hero img,
+.glc-xm--phone .glc-xm__split img,
+.glc-xm--phone .glc-xm__swatch img,
+.glc-xm--phone .glc-xm__night img,
+.glc-xm--phone .glc-xm__bookhead img,
+.glc-xm--phone .glc-xm__timehead img,
+.glc-xm--phone .glc-xm__spa img,
+.glc-xm--phone .glc-xm__clinic img,
+.glc-xm--phone .glc-xm__salon img,
+.glc-xm--phone .glc-xm__menu img,
+.glc-xm--phone .glc-xm__lessons img,
+.glc-xm--phone .glc-xm__listing img,
+.glc-xm--phone .glc-xm__groom img,
+.glc-xm--phone .glc-xm__bookaction img,
+.glc-xm--phone .glc-xm__survey img,
+.glc-xm--phone .glc-xm__editorial img,
+.glc-xm--phone .glc-xm__chambers img {
+	height: 6.4em;
+}
+
+.glc-xm--phone .glc-xm__quote aside {
+	display: none;
+}
+
+.glc-xm--lookbook .glc-xm__nav,
+.glc-xm--bleed .glc-xm__nav,
+.glc-xm--canopy .glc-xm__nav,
+.glc-xm--dining .glc-xm__nav {
+	position: relative;
+	z-index: 2;
+}
+
+.glc-xm--bleed,
+.glc-xm--canopy,
+.glc-xm--dining,
+.glc-xm--lookbook {
+	padding: 0.7em;
+}
+
+.glc-xm--bleed .glc-xm__bleed,
+.glc-xm--canopy .glc-xm__bleed,
+.glc-xm--dining .glc-xm__bleed,
+.glc-xm--lookbook .glc-xm__look {
+	margin: 0 -0.7em -0.7em;
+	border-radius: 0;
+}

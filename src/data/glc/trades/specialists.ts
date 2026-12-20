@@ -40,7 +40,7 @@ function specialist(spec: SpecialistSpec): TradeData {
 		bodyClass: ["glc-front", "glc-location", "glc-trade", `glc-${spec.key}`],
 		urlLabel: spec.urlLabel,
 		screens,
-		deviceClass: "",
+		deviceClass: "glc-device--xm",
 		whatsappMessage: `Hello, I would like website design, build and hosting for my ${spec.singular} business in London / the South-East.`,
 		hero: {
 			eyebrow: `Website design for ${spec.name} · London & the South-East`,
