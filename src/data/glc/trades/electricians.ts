@@ -1,11 +1,12 @@
 import { areasPlaces, contactUrl, offerUrl, ourWorkUrl } from "./shared";
+import { applyStitchExample } from "./stitch-examples";
 import type { TradeData } from "./types";
 
 export const electricians: TradeData = {
 	key: "electricians",
 	slugs: ["website-design-for-electricians", "electrician-website-design", "website-design-for-electricians-london"],
 	bodyClass: ["glc-front", "glc-location", "glc-electricians"],
-	urlLabel: "voltmaster.uk",
+	urlLabel: "glcelectrician.co.uk",
 	screens: ["home", "emergency", "quote"],
 	deviceClass: "",
 	whatsappMessage:
@@ -145,3 +146,5 @@ export const electricians: TradeData = {
 			"Tell us about your electrical business in London or the South-East and claim the free website design offer.",
 	},
 };
+
+applyStitchExample(electricians);

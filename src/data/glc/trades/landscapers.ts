@@ -1,4 +1,5 @@
 import { areasPlaces, contactUrl, offerUrl, ourWorkUrl } from "./shared";
+import { applyStitchExample } from "./stitch-examples";
 import type { TradeData } from "./types";
 
 export const landscapers: TradeData = {
@@ -143,3 +144,5 @@ export const landscapers: TradeData = {
 			"Tell us about your landscaping business in London or the South-East and claim the free website design offer.",
 	},
 };
+
+applyStitchExample(landscapers);

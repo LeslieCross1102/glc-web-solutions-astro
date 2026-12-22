@@ -1,0 +1,396 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enquire &amp; Book a Consultation — GLC Solicitor | London &amp; South East</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brass-accent': '#B08D47',
+        'brass-tint': '#F5ECD7',
+        'success': '#1B5E3A',
+        'warning': '#8A5A00',
+        'light-primary': '#032517',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B3B2B',
+        'light-on-primary-container': '#D5FAE2',
+        'light-secondary': '#765A20',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FED891',
+        'light-on-secondary-container': '#412D00',
+        'light-tertiary': '#361618',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#4F2B2C',
+        'light-on-tertiary-container': '#FFDAD9',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF9F4',
+        'light-on-background': '#1C1C19',
+        'light-surface': '#FCF9F4',
+        'light-surface-dim': '#DCDAD5',
+        'light-surface-bright': '#FCF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3EE',
+        'light-surface-container': '#F0EDE9',
+        'light-surface-container-high': '#EBE8E3',
+        'light-surface-container-highest': '#E5E2DD',
+        'light-on-surface': '#1C1C19',
+        'light-surface-variant': '#DEE4DD',
+        'light-on-surface-variant': '#424843',
+        'light-outline': '#727973',
+        'light-outline-variant': '#C1C8C2',
+        'light-inverse-surface': '#31302D',
+        'light-inverse-on-surface': '#F3F0EB',
+        'light-inverse-primary': '#ABCFB8',
+        'dark-primary': '#ABCFB8',
+        'dark-on-primary': '#163627',
+        'dark-primary-container': '#1B3B2B',
+        'dark-on-primary-container': '#D5FAE2',
+        'dark-secondary': '#E6C17D',
+        'dark-on-secondary': '#412D00',
+        'dark-secondary-container': '#5C4309',
+        'dark-on-secondary-container': '#FFDEA4',
+        'dark-tertiary': '#F0B9B9',
+        'dark-on-tertiary': '#492627',
+        'dark-tertiary-container': '#4F2B2C',
+        'dark-on-tertiary-container': '#FFDAD9',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E5E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-dim': '#131411',
+        'dark-surface-bright': '#3A3936',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1C1C19',
+        'dark-surface-container': '#20201D',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#353532',
+        'dark-on-surface': '#E5E2DD',
+        'dark-surface-variant': '#424843',
+        'dark-on-surface-variant': '#C1C8C2',
+        'dark-outline': '#8B928C',
+        'dark-outline-variant': '#424843',
+        'dark-inverse-surface': '#E5E2DD',
+        'dark-inverse-on-surface': '#31302D',
+        'dark-inverse-primary': '#456553',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '40px',
+        'section': '64px',
+        'section-lg': '88px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '500' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Chambers Bar -->
+    <div class="bg-light-primary text-light-on-primary border-b border-brass-accent">
+      <div class="max-w-[1200px] mx-auto px-gutter-xl py-2 flex items-center justify-between">
+        <div class="flex items-center gap-gutter-lg">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary-container">London WC1V &amp; Guildford GU1</span>
+          <span class="text-brass-accent" aria-hidden="true">|</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary">Serving London and the South East</span>
+        </div>
+        <div class="flex items-center gap-gutter-lg">
+          <a href="tel:02079462189" class="inline-flex items-center gap-1.5 font-mono text-mono-md text-light-on-primary hover:text-light-secondary-container transition-colors duration-state-change tabular-nums">
+            <span class="material-symbols-outlined text-[16px] text-brass-accent" aria-hidden="true">call</span>
+            <span data-design-text-token="mono-md">020 7946 2189</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Primary Header -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="/glc/examples/solicitors/home.html" class="flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+            <rect x="1" y="1" width="34" height="34" rx="2" fill="#032517" stroke="#B08D47" stroke-width="1.5"></rect>
+            <path d="M11 10H25M18 10V26M12 26H24M12 14L15 20H9L12 14ZM24 14L27 20H21L24 14Z" stroke="#F5ECD7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary leading-none">GLC Solicitor</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary tracking-wider uppercase mt-0.5">London &amp; South East</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex items-center gap-gutter-xl">
+          <a href="/glc/examples/solicitors/home.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change pb-1">
+            <span data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="/glc/examples/solicitors/conveyancing.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change pb-1">
+            <span data-design-text-token="label-lg">Conveyancing</span>
+          </a>
+          <a href="/glc/examples/solicitors/family-law.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change pb-1">
+            <span data-design-text-token="label-lg">Family law</span>
+          </a>
+          <a href="/glc/examples/solicitors/home.html#wills-lpa" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change pb-1">
+            <span data-design-text-token="label-lg">Wills &amp; LPA</span>
+          </a>
+          <a href="/glc/examples/solicitors/enquiry-form.html" aria-current="page" class="font-label text-label-lg text-light-primary border-b-2 border-brass-accent pb-1">
+            <span data-design-text-token="label-lg">Enquire</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="tel:02079462189" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant px-gutter-md py-2.5 rounded-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">call</span>
+            <span data-design-text-token="label-lg">Call now</span>
+          </a>
+          <a href="#enquiry-form" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-lg py-2.5 rounded-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+            <span data-design-text-token="label-lg">Book a consultation</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 bg-light-surface">
+      <div class="max-w-[1200px] mx-auto px-gutter-xl py-section grid grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Enquiry Form Column -->
+        <section class="col-span-7 bg-light-surface-container-lowest border border-light-outline-variant border-t-2 border-t-brass-accent rounded-sm p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary uppercase tracking-wider">New Client Enquiry</span>
+            <h1 data-design-text-token="display-md" class="font-display text-display-md text-light-primary">Book a consultation</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Complete the details below and a solicitor from our London or Guildford chambers will respond within one working day with proposed appointment times and a clear fee note.
+            </p>
+          </div>
+
+          <form id="enquiry-form" class="flex flex-col gap-gutter-md" novalidate>
+            <div class="grid grid-cols-2 gap-gutter-md">
+              <!-- COMPONENT: input-field-text -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Full name</span>
+                <input type="text" name="fullName" required placeholder="e.g. Alistair Finch" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </label>
+
+              <!-- COMPONENT: input-field-text -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Telephone number</span>
+                <input type="tel" name="telephone" required inputmode="tel" placeholder="e.g. 020 7946 2189" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </label>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-md">
+              <!-- COMPONENT: input-field-icon -->
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Email address</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">mail</span>
+                  <input type="email" name="email" required inputmode="email" placeholder="name@glcsolicitor.co.uk" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                </div>
+              </label>
+
+              <!-- COMPONENT: input-field-text -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Postcode</span>
+                <input type="text" name="postcode" placeholder="e.g. GU1 3AA" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </label>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Area of law</span>
+                <select name="practiceArea" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value="conveyancing">Residential conveyancing</option>
+                  <option value="family-law">Family law</option>
+                  <option value="wills-lpa">Wills &amp; Lasting Power of Attorney</option>
+                  <option value="other">General private client enquiry</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Preferred chambers</span>
+                <select name="office" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value="london">Holborn, London WC1V</option>
+                  <option value="guildford">Guildford, Surrey GU1</option>
+                  <option value="remote">Telephone or video appointment</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Brief outline of your matter</span>
+              <textarea name="details" rows="4" placeholder="Please outline your property transaction, family matter, or will/LPA requirements." class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
+            </label>
+
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Enquiries are treated in strict confidence.
+              </p>
+              <!-- COMPONENT: button-primary -->
+              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-xl py-3 rounded-sm font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Book a consultation</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Confirmation State -->
+          <div id="enquiry-confirmation" hidden class="bg-light-surface-container-low border border-brass-accent rounded-sm p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-2 text-light-primary">
+              <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">check_circle</span>
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">Enquiry received</h2>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Thank you for contacting GLC Solicitor. A solicitor will review your enquiry and reply within one working day. For urgent matters, please telephone 020 7946 2189.
+            </p>
+          </div>
+        </section>
+
+        <!-- Direct Chambers Contact Column -->
+        <aside class="col-span-5 flex flex-col gap-gutter-lg">
+          <div class="bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary uppercase tracking-wider">Speak directly</span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Telephone our chambers</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              If you prefer to discuss your matter by telephone before booking, call our London or Guildford desk Monday to Friday, 08:30–18:00.
+            </p>
+            <a href="tel:02079462189" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-light-surface-container-lowest text-light-primary border border-brass-accent px-gutter-lg py-3 rounded-sm font-label text-label-lg hover:bg-brass-tint transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">call</span>
+              <span data-design-text-token="label-lg">Call now — 020 7946 2189</span>
+            </a>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">Chambers addresses</h3>
+            <div class="flex flex-col gap-1 pb-gutter-sm border-b border-light-outline-variant">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Holborn, London</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">14 Lincoln&#39;s Inn Walks, London WC1V 6AA</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums">020 7946 2189</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Guildford, Surrey</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">28 Quarry Street, Guildford GU1 3AA</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums">01483 512 480</span>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-light-surface-container-low border-t border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-gutter-xl py-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="grid grid-cols-12 gap-gutter-xl">
+          <div class="col-span-5 flex flex-col gap-gutter-sm">
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary">GLC Solicitor</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant max-w-sm">
+              Solicitors advising private clients across London and the South East on residential conveyancing, family law, wills, and lasting powers of attorney.
+            </p>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary">glcsolicitor.co.uk · enquiries@glcsolicitor.co.uk</span>
+          </div>
+          <div class="col-span-3 flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary uppercase tracking-wider mb-1">Practice</span>
+            <a href="/glc/examples/solicitors/conveyancing.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Residential conveyancing</a>
+            <a href="/glc/examples/solicitors/family-law.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Family law</a>
+            <a href="/glc/examples/solicitors/home.html#wills-lpa" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Wills &amp; Lasting Power of Attorney</a>
+            <a href="/glc/examples/solicitors/enquiry-form.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Book a consultation</a>
+          </div>
+          <div class="col-span-4 flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary uppercase tracking-wider mb-1">Chambers</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Holborn, London WC1V 6AA · 020 7946 2189</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Guildford, Surrey GU1 3AA · 01483 512 480</p>
+          </div>
+        </div>
+        <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            GLC Solicitor — Example website mockup for demonstration purposes only; not a real trading business.
+          </p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            All fees quoted in pounds sterling (£).
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+  <script>
+    (function () {
+      var form = document.getElementById('enquiry-form');
+      var conf = document.getElementById('enquiry-confirmation');
+      if (form && conf) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          form.setAttribute('hidden', '');
+          conf.removeAttribute('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

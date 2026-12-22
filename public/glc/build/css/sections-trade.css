@@ -751,3 +751,31 @@
 	padding-right: 20%;
 }
 .glc-home-blog-carousel__nav .material-symbols-outlined{flex:0 0 1.5rem;width:1.5rem;height:1.5rem;font-size:1.5rem;line-height:1;color:#fff}
+/* Stitch example sites inside device frames */
+.glc-device--stitch .glc-device__screen {
+	position: relative;
+	background: #fff;
+}
+.glc-device--stitch .glc-stitch-frame {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+}
+.glc-device--stitch .glc-stitch-frame iframe {
+	border: 0;
+	display: block;
+	max-width: none;
+	transform-origin: top left;
+	pointer-events: auto;
+	background: #fff;
+}
+.glc-device--laptop.glc-device--stitch .glc-stitch-frame iframe {
+	width: 1280px;
+	height: 816px;
+	transform: scale(calc(100cqw / 1280px));
+}
+.glc-device--phone.glc-device--stitch .glc-stitch-frame iframe {
+	width: 390px;
+	height: 745px;
+	transform: scale(calc(100cqw / 390px));
+}

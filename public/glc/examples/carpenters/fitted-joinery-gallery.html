@@ -1,0 +1,377 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fitted Joinery Gallery — GLC Carpenter</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#603610',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7C4D25',
+        'light-on-primary-container': '#FFC294',
+        'light-secondary': '#735946',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FCD9C0',
+        'light-on-secondary-container': '#785D4A',
+        'light-tertiary': '#004852',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#1D606C',
+        'light-on-tertiary-container': '#9BD8E6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F5',
+        'light-on-background': '#201B17',
+        'light-surface': '#FFF8F5',
+        'light-surface-dim': '#E3D8D2',
+        'light-surface-bright': '#FFF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FDF1EB',
+        'light-surface-container': '#F7ECE5',
+        'light-surface-container-high': '#F1E6E0',
+        'light-surface-container-highest': '#ECE0DA',
+        'light-on-surface': '#201B17',
+        'light-surface-variant': '#F3DFD2',
+        'light-on-surface-variant': '#51443B',
+        'light-outline': '#83746A',
+        'light-outline-variant': '#D6C3B7',
+        'light-inverse-surface': '#352F2B',
+        'light-inverse-on-surface': '#FAEEE8',
+        'light-inverse-primary': '#F9B988',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#F9B988',
+        'dark-on-primary': '#4D2702',
+        'dark-primary-container': '#7C4D25',
+        'dark-on-primary-container': '#FFC294',
+        'dark-secondary': '#E2C0A8',
+        'dark-on-secondary': '#412C1B',
+        'dark-secondary-container': '#5C4432',
+        'dark-on-secondary-container': '#D3B29B',
+        'dark-tertiary': '#93D0DE',
+        'dark-on-tertiary': '#00363E',
+        'dark-tertiary-container': '#1D606C',
+        'dark-on-tertiary-container': '#9BD8E6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#17120F',
+        'dark-on-background': '#ECE0DA',
+        'dark-surface': '#17120F',
+        'dark-surface-dim': '#17120F',
+        'dark-surface-bright': '#3E3834',
+        'dark-surface-container-lowest': '#120D0A',
+        'dark-surface-container-low': '#201B17',
+        'dark-surface-container': '#241F1B',
+        'dark-surface-container-high': '#2F2925',
+        'dark-surface-container-highest': '#3A3430',
+        'dark-on-surface': '#ECE0DA',
+        'dark-surface-variant': '#51443B',
+        'dark-on-surface-variant': '#D6C3B7',
+        'dark-outline': '#9E8E83',
+        'dark-outline-variant': '#51443B',
+        'dark-inverse-surface': '#ECE0DA',
+        'dark-inverse-on-surface': '#352F2B',
+        'dark-inverse-primary': '#83532B',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        '4xl': '96px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Recursive"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Recursive"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Recursive:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Shared Header -->
+    <header class="border-b border-light-outline-variant bg-light-surface sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-xl py-md flex items-center justify-between gap-lg">
+        <a href="/glc/examples/carpenters/home.html" class="flex items-center gap-sm text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="text-light-primary shrink-0">
+            <rect x="2" y="2" width="24" height="24" stroke="currentColor" stroke-width="1.75"></rect>
+            <path d="M10 2V26M10 14H26" stroke="currentColor" stroke-width="1.75"></path>
+            <rect x="14" y="6" width="8" height="4" fill="currentColor"></rect>
+          </svg>
+          <span data-design-text-token="title-lg" class="font-headline text-headline-sm text-light-on-surface tracking-tight">GLC Carpenter</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex items-center gap-xl">
+          <a href="/glc/examples/carpenters/home.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-xs transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Workshop</span>
+          </a>
+          <a href="/glc/examples/carpenters/fitted-joinery-gallery.html" aria-current="page" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary py-xs">
+            <span data-design-text-token="label-lg">Fitted Joinery</span>
+          </a>
+          <a href="/glc/examples/carpenters/stairs-and-doors.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-xs transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Stairs &amp; Doors</span>
+          </a>
+          <a href="/glc/examples/carpenters/request-a-quote.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-xs transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Quote Brief</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-md">
+          <a href="tel:02079460789" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-sm border border-light-outline bg-light-surface text-light-on-surface px-md py-sm rounded-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+            <span data-design-text-token="label-lg">Call now</span>
+          </a>
+          <a href="/glc/examples/carpenters/request-a-quote.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm bg-light-primary text-light-on-primary px-lg py-sm rounded-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+            <span data-design-text-token="label-lg">Request a quote</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Page Intro & Filter Bar -->
+      <section class="border-b border-light-outline-variant bg-light-surface-container-low">
+        <div class="max-w-7xl mx-auto px-xl py-2xl flex flex-col gap-lg">
+          <div class="grid grid-cols-12 gap-xl items-end">
+            <div class="col-span-8 flex flex-col gap-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary uppercase">Commission Catalogue · Fitted Joinery</span>
+              <h1 data-design-text-token="display-md" class="font-display text-display-md text-light-on-surface text-balance">
+                Fitted wardrobes, alcove units &amp; sash windows
+              </h1>
+            </div>
+            <div class="col-span-4">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                Every piece is scribed on site in London and the South East, with guide prices shown in pounds sterling.
+              </p>
+            </div>
+          </div>
+
+          <!-- Category Filter Controls -->
+          <div class="flex flex-wrap items-center gap-sm pt-md border-t border-light-outline-variant" role="tablist" aria-label="Filter joinery gallery">
+            <button type="button" data-filter="all" class="filter-btn bg-light-primary text-light-on-primary px-md py-xs rounded-sm font-label text-label-md">All pieces</button>
+            <button type="button" data-filter="wardrobes" class="filter-btn border border-light-outline-variant bg-light-surface text-light-on-surface px-md py-xs rounded-sm font-label text-label-md hover:bg-light-surface-container">Fitted wardrobes</button>
+            <button type="button" data-filter="alcoves" class="filter-btn border border-light-outline-variant bg-light-surface text-light-on-surface px-md py-xs rounded-sm font-label text-label-md hover:bg-light-surface-container">Alcove units</button>
+            <button type="button" data-filter="sash" class="filter-btn border border-light-outline-variant bg-light-surface text-light-on-surface px-md py-xs rounded-sm font-label text-label-md hover:bg-light-surface-container">Sash windows</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Editorial Gallery Grid -->
+      <section class="border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-xl py-2xl grid grid-cols-2 gap-xl items-stretch">
+          <!-- Piece 1 -->
+          <article data-category="wardrobes" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="gallery-item flex flex-col bg-light-surface-container-low border border-light-outline-variant rounded-sm overflow-hidden h-full">
+            <img src="img/f778b93301f980a5.webp" alt="Floor-to-ceiling European oak fitted wardrobes in Sevenoaks TN13" class="aspect-[4/3] w-full object-cover">
+            <div class="p-lg flex flex-col justify-between gap-md flex-1">
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Sevenoaks TN13 · 2400 mm × 3100 mm × 620 mm</span>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Quarter-sawn oak dressing wardrobes</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Six full-height doors in crown-cut European oak with recessed solid brass pulls, soft-close concealed hinges, and cedar-lined drawer boxes.
+                </p>
+              </div>
+              <div class="pt-md border-t border-light-outline-variant flex items-center justify-between">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">Guide: £4,850</span>
+                <a href="/glc/examples/carpenters/request-a-quote.html" class="font-label text-label-lg text-light-primary hover:underline">Request a quote</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Piece 2 -->
+          <article data-category="alcoves" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="gallery-item flex flex-col bg-light-surface-container-low border border-light-outline-variant rounded-sm overflow-hidden h-full">
+            <img src="img/071d5e7d87d55927.webp" alt="Twin charcoal and oak alcove units in Dulwich SE21" class="aspect-[4/3] w-full object-cover">
+            <div class="p-lg flex flex-col justify-between gap-md flex-1">
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Dulwich SE21 · 1150 mm alcoves · 40 mm shelves</span>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Charcoal &amp; oak chimney-breast alcoves</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Moisture-resistant tulipwood lower cupboards sprayed in deep charcoal, topped with oiled European oak floating bookshelves scribed to period plasterwork.
+                </p>
+              </div>
+              <div class="pt-md border-t border-light-outline-variant flex items-center justify-between">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">Guide: £3,100 (pair)</span>
+                <a href="/glc/examples/carpenters/request-a-quote.html" class="font-label text-label-lg text-light-primary hover:underline">Request a quote</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Piece 3 -->
+          <article data-category="sash" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="gallery-item flex flex-col bg-light-surface-container-low border border-light-outline-variant rounded-sm overflow-hidden h-full">
+            <img src="img/fc6eeba3f46209f3.webp" alt="Bespoke timber box sash window in Chiswick W4" class="aspect-[4/3] w-full object-cover">
+            <div class="p-lg flex flex-col justify-between gap-md flex-1">
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Chiswick W4 · 1080 mm × 1850 mm · 18 mm glazing bars</span>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Heritage box sash window</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Accoya and European oak sill construction with slimline 14 mm double glazing, waxed cotton sash cords, and concealed brush pile draught-proofing.
+                </p>
+              </div>
+              <div class="pt-md border-t border-light-outline-variant flex items-center justify-between">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">Guide: £2,150</span>
+                <a href="/glc/examples/carpenters/request-a-quote.html" class="font-label text-label-lg text-light-primary hover:underline">Request a quote</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Piece 4 -->
+          <article data-category="wardrobes" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="gallery-item flex flex-col bg-light-surface-container-low border border-light-outline-variant rounded-sm overflow-hidden h-full">
+            <img src="img/53c88ee4c95d4702.webp" alt="Close-up of hand-planed European oak timber grain and brass dividers" class="aspect-[4/3] w-full object-cover">
+            <div class="p-lg flex flex-col justify-between gap-md flex-1">
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Guildford GU1 · 1800 mm × 2600 mm · 22 mm doors</span>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Book-matched oak linen press</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Freestanding or built-in linen press with continuous vertical grain across four doors, adjustable slatted oak shelving, and solid brass butt hinges.
+                </p>
+              </div>
+              <div class="pt-md border-t border-light-outline-variant flex items-center justify-between">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">Guide: £3,650</span>
+                <a href="/glc/examples/carpenters/request-a-quote.html" class="font-label text-label-lg text-light-primary hover:underline">Request a quote</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CTA Band -->
+      <section class="bg-light-inverse-surface text-light-inverse-on-surface">
+        <div class="max-w-7xl mx-auto px-xl py-2xl flex items-center justify-between gap-xl">
+          <div class="flex flex-col gap-xs">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-inverse-on-surface">Have alcove or wardrobe measurements in millimetres?</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-inverse-on-surface opacity-90">Send your dimensions for a written guide price, or call the workshop directly.</p>
+          </div>
+          <div class="flex items-center gap-md shrink-0">
+            <a href="tel:02079460789" class="inline-flex items-center gap-sm border border-light-inverse-on-surface text-light-inverse-on-surface px-lg py-md rounded-sm font-label text-label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+              <span data-design-text-token="label-lg">Call now</span>
+            </a>
+            <a href="/glc/examples/carpenters/request-a-quote.html" class="inline-flex items-center bg-light-inverse-primary text-light-on-surface px-lg py-md rounded-sm font-label text-label-lg">
+              <span data-design-text-token="label-lg">Request a quote</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-light-surface-container-low border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-xl py-2xl grid grid-cols-12 gap-xl">
+        <div class="col-span-5 flex flex-col gap-sm">
+          <div class="flex items-center gap-sm">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="text-light-primary shrink-0">
+              <rect x="2" y="2" width="24" height="24" stroke="currentColor" stroke-width="1.75"></rect>
+              <path d="M10 2V26M10 14H26" stroke="currentColor" stroke-width="1.75"></path>
+              <rect x="14" y="6" width="8" height="4" fill="currentColor"></rect>
+            </svg>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">GLC Carpenter</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-balance">Bespoke carpentry and architectural joinery across London and the South East.</p>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Example website mockup — not a real trading business.</p>
+        </div>
+        <div class="col-span-3 flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface uppercase mb-xs">Joinery</span>
+          <a href="/glc/examples/carpenters/fitted-joinery-gallery.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Fitted wardrobes</a>
+          <a href="/glc/examples/carpenters/fitted-joinery-gallery.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Alcove units</a>
+          <a href="/glc/examples/carpenters/stairs-and-doors.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Oak stairs &amp; internal doors</a>
+          <a href="/glc/examples/carpenters/fitted-joinery-gallery.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Sash windows</a>
+        </div>
+        <div class="col-span-4 flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface uppercase mb-xs">Workshop Contact</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">020 7946 0789</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">enquiries@glccarpenter.co.uk</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Sevenoaks TN13 · London &amp; South East</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll('.filter-btn');
+      var items = document.querySelectorAll('.gallery-item');
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.getAttribute('data-filter');
+          buttons.forEach(function (b) {
+            b.className = 'filter-btn border border-light-outline-variant bg-light-surface text-light-on-surface px-md py-xs rounded-sm font-label text-label-md hover:bg-light-surface-container';
+          });
+          btn.className = 'filter-btn bg-light-primary text-light-on-primary px-md py-xs rounded-sm font-label text-label-md';
+          items.forEach(function (item) {
+            if (filter === 'all' || item.getAttribute('data-category') === filter) {
+              item.removeAttribute('hidden');
+            } else {
+              item.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

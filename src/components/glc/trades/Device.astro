@@ -1,16 +1,8 @@
 ---
 /** Props: { trade: TradeData, device: "laptop" | "phone", screen: string, class?: string } — port of service-<trade>/device.php */
 import type { TradeData } from "../../../data/glc/trades/types";
-import ElectriciansEmergency from "./electricians/MockupEmergency.astro";
-import ElectriciansHome from "./electricians/MockupHome.astro";
-import ElectriciansQuote from "./electricians/MockupQuote.astro";
+import { stitchScreenFile } from "../../../data/glc/trades/stitch-examples";
 import GenericMockup from "./generic/Mockup.astro";
-import LandscapersEstimator from "./landscapers/MockupEstimator.astro";
-import LandscapersGallery from "./landscapers/MockupGallery.astro";
-import LandscapersHome from "./landscapers/MockupHome.astro";
-import PubsEvents from "./pubs/MockupEvents.astro";
-import PubsHome from "./pubs/MockupHome.astro";
-import PubsMenu from "./pubs/MockupMenu.astro";
 
 interface Props {
 	trade: TradeData;
@@ -22,15 +14,7 @@ interface Props {
 const { trade, class: extraClass = "" } = Astro.props;
 const device = Astro.props.device === "phone" ? "phone" : "laptop";
 const screen = trade.screens.includes(Astro.props.screen) ? Astro.props.screen : "home";
-
-const mockups = {
-	electricians: { home: ElectriciansHome, emergency: ElectriciansEmergency, quote: ElectriciansQuote },
-	pubs: { home: PubsHome, events: PubsEvents, menu: PubsMenu },
-	landscapers: { home: LandscapersHome, gallery: LandscapersGallery, estimator: LandscapersEstimator },
-} as const;
-
-const custom = mockups[trade.key as keyof typeof mockups] as Record<string, typeof ElectriciansHome> | undefined;
-const Mockup = custom?.[screen];
+const stitchSrc = stitchScreenFile(trade.key, device, screen);
 const classes = ["glc-device", `glc-device--${device}`, trade.deviceClass, extraClass].filter(Boolean).join(" ");
 ---
 
@@ -47,6 +31,12 @@ const classes = ["glc-device", `glc-device--${device}`, trade.deviceClass, extra
 	)}
 
 	<div class="glc-device__screen">
-		{Mockup ? <Mockup device={device} /> : <GenericMockup trade={trade} device={device} screen={screen} />}
+		{stitchSrc ? (
+			<div class="glc-stitch-frame">
+				<iframe src={stitchSrc} title="" tabindex="-1" loading={screen === "home" ? "eager" : "lazy"}></iframe>
+			</div>
+		) : (
+			<GenericMockup trade={trade} device={device} screen={screen} />
+		)}
 	</div>
 </div>

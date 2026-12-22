@@ -1,3 +1,4 @@
+import { applyStitchExample } from "./stitch-examples";
 import { areasPlaces, contactUrl, offerUrl, ourWorkUrl } from "./shared";
 import type { TradeData, TradeFeature, TradeMockups } from "./types";
 
@@ -148,9 +149,9 @@ const specs: SpecialistSpec[] = [
 		name: "roofers",
 		singular: "roofing",
 		stay: "on the roof",
-		brand: "RidgeLine",
-		urlLabel: "ridgelineroofing.co.uk",
-		accent: "#d97706",
+		brand: "GLC Roofer",
+		urlLabel: "glcroofer.co.uk",
+		accent: "#144328",
 		heroLead:
 			"Custom websites for roofers across London and the South-East: designed, built, hosted and SEO-tuned for leak call-outs, re-roof quotes and local search. One team looks after the lot.",
 		workLead:
@@ -170,17 +171,17 @@ const specs: SpecialistSpec[] = [
 			{ icon: "cloud_done", title: "Hosting you do not have to think about", text: "SSL, daily backups, updates and uptime monitoring included — the site stays online while you are on site." },
 		],
 		showcase: {
-			homeTitle: "Emergency repairs and planned re-roofs on one homepage",
-			homeCaption: "A custom roofer website that splits storm call-outs from surveys, with trust cues in the first screen.",
-			actionTitle: "Storm-first layout",
-			actionCaption: "When the search is a leak or missing tiles, the page leads with a tap-to-call number.",
-			quoteTitle: "Survey request, not a blank email box",
-			quoteCaption: "Roof type, postcode, photos and access — the job is clearer before you visit.",
+			homeTitle: "Emergency leaks and planned re-roofs on one homepage",
+			homeCaption: "The GLC Roofer example site leads with leak call-outs, roof materials and a survey request.",
+			actionTitle: "Storm call-out page",
+			actionCaption: "Active leaks and missing tiles sit on a dedicated emergency page with a tap-to-call number.",
+			quoteTitle: "Roof materials and survey request",
+			quoteCaption: "Tile systems, £/m² guidance and a re-roof survey form sit on their own pages.",
 		},
 		phones: {
-			home: "Thumb-sized CTAs for Call now and Request a survey.",
-			action: "Leak, tiles and flat-roof cards with a number that is impossible to miss.",
-			quote: "Roof type and photo notes as tap targets.",
+			home: "Mobile homepage with leak call-outs and a survey request.",
+			action: "Emergency call-out stacked for a phone.",
+			quote: "Materials and survey pages condensed for a phone screen.",
 		},
 		areasLead:
 			"A pretty site that never names Kent, Surrey or south London will not rank for the roofs on your doorstep. We build coverage into the copy, the service pages and the technical SEO.",
@@ -2451,6 +2452,9 @@ const specs: SpecialistSpec[] = [
 
 export const specialistSpecs = specs;
 export const specialists: Record<string, TradeData> = Object.fromEntries(specs.map((spec) => [spec.key, specialist(spec)]));
+
+for (const trade of Object.values(specialists)) applyStitchExample(trade);
+
 export const specialistList = Object.values(specialists);
 
 export function specialistBySlug(slug: string): TradeData | undefined {

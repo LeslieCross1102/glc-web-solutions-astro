@@ -1,0 +1,369 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GLC Kitchen Fitter — Fitted Kitchens in London &amp; the South East</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#321F12',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#4A3426',
+        'on-primary-container': '#BB9C8A',
+        'secondary': '#675D51',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EFE0D1',
+        'on-secondary-container': '#6D6357',
+        'tertiary': '#341F01',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#4C3412',
+        'on-tertiary-container': '#C09C71',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FFF8F2',
+        'on-background': '#1F1B13',
+        'surface': '#FFF8F2',
+        'surface-dim': '#E2D9CB',
+        'surface-bright': '#FFF8F2',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FCF2E4',
+        'surface-container': '#F7ECDF',
+        'surface-container-high': '#F1E7D9',
+        'surface-container-highest': '#EBE1D4',
+        'on-surface': '#1F1B13',
+        'surface-variant': '#F0DFD7',
+        'on-surface-variant': '#4F453F',
+        'outline': '#81756E',
+        'outline-variant': '#D3C3BC',
+        'inverse-surface': '#353027',
+        'inverse-on-surface': '#FAEFE1',
+        'inverse-primary': '#E1C0AC',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Gelasio"', 'sans-serif'],
+        'headline': ['"Gelasio"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '500' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Site Navigation -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-gutter-md lg:px-page-margin h-20 flex items-center justify-between gap-gutter-sm lg:gap-gutter-lg">
+        <a href="/glc/examples/kitchen-fitters/home.html" class="flex items-center gap-2.5 lg:gap-3 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="25" height="25" rx="2" stroke="#321F12" stroke-width="2"></rect>
+            <path d="M1.5 14H14V26.5" stroke="#321F12" stroke-width="2"></path>
+            <rect x="17" y="5" width="6" height="6" fill="#8C6D46"></rect>
+          </svg>
+          <span class="font-headline text-title-md lg:text-headline-sm text-on-surface whitespace-nowrap" data-design-text-token="headline-sm">GLC Kitchen Fitter</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-gutter-xl">
+          <a href="/glc/examples/kitchen-fitters/home.html" class="font-label text-label-lg text-primary border-b-2 border-primary py-1 whitespace-nowrap" data-design-text-token="label-lg">Home</a>
+          <a href="/glc/examples/kitchen-fitters/home.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface py-1 whitespace-nowrap transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Fitted Kitchens</a>
+          <a href="/glc/examples/kitchen-fitters/worktops-appliances.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface py-1 whitespace-nowrap transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Worktops &amp; Appliances</a>
+          <a href="/glc/examples/kitchen-fitters/book-a-design-visit.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface py-1 whitespace-nowrap transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Design Visit</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <a href="tel:02079461078" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="hidden sm:inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 bg-surface-container-lowest text-primary border border-outline-variant rounded-sm font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+            <span data-design-text-token="label-lg">Call now</span>
+          </a>
+          <a href="/glc/examples/kitchen-fitters/book-a-design-visit.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-3 lg:px-gutter-lg py-2 lg:py-2.5 bg-primary text-on-primary rounded-sm font-label text-label-md lg:text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change hover:bg-primary-container">
+            <span data-design-text-token="label-lg">Book a design visit</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Editorial Section -->
+      <section class="max-w-[1200px] mx-auto px-gutter-md lg:px-page-margin pt-gutter-xl pb-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end mb-gutter-xl">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <span class="font-label text-label-md text-on-surface-variant uppercase tracking-wider" data-design-text-token="label-md">London &amp; the South East · 020 7946 1078</span>
+            <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+              Fitted kitchens in walnut, stone, and painted linen
+            </h1>
+          </div>
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              Measured on site in metres, templated in honed quartz, and installed with integrated appliance fitting across Dulwich SE21, Chiswick W4, and the wider South East.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <a href="/glc/examples/kitchen-fitters/book-a-design-visit.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-lg py-3 bg-primary text-on-primary rounded-sm font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change hover:bg-primary-container">
+                <span data-design-text-token="label-lg">Book a design visit</span>
+              </a>
+              <a href="tel:02079461078" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-3 bg-surface-container-lowest text-primary border border-outline-variant rounded-sm font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change hover:bg-surface-container-low">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+                <span class="tabular-nums" data-design-text-token="label-lg">Call now · 020 7946 1078</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Large Kitchen Photography -->
+        <div class="w-full rounded overflow-hidden border border-outline-variant bg-surface-container-low">
+          <img src="img/1c03ead804660040.webp" alt="Fitted smoked walnut island and warm linen shaker units in a sunlit London kitchen" class="w-full h-64 lg:h-[520px] object-cover">
+        </div>
+
+        <!-- Material Sample Strip -->
+        <div class="mt-gutter-lg bg-surface-container-low border border-outline-variant rounded p-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md mb-gutter-md">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Material sample strip</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Physical timber, stone, and colour swatches brought to your home survey.</p>
+            </div>
+            <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">4 CORE FINISHES</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-sm p-gutter-md flex items-center gap-gutter-md">
+              <div class="w-12 h-12 rounded-sm bg-primary shrink-0 border border-outline-variant"></div>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Smoked Walnut</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Matt oiled veneer</span>
+              </div>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-sm p-gutter-md flex items-center gap-gutter-md">
+              <div class="w-12 h-12 rounded-sm bg-surface-container-highest shrink-0 border border-outline-variant"></div>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Honed Quartz</span>
+                <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">20mm / 30mm slab</span>
+              </div>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-sm p-gutter-md flex items-center gap-gutter-md">
+              <div class="w-12 h-12 rounded-sm bg-surface-container shrink-0 border border-outline-variant"></div>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Warm Linen</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Cabinetry colour</span>
+              </div>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-sm p-gutter-md flex items-center gap-gutter-md">
+              <div class="w-12 h-12 rounded-sm bg-tertiary-container shrink-0 border border-outline-variant"></div>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Brushed Brass</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Handles &amp; tapware</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Fitted Kitchen Collections -->
+      <section class="bg-surface-container-low border-y border-outline-variant py-section">
+        <div class="max-w-[1200px] mx-auto px-gutter-md lg:px-page-margin">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-lg mb-gutter-xl">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Fitted kitchen ranges</h2>
+              <p class="font-body text-body-md text-on-surface-variant max-w-prose text-balance" data-design-text-token="body-md">
+                Supply and installation priced transparently in pounds sterling for typical London room sizes.
+              </p>
+            </div>
+            <a href="/glc/examples/kitchen-fitters/home.html" class="font-label text-label-lg text-primary border-b border-primary pb-0.5 whitespace-nowrap hover:text-primary-container" data-design-text-token="label-lg">
+              View all fitted kitchens
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-md">
+                <img src="img/39daf1079b849ae2.webp" alt="Painted warm linen shaker units with quartz worktop in Dulwich SE21" class="w-full h-72 object-cover rounded-sm">
+                <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+                  <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Dulwich Shaker</h3>
+                  <span class="font-label text-label-sm text-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="label-sm">FROM £14,500</span>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  In-frame shaker units in warm linen colour paired with a 30mm quartz worktop and full-height splashback. Shown in a 4.2m × 3.6m Dulwich SE21 terrace.
+                </p>
+              </div>
+              <div class="pt-gutter-md border-t border-outline-variant flex items-center justify-between">
+                <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">ROOM: 4.2m × 3.6m</span>
+                <a href="/glc/examples/kitchen-fitters/home.html" class="font-label text-label-lg text-primary hover:underline" data-design-text-token="label-lg">Inspect specification</a>
+              </div>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-md">
+                <img src="img/9b2c1bc73c495125.webp" alt="Smoked walnut flat-slab fitted kitchen with limestone island" class="w-full h-72 object-cover rounded-sm">
+                <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+                  <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Chiswick Walnut Slab</h3>
+                  <span class="font-label text-label-sm text-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="label-sm">FROM £18,200</span>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Book-matched smoked walnut doors with recessed brass grip rails, tall larder storage, and integrated appliance fitting. Shown in a 5.1m × 4.0m Chiswick W4 home.
+                </p>
+              </div>
+              <div class="pt-gutter-md border-t border-outline-variant flex items-center justify-between">
+                <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">ROOM: 5.1m × 4.0m</span>
+                <a href="/glc/examples/kitchen-fitters/home.html" class="font-label text-label-lg text-primary hover:underline" data-design-text-token="label-lg">Inspect specification</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Worktops, Splashbacks & Appliance Fitting -->
+      <section class="max-w-[1200px] mx-auto px-gutter-md lg:px-page-margin py-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6">
+            <img src="img/d864707fce6a83c6.webp" alt="Flat-lay of walnut, quartz worktop, and brushed brass samples on linen" class="w-full h-64 lg:h-[380px] object-cover rounded border border-outline-variant">
+          </div>
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              Worktops, splashbacks, and appliance fitting
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Every quartz worktop is laser-templated after base cabinets are levelled, ensuring crisp mitred joins and seamless splashback alignment. Our fitting teams handle plumbing, extraction ducting, and electrical commissioning for integrated ovens and induction hobs.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+              <div>
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">QUARTZ WORKTOP SUPPLY &amp; FIT</span>
+                <p class="font-title text-title-md text-on-surface tabular-nums mt-1" data-design-text-token="title-md">From £380 per m²</p>
+              </div>
+              <div>
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">FULL APPLIANCE FITTING</span>
+                <p class="font-title text-title-md text-on-surface tabular-nums mt-1" data-design-text-token="title-md">From £950 per kitchen</p>
+              </div>
+            </div>
+            <div>
+              <a href="/glc/examples/kitchen-fitters/worktops-appliances.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-lg py-3 bg-surface-container-lowest text-primary border border-outline-variant rounded-sm font-label text-label-lg whitespace-nowrap hover:bg-surface-container-low">
+                <span data-design-text-token="label-lg">Explore worktops &amp; appliances</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Survey & Coverage Strip -->
+      <section class="bg-surface-container border-t border-outline-variant py-section">
+        <div class="max-w-[1200px] mx-auto px-gutter-md lg:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+              Start with a home survey
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+              We bring walnut, stone, and painted colour samples to your home across London and the South East—including Dulwich SE21, Richmond TW9, Tunbridge Wells TN1, and Guildford GU1—to measure your room in metres and prepare a clear itemised quote.
+            </p>
+          </div>
+          <div class="lg:col-span-5 flex flex-wrap items-center lg:justify-end gap-gutter-md">
+            <a href="tel:02079461078" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-3 bg-surface-container-lowest text-primary border border-outline-variant rounded-sm font-label text-label-lg whitespace-nowrap hover:bg-surface-container-low">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+              <span data-design-text-token="label-lg">Call now</span>
+            </a>
+            <a href="/glc/examples/kitchen-fitters/book-a-design-visit.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-lg py-3 bg-primary text-on-primary rounded-sm font-label text-label-lg whitespace-nowrap hover:bg-primary-container">
+              <span data-design-text-token="label-lg">Book a design visit</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container-low border-t border-outline-variant py-gutter-xl">
+      <div class="max-w-[1200px] mx-auto px-gutter-md lg:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+        <div class="lg:col-span-5 flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-2.5">
+            <svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <rect x="1.5" y="1.5" width="25" height="25" rx="2" stroke="#321F12" stroke-width="2"></rect>
+              <path d="M1.5 14H14V26.5" stroke="#321F12" stroke-width="2"></path>
+              <rect x="17" y="5" width="6" height="6" fill="#8C6D46"></rect>
+            </svg>
+            <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">GLC Kitchen Fitter</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant max-w-sm" data-design-text-token="body-sm">
+            Fitted shaker units, quartz worktops, splashbacks, and appliance fitting across London and the South East.
+          </p>
+        </div>
+
+        <div class="lg:col-span-4 flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Coverage &amp; Enquiries</span>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Dulwich SE21 · Chiswick W4 · Tunbridge Wells TN1 · Guildford GU1</span>
+          <span class="font-body text-body-sm text-on-surface tabular-nums" data-design-text-token="body-sm">020 7946 1078 · enquiries@glckitchenfitter.co.uk</span>
+        </div>
+
+        <div class="lg:col-span-3 flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Website</span>
+          <a href="/glc/examples/kitchen-fitters/home.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="body-sm">Fitted Kitchens</a>
+          <a href="/glc/examples/kitchen-fitters/worktops-appliances.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="body-sm">Worktops &amp; Appliances</a>
+          <a href="/glc/examples/kitchen-fitters/book-a-design-visit.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="body-sm">Book a design visit</a>
+          <span class="font-label text-label-sm text-on-surface-variant pt-1" data-design-text-token="label-sm">glckitchenfitter.co.uk · Example mockup</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

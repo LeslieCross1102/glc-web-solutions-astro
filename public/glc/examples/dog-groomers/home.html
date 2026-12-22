@@ -1,0 +1,437 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GLC Dog Groomer — London &amp; the South East</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8C4C00',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#AD6210',
+        'on-primary-container': '#FFFBFF',
+        'secondary': '#79573F',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFD1B3',
+        'on-secondary-container': '#7A5840',
+        'tertiary': '#006388',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#007DAB',
+        'on-tertiary-container': '#FCFCFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FFF8F4',
+        'on-background': '#241A0C',
+        'surface': '#FFF8F4',
+        'surface-dim': '#ECD7C1',
+        'surface-bright': '#FFF8F4',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FFF1E5',
+        'surface-container': '#FFEBD6',
+        'surface-container-high': '#FAE5CE',
+        'surface-container-highest': '#F4DFC9',
+        'on-surface': '#241A0C',
+        'surface-variant': '#F6DECD',
+        'on-surface-variant': '#534437',
+        'outline': '#867466',
+        'outline-variant': '#D9C2B2',
+        'inverse-surface': '#3B2E1F',
+        'inverse-on-surface': '#FFEEDD',
+        'inverse-primary': '#FFB77A',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Besley"', 'sans-serif'],
+        'headline': ['"Besley"', 'sans-serif'],
+        'title': ['"Recursive"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Recursive"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Besley:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Recursive:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Desktop Header -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="/glc/examples/dog-groomers/home.html" class="flex items-center gap-gutter-sm shrink-0">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container text-primary border border-outline-variant" aria-hidden="true">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="4" r="1.5" fill="currentColor" stroke="none"></circle>
+              <circle cx="6.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"></circle>
+              <circle cx="15.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"></circle>
+              <circle cx="5" cy="11" r="1.5" fill="currentColor" stroke="none"></circle>
+              <path d="M8.5 14.5c0-2 1.5-3.5 3.5-3.5s3.5 1.5 3.5 3.5c0 1.8-1.2 3-3.5 3s-3.5-1.2-3.5-3z" fill="currentColor" stroke="none"></path>
+            </svg>
+          </span>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">GLC Dog Groomer</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="/glc/examples/dog-groomers/home.html" class="font-body text-label-lg text-primary border-b-2 border-primary py-1">
+            <span data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="/glc/examples/dog-groomers/grooming-services.html" class="font-body text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Grooming Services</span>
+          </a>
+          <a href="/glc/examples/dog-groomers/puppy-visits.html" class="font-body text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Puppy Visits</span>
+          </a>
+          <a href="/glc/examples/dog-groomers/booking-form.html" class="font-body text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Booking</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <a href="tel:02079462412" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-surface-container-low text-on-surface border border-outline-variant px-gutter-md py-2.5 font-body text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">call</span>
+            <span data-design-text-token="label-md">Call now</span>
+          </a>
+          <a href="/glc/examples/dog-groomers/booking-form.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary text-on-primary px-gutter-lg py-2.5 font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container">
+            <span data-design-text-token="label-lg">Book a groom</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Section -->
+      <section class="bg-surface-container-low border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-page-margin py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <div class="inline-flex items-center gap-gutter-xs self-start rounded-full bg-surface-container px-gutter-md py-1.5 border border-outline-variant">
+              <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">location_on</span>
+              <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant">London &amp; the South East • Tunbridge Wells TN1</span>
+            </div>
+
+            <h1 data-design-text-token="display-lg" class="font-headline text-display-lg text-on-surface text-balance">
+              Calm, unhurried dog grooming in warm, welcoming hands.
+            </h1>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose">
+              One-to-one appointments tailored to your dog&#39;s coat, temperament, and routine. From a full groom or gentle puppy visit to specialist hand stripping, every session takes place in a quiet salon setting.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <a href="/glc/examples/dog-groomers/booking-form.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary text-on-primary px-gutter-xl py-3.5 font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container">
+                <span data-design-text-token="label-lg">Book a groom</span>
+              </a>
+              <a href="tel:02079462412" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-surface-container-lowest text-primary border border-outline px-gutter-lg py-3.5 font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+                <span data-design-text-token="label-lg">Call now • 020 7946 2412</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="rounded-xl overflow-hidden border border-outline-variant bg-surface-container-lowest p-gutter-sm">
+              <img src="img/57786d29e33d979b.webp" alt="Freshly groomed golden cockapoo sitting calmly on a timber grooming table in the sunlit GLC Dog Groomer salon" class="w-full h-96 object-cover rounded-lg">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Grooming Services Overview -->
+      <section class="py-section-lg">
+        <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm max-w-prose">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+                Grooming treatments &amp; transparent prices
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                All prices are listed in pounds sterling and include a coat check, warm hydro-bath, and gentle drying by hand.
+              </p>
+            </div>
+            <a href="/glc/examples/dog-groomers/grooming-services.html" class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-primary hover:underline shrink-0">
+              <span data-design-text-token="label-lg">View all grooming services</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            <!-- Full Groom Card -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-md rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Full Groom</h3>
+                  <span data-design-text-token="label-lg" class="font-body text-label-lg text-primary tabular-nums shrink-0">From £55</span>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Warm bath, fluff dry, breed-standard clip or scissor styling, ear clean, and nail clip.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">90–120 mins</span>
+                <a href="/glc/examples/dog-groomers/booking-form.html" class="font-body text-label-md text-primary hover:underline">
+                  <span data-design-text-token="label-md">Book a groom</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Bath & Brush Card -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-md rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Bath &amp; Brush</h3>
+                  <span data-design-text-token="label-lg" class="font-body text-label-lg text-primary tabular-nums shrink-0">From £35</span>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Deep coat wash, conditioning rinse, thorough brush-out for undercoat removal, and nail clip.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">45–60 mins</span>
+                <a href="/glc/examples/dog-groomers/booking-form.html" class="font-body text-label-md text-primary hover:underline">
+                  <span data-design-text-token="label-md">Book a groom</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Puppy Visit Card -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-md rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Puppy Visit</h3>
+                  <span data-design-text-token="label-lg" class="font-body text-label-lg text-primary tabular-nums shrink-0">£25</span>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Gentle introduction for puppies aged 12 to 20 weeks: warm bath, face and paw tidy, and nail tip trim.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">30 mins</span>
+                <a href="/glc/examples/dog-groomers/puppy-visits.html" class="font-body text-label-md text-primary hover:underline">
+                  <span data-design-text-token="label-md">Explore puppy visits</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Hand Stripping & Nail Clip Card -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-md rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Hand Stripping</h3>
+                  <span data-design-text-token="label-lg" class="font-body text-label-lg text-primary tabular-nums shrink-0">From £65</span>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Traditional wire-coat care to preserve natural texture and colour. Standalone nail clip also available (£15).
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">120 mins</span>
+                <a href="/glc/examples/dog-groomers/booking-form.html" class="font-body text-label-md text-primary hover:underline">
+                  <span data-design-text-token="label-md">Book a groom</span>
+                </a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Puppy Visits Feature Split -->
+      <section class="bg-surface-container py-section-lg border-y border-outline-variant">
+        <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-5">
+            <div class="rounded-xl overflow-hidden border border-outline-variant bg-surface-container-lowest p-gutter-sm">
+              <img src="img/5e6e1a8463dd96cc.webp" alt="Terrier puppy wrapped in a soft cream and ochre towel after a gentle warm-water bath" class="w-full h-80 object-cover rounded-lg">
+            </div>
+          </div>
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-secondary">First-time coat care</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">
+              Puppy visits designed to build calm confidence from day one
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose">
+              A puppy&#39;s first visit sets the tone for years of stress-free grooming. We work at your puppy&#39;s pace with warm water, quiet low-velocity drying, and gentle handling around ears and paws.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <a href="/glc/examples/dog-groomers/puppy-visits.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-lg py-3 font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container">
+                <span data-design-text-token="label-lg">See puppy visit guide</span>
+              </a>
+              <a href="/glc/examples/dog-groomers/booking-form.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center rounded-full bg-surface-container-lowest text-primary border border-outline px-gutter-lg py-3 font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container-low">
+                <span data-design-text-token="label-lg">Book a groom</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Coverage & Quick Booking Strip -->
+      <section class="py-section-lg">
+        <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+              Serving London &amp; the South East
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              Our Tunbridge Wells TN1 studio welcomes dogs from across Kent, Sussex, Surrey, and South East London by pre-booked appointment.
+            </p>
+            <div class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary" aria-hidden="true">location_on</span>
+                <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Tunbridge Wells TN1</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Also covering Sevenoaks TN13, Guildford GU1, Dulwich SE21, and Richmond TW9.
+              </p>
+              <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+                <span class="material-symbols-outlined text-primary" aria-hidden="true">call</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface">020 7946 2412</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+            <div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Request an appointment</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Tell us your dog&#39;s breed and preferred treatment, and we will confirm your slot by phone.
+              </p>
+            </div>
+            <form action="../booking-form/BookingForm.html" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">Dog&#39;s name &amp; breed</span>
+                <input type="text" placeholder="e.g. Barnaby, Cockapoo" class="w-full rounded-md bg-surface-container-lowest border border-outline px-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              </label>
+
+              <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">Treatment</span>
+                <select class="w-full rounded-md bg-surface-container-lowest border border-outline px-gutter-md py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                  <option value="full-groom">Full groom (from £55)</option>
+                  <option value="bath-brush">Bath and brush (from £35)</option>
+                  <option value="puppy-visit">Puppy visit (£25)</option>
+                  <option value="hand-stripping">Hand stripping (from £65)</option>
+                  <option value="nail-clip">Nail clip (£15)</option>
+                </select>
+              </label>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">UK Postcode</span>
+                <input type="text" placeholder="e.g. TN1 1AA" class="w-full rounded-md bg-surface-container-lowest border border-outline px-gutter-md py-2.5 font-mono text-mono-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              </label>
+
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">UK telephone</span>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-on-surface-variant pointer-events-none">call</span>
+                  <input type="tel" placeholder="020 7946 2412" inputmode="tel" class="w-full rounded-md bg-surface-container-lowest border border-outline pl-10 pr-gutter-md py-2.5 font-mono text-mono-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                </div>
+              </label>
+
+              <div class="md:col-span-2 flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs">
+                <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-xl py-3 font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container">
+                  <span data-design-text-token="label-lg">Book a groom</span>
+                </button>
+                <a href="tel:02079462412" class="font-body text-label-md text-primary hover:underline">
+                  <span data-design-text-token="label-md">Or call now on 020 7946 2412</span>
+                </a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Desktop Footer -->
+    <footer class="bg-inverse-surface text-inverse-on-surface mt-auto">
+      <div class="max-w-7xl mx-auto px-page-margin py-section grid grid-cols-1 md:grid-cols-3 gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm">
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm">GLC Dog Groomer</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm opacity-90">
+            Calm, one-to-one dog grooming across London and the South East.
+          </p>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-inverse-primary">glcdoggroomer.co.uk</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-lg" class="font-body text-label-lg mb-gutter-xs">Pages</span>
+          <a href="/glc/examples/dog-groomers/home.html" class="font-body text-body-sm hover:underline">Home</a>
+          <a href="/glc/examples/dog-groomers/grooming-services.html" class="font-body text-body-sm hover:underline">Grooming Services</a>
+          <a href="/glc/examples/dog-groomers/puppy-visits.html" class="font-body text-body-sm hover:underline">Puppy Visits</a>
+          <a href="/glc/examples/dog-groomers/booking-form.html" class="font-body text-body-sm hover:underline">Book a groom</a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-lg" class="font-body text-label-lg mb-gutter-xs">Salon &amp; Enquiries</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">Tunbridge Wells TN1 • London &amp; South East</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md">020 7946 2412</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm opacity-80 pt-gutter-sm">
+            Example website mockup — not a real trading business.
+          </span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

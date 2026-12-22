@@ -1,0 +1,322 @@
+<!DOCTYPE html><html lang="en-GB"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GLC Hair Salon — Mobile Homepage</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'blush': '#E8C5C0',
+        'light-primary': '#141214',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D1B1D',
+        'light-on-primary-container': '#E7E1E3',
+        'light-secondary': '#7C544F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F5D2CD',
+        'light-on-secondary-container': '#301310',
+        'light-tertiary': '#484742',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E5E2DB',
+        'light-on-tertiary-container': '#1C1C18',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FDF9F4',
+        'light-on-background': '#1C1C19',
+        'light-surface': '#FDF9F4',
+        'light-surface-dim': '#DDD9D5',
+        'light-surface-bright': '#FDF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3EE',
+        'light-surface-container': '#F1EDE8',
+        'light-surface-container-high': '#EBE8E3',
+        'light-surface-container-highest': '#E6E2DD',
+        'light-on-surface': '#1C1C19',
+        'light-surface-variant': '#E8E0E5',
+        'light-on-surface-variant': '#4A4549',
+        'light-outline': '#7B757A',
+        'light-outline-variant': '#CCC4C9',
+        'light-inverse-surface': '#31302D',
+        'light-inverse-on-surface': '#F4F0EB',
+        'light-inverse-primary': '#CBC5C8',
+        'dark-primary': '#CBC5C8',
+        'dark-on-primary': '#323032',
+        'dark-primary-container': '#1D1B1D',
+        'dark-on-primary-container': '#E7E1E3',
+        'dark-secondary': '#EEBAB3',
+        'dark-on-secondary': '#482723',
+        'dark-secondary-container': '#623D38',
+        'dark-on-secondary-container': '#FFDAD5',
+        'dark-tertiary': '#C9C6BF',
+        'dark-on-tertiary': '#31312C',
+        'dark-tertiary-container': '#31312C',
+        'dark-on-tertiary-container': '#E5E2DB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141311',
+        'dark-on-background': '#E6E2DD',
+        'dark-surface': '#141311',
+        'dark-surface-dim': '#141311',
+        'dark-surface-bright': '#3A3936',
+        'dark-surface-container-lowest': '#0F0E0C',
+        'dark-surface-container-low': '#1C1C19',
+        'dark-surface-container': '#20201D',
+        'dark-surface-container-high': '#2B2A27',
+        'dark-surface-container-highest': '#363532',
+        'dark-on-surface': '#E6E2DD',
+        'dark-surface-variant': '#4A4549',
+        'dark-on-surface-variant': '#CCC4C9',
+        'dark-outline': '#958F93',
+        'dark-outline-variant': '#4A4549',
+        'dark-inverse-surface': '#E6E2DD',
+        'dark-inverse-on-surface': '#31302D',
+        'dark-inverse-primary': '#615D60',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['60px', { lineHeight: '66px', letterSpacing: '-1px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface min-h-[884px] flex flex-col antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Mobile Top Header -->
+  <header class="border-b border-light-outline-variant bg-light-surface sticky top-0 z-30">
+    <div class="px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <a href="/glc/examples/hair-salons/home-mobile.html" class="flex items-center gap-gutter-sm">
+        <svg class="w-7 h-7 text-light-primary" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="34" height="34" stroke="currentColor" stroke-width="1.25"></rect>
+          <path d="M10 24C10 16.5 14.5 11 20 11C23.5 11 26 13.5 26 17C26 21 22.5 24 18.5 24C15.5 24 13.5 22 13.5 19.5" stroke="currentColor" stroke-width="1.25"></path>
+          <circle cx="23" cy="23" r="2" fill="currentColor"></circle>
+        </svg>
+        <span class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">GLC Hair Salon</span>
+      </a>
+
+      <!-- COMPONENT: button-icon -->
+      <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open menu" aria-expanded="false" class="inline-flex items-center justify-center w-11 h-11 border border-light-outline-variant bg-light-surface text-light-on-surface rounded-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+      </button>
+    </div>
+
+    <!-- Collapsible Mobile Navigation Drawer -->
+    <nav id="mobile-nav-drawer" aria-label="Mobile navigation" class="hidden border-t border-light-outline-variant bg-light-surface-container-low px-gutter-lg py-gutter-lg flex flex-col gap-gutter-md">
+      <a href="/glc/examples/hair-salons/home-mobile.html" class="font-label text-label-lg uppercase tracking-widest text-light-primary" data-design-text-token="label-lg">Home</a>
+      <a href="/glc/examples/hair-salons/cuts-and-colour.html" class="font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant" data-design-text-token="label-lg">Cuts &amp; Colour</a>
+      <a href="/glc/examples/hair-salons/bridal-hair.html" class="font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant" data-design-text-token="label-lg">Bridal Hair</a>
+      <a href="/glc/examples/hair-salons/booking-form.html" class="font-label text-label-lg uppercase tracking-widest text-light-on-surface-variant" data-design-text-token="label-lg">Book an appointment</a>
+      <a href="tel:02079461745" class="font-mono text-mono-md text-light-secondary pt-gutter-xs" data-design-text-token="mono-md">Call now: 020 7946 1745</a>
+    </nav>
+  </header>
+
+  <main class="flex-1 flex flex-col gap-gutter-xl pb-section">
+    <!-- Mobile Editorial Hero -->
+    <section class="px-gutter-lg pt-gutter-lg flex flex-col gap-gutter-lg">
+      <div class="bg-light-secondary-container p-gutter-md rounded-sm">
+        <img src="img/28e161cc2e3ad6b3.webp" alt="Editorial portrait of glossy brunette waves at GLC Hair Salon" class="w-full aspect-[3/4] object-cover rounded-sm">
+      </div>
+
+      <div class="flex flex-col gap-gutter-md">
+        <span class="font-label text-label-md uppercase tracking-widest text-light-secondary" data-design-text-token="label-md">
+          London &amp; South East · Clapham SW4
+        </span>
+        <h1 class="font-display text-display-lg-mobile text-light-on-surface text-balance" data-design-text-token="display-lg-mobile">
+          Precision cutting, bespoke colour, and bridal hair.
+        </h1>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Tailored cut and finish appointments, hand-painted balayage, and on-location bridal hairstyling across London and the South East.
+        </p>
+
+        <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+          <!-- COMPONENT: button-primary -->
+          <a href="/glc/examples/hair-salons/booking-form.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md rounded-sm font-label text-label-lg uppercase tracking-widest">
+            <span data-design-text-token="label-lg">Book an appointment</span>
+          </a>
+
+          <!-- COMPONENT: button-with-icon -->
+          <a href="tel:02079461745" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm border border-light-primary bg-light-surface text-light-primary px-gutter-lg py-gutter-md rounded-sm font-label text-label-lg uppercase tracking-widest">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+            <span data-design-text-token="label-lg">Call now · 020 7946 1745</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mobile Price List Preview -->
+    <section class="bg-light-surface-container-low border-y border-light-outline-variant px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md uppercase tracking-widest text-light-secondary" data-design-text-token="label-md">Price List</span>
+        <h2 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">
+          Cuts, finish &amp; colour
+        </h2>
+      </div>
+
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm px-gutter-md divide-y divide-light-outline-variant">
+        <div class="py-gutter-md flex items-baseline justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Cut &amp; Finish</span>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Consultation, wash &amp; blow-dry</span>
+          </div>
+          <span class="font-mono text-mono-md tabular-nums text-light-on-surface shrink-0" data-design-text-token="mono-md">£85</span>
+        </div>
+
+        <div class="py-gutter-md flex items-baseline justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Bespoke Balayage</span>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Hand-painted colour &amp; gloss toner</span>
+          </div>
+          <span class="font-mono text-mono-md tabular-nums text-light-on-surface shrink-0" data-design-text-token="mono-md">£195</span>
+        </div>
+
+        <div class="py-gutter-md flex items-baseline justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Full Head Highlights</span>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Fine placement &amp; toner</span>
+          </div>
+          <span class="font-mono text-mono-md tabular-nums text-light-on-surface shrink-0" data-design-text-token="mono-md">£175</span>
+        </div>
+
+        <div class="py-gutter-md flex items-baseline justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Signature Blow-Dry</span>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Sleek or editorial wave finish</span>
+          </div>
+          <span class="font-mono text-mono-md tabular-nums text-light-on-surface shrink-0" data-design-text-token="mono-md">£55</span>
+        </div>
+      </div>
+
+      <a href="/glc/examples/hair-salons/cuts-and-colour.html" class="inline-flex items-center gap-gutter-sm font-label text-label-lg uppercase tracking-widest text-light-primary">
+        <span data-design-text-token="label-lg">View full cuts &amp; colour menu</span>
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+      </a>
+    </section>
+
+    <!-- Mobile Bridal Highlight -->
+    <section class="px-gutter-lg">
+      <!-- COMPONENT: card-action -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-secondary-container text-light-on-secondary-container rounded-sm overflow-hidden flex flex-col">
+        <img src="img/c212ed0f4c279db8.webp" alt="Modern bridal chignon with pearl pins" class="w-full aspect-[4/3] object-cover">
+        <div class="p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md uppercase tracking-widest text-light-on-secondary-container" data-design-text-token="label-md">Bridal Hair</span>
+            <h3 class="font-headline text-headline-sm text-light-on-secondary-container" data-design-text-token="headline-sm">Bridal Trial &amp; Wedding Morning</h3>
+            <p class="font-body text-body-md text-light-on-secondary-container" data-design-text-token="body-md">
+              In-salon trials in Clapham SW4 and on-location styling across London and the South East.
+            </p>
+          </div>
+          <footer class="flex items-center justify-between gap-gutter-md pt-gutter-xs border-t border-light-outline-variant">
+            <span class="font-mono text-mono-md tabular-nums text-light-on-secondary-container" data-design-text-token="mono-md">From £380</span>
+            <a href="/glc/examples/hair-salons/bridal-hair.html" class="inline-flex items-center justify-center bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm rounded-sm font-label text-label-md uppercase tracking-widest">
+              <span data-design-text-token="label-md">Bridal details</span>
+            </a>
+          </footer>
+        </div>
+      </article>
+    </section>
+
+    <!-- Mobile Dark Salon Block -->
+    <section class="mx-gutter-lg bg-light-primary text-light-on-primary p-gutter-lg rounded-sm flex flex-col gap-gutter-md">
+      <span class="font-label text-label-md uppercase tracking-widest text-blush" data-design-text-token="label-md">Visit GLC Hair Salon</span>
+      <h2 class="font-display text-display-md-mobile text-light-on-primary" data-design-text-token="display-md-mobile">
+        Clapham SW4 &amp; Mayfair W1
+      </h2>
+      <p class="font-body text-body-md text-light-on-primary-container" data-design-text-token="body-md">
+        42 Abbeville Road, Clapham SW4 9NG · 18 Mount Street, Mayfair W1K 2TH.
+      </p>
+      <p class="font-mono text-mono-md text-blush" data-design-text-token="mono-md">
+        glchairsalon.co.uk · 020 7946 1745
+      </p>
+    </section>
+  </main>
+
+  <footer class="bg-light-surface-container-low border-t border-light-outline-variant px-gutter-lg py-gutter-xl flex flex-col gap-gutter-md">
+    <span class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">GLC Hair Salon</span>
+    <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+      Example website mockup · London &amp; South East · Tue–Sat
+    </p>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var drawer = document.getElementById('mobile-nav-drawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          var isHidden = drawer.classList.contains('hidden');
+          drawer.classList.toggle('hidden');
+          toggle.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        });
+      }
+    })();
+  </script>
+
+
+
+</body></html>

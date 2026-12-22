@@ -1,0 +1,415 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GLC Estate Agent — Lettings (To Let)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'stone-accent': '#8E7354',
+        'light-primary': '#0C0A08',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#23211E',
+        'light-on-primary-container': '#8C8884',
+        'light-secondary': '#735A3D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FCDAB5',
+        'light-on-secondary-container': '#775E41',
+        'light-tertiary': '#0A0A0B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#212122',
+        'light-on-tertiary-container': '#898889',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF9F4',
+        'light-on-background': '#1C1C19',
+        'light-surface': '#FCF9F4',
+        'light-surface-dim': '#DCDAD5',
+        'light-surface-bright': '#FCF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3EE',
+        'light-surface-container': '#F0EDE9',
+        'light-surface-container-high': '#EBE8E3',
+        'light-surface-container-highest': '#E5E2DD',
+        'light-on-surface': '#1C1C19',
+        'light-surface-variant': '#E9E1D8',
+        'light-on-surface-variant': '#4A463F',
+        'light-outline': '#7C766E',
+        'light-outline-variant': '#CDC5BC',
+        'light-inverse-surface': '#31302D',
+        'light-inverse-on-surface': '#F3F0EB',
+        'light-inverse-primary': '#CBC6C1',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#CBC6C1',
+        'dark-on-primary': '#32302D',
+        'dark-primary-container': '#23211E',
+        'dark-on-primary-container': '#8C8884',
+        'dark-secondary': '#E2C19D',
+        'dark-on-secondary': '#402C13',
+        'dark-secondary-container': '#594327',
+        'dark-on-secondary-container': '#CFB08D',
+        'dark-tertiary': '#C8C6C7',
+        'dark-on-tertiary': '#303031',
+        'dark-tertiary-container': '#212122',
+        'dark-on-tertiary-container': '#898889',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E5E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-dim': '#131411',
+        'dark-surface-bright': '#3A3936',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1C1C19',
+        'dark-surface-container': '#20201D',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#353532',
+        'dark-on-surface': '#E5E2DD',
+        'dark-surface-variant': '#4A463F',
+        'dark-on-surface-variant': '#CDC5BC',
+        'dark-outline': '#969088',
+        'dark-outline-variant': '#4A463F',
+        'dark-inverse-surface': '#E5E2DD',
+        'dark-inverse-on-surface': '#31302D',
+        'dark-inverse-primary': '#615E5A',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Header Shell -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="bg-light-primary text-light-on-primary">
+        <div class="max-w-7xl mx-auto px-8 py-2 flex items-center justify-between gap-4">
+          <p class="font-body text-label-sm text-light-on-primary" data-design-text-token="label-sm">
+            Example website mockup — London &amp; the South East · glcestateagent.co.uk
+          </p>
+          <a href="tel:02079462301" class="inline-flex items-center gap-1.5 font-mono text-mono-sm text-light-on-primary hover:underline tabular-nums">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">call</span>
+            <span data-design-text-token="mono-sm">020 7946 2301</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+        <a href="/glc/examples/estate-agents/home.html" class="inline-flex items-center gap-3 shrink-0">
+          <svg class="w-9 h-9 text-light-primary" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="34" height="34" rx="4" stroke="currentColor" stroke-width="1.5"></rect>
+            <path d="M9 26V15L18 8L27 15V26" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"></path>
+            <path d="M14.5 26V19.5H21.5V26" stroke="#735A3D" stroke-width="1.75" stroke-linejoin="round"></path>
+          </svg>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-light-on-surface leading-none" data-design-text-token="title-lg">GLC Estate Agent</span>
+            <span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">London &amp; South East</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex flex-wrap items-center gap-5 sm:gap-8">
+          <a href="/glc/examples/estate-agents/home.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface pb-1 transition-colors duration-state-change" data-design-text-token="label-lg">Home</a>
+          <a href="/glc/examples/estate-agents/properties-for-sale.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface pb-1 transition-colors duration-state-change" data-design-text-token="label-lg">For Sale</a>
+          <a href="/glc/examples/estate-agents/lettings.html" aria-current="page" class="font-label text-label-lg text-light-on-surface border-b-2 border-light-secondary pb-1" data-design-text-token="label-lg">To Let</a>
+          <a href="/glc/examples/estate-agents/book-a-valuation.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface pb-1 transition-colors duration-state-change" data-design-text-token="label-lg">Valuation</a>
+        </nav>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="tel:02079462301" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+            <span data-design-text-token="label-lg">Call now</span>
+          </a>
+          <a href="/glc/examples/estate-agents/book-a-valuation.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+            <span data-design-text-token="label-lg">Book a valuation</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Page Title & Filter Bar -->
+      <section class="bg-light-surface-container-low border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 py-10 flex flex-col gap-6">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Lettings &amp; Properties To Let</h1>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Example rental homes and apartments to let across London and the South East, quoted per calendar month (pcm).
+              </p>
+            </div>
+            <span id="let-count" class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">3 example listings</span>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+            <div class="md:col-span-4">
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Area or postcode</span>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-title-md pointer-events-none">search</span>
+                  <input id="filter-let-query" type="text" oninput="filterLetListings()" placeholder="Greenwich SE10, Marylebone W1U..." class="w-full pl-9 pr-3 py-2.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                </div>
+              </label>
+            </div>
+
+            <div class="md:col-span-3">
+              <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Furnishing</span>
+                <select id="filter-let-furnish" onchange="filterLetListings()" class="w-full px-3 py-2.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md">
+                  <option value="all">Any furnishing</option>
+                  <option value="Unfurnished">Unfurnished</option>
+                  <option value="Furnished">Furnished</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="md:col-span-3">
+              <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Maximum monthly rent</span>
+                <select id="filter-let-rent" onchange="filterLetListings()" class="w-full px-3 py-2.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md">
+                  <option value="99999">No maximum</option>
+                  <option value="2500">£2,500 pcm</option>
+                  <option value="3200">£3,200 pcm</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="md:col-span-2">
+              <button type="button" onclick="resetLetFilters()" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full py-2.5 px-4 rounded-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Reset</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lettings Grid -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-8 py-12 flex flex-col gap-10">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <!-- Let 1 -->
+          <article data-let-card data-location="crooms hill greenwich se10" data-furnish="Unfurnished" data-rent="2450" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+            <div class="relative aspect-[4/3] bg-light-surface-container overflow-hidden">
+              <img src="img/93b11ca7f7cf9608.webp" alt="Georgian conversion apartment in Greenwich SE10" class="w-full h-full object-cover">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">To Let</span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-2">
+                <span class="font-label text-label-sm text-light-secondary uppercase tracking-wider" data-design-text-token="label-sm">Example listing</span>
+                <h2 class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">£2,450 pcm</h2>
+                <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Crooms Hill, Greenwich SE10</p>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Bright two-bedroom conversion flat with oak flooring and direct access to a shared walled garden.
+                </p>
+              </div>
+              <div class="pt-3 border-t border-light-outline-variant flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">2 Beds · Unfurnished</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">EPC B</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Let 2 -->
+          <article data-let-card data-location="devonshire street marylebone w1u" data-furnish="Furnished" data-rent="3150" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+            <div class="relative aspect-[4/3] bg-light-surface-container overflow-hidden">
+              <img src="img/b4666d8af1b772d1.webp" alt="Mansion block apartment kitchen in Marylebone W1U" class="w-full h-full object-cover">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">To Let</span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-2">
+                <span class="font-label text-label-sm text-light-secondary uppercase tracking-wider" data-design-text-token="label-sm">Example listing</span>
+                <h2 class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">£3,150 pcm</h2>
+                <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Devonshire Street, Marylebone W1U</p>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Second-floor mansion block apartment with shaker kitchen, limestone worktops, and resident porterage.
+                </p>
+              </div>
+              <div class="pt-3 border-t border-light-outline-variant flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">2 Beds · Furnished</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">EPC C</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Let 3 -->
+          <article data-let-card data-location="kew foot road richmond tw9" data-furnish="Unfurnished" data-rent="2850" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+            <div class="relative aspect-[4/3] bg-light-surface-container overflow-hidden">
+              <img src="img/53153ce5b2ade62f.webp" alt="Victorian cottage to let in Richmond TW9" class="w-full h-full object-cover">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">To Let</span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-2">
+                <span class="font-label text-label-sm text-light-secondary uppercase tracking-wider" data-design-text-token="label-sm">Example listing</span>
+                <h2 class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">£2,850 pcm</h2>
+                <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Kew Foot Road, Richmond TW9</p>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Three-bedroom period cottage within walking distance of Richmond station and the River Thames towpath.
+                </p>
+              </div>
+              <div class="pt-3 border-t border-light-outline-variant flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">3 Beds · Unfurnished</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">EPC C</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Landlord CTA Banner -->
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-6 sm:p-8 flex flex-wrap items-center justify-between gap-6">
+          <div class="flex flex-col gap-1.5">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Landlords: request a rental valuation</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Speak with our lettings team about expected monthly rent, EPC compliance, and property management.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="tel:02079462301" class="inline-flex items-center gap-2 px-5 py-3 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+              <span data-design-text-token="label-lg">Call now</span>
+            </a>
+            <a href="/glc/examples/estate-agents/book-a-valuation.html" class="inline-flex items-center px-5 py-3 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+              <span data-design-text-token="label-lg">Book a valuation</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Footer Shell -->
+    <footer class="bg-light-primary text-light-on-primary border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 py-12 grid grid-cols-1 md:grid-cols-12 gap-8">
+        <div class="md:col-span-5 flex flex-col gap-3">
+          <div class="flex items-center gap-3">
+            <svg class="w-8 h-8 text-light-on-primary" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <rect x="1" y="1" width="34" height="34" rx="4" stroke="currentColor" stroke-width="1.5"></rect>
+              <path d="M9 26V15L18 8L27 15V26" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"></path>
+              <path d="M14.5 26V19.5H21.5V26" stroke="#E2C19D" stroke-width="1.75" stroke-linejoin="round"></path>
+            </svg>
+            <span class="font-headline text-title-lg text-light-on-primary" data-design-text-token="title-lg">GLC Estate Agent</span>
+          </div>
+          <p class="font-body text-body-md text-light-inverse-primary max-w-sm" data-design-text-token="body-md">
+            Residential sales, lettings, and property valuations across London and the South East.
+          </p>
+          <p class="font-mono text-mono-sm text-light-inverse-primary" data-design-text-token="mono-sm">
+            glcestateagent.co.uk · 020 7946 2301
+          </p>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-2.5">
+          <h3 class="font-label text-label-lg text-light-on-primary" data-design-text-token="label-lg">Explore</h3>
+          <a href="/glc/examples/estate-agents/home.html" class="font-body text-body-md text-light-inverse-primary hover:text-light-on-primary" data-design-text-token="body-md">Home</a>
+          <a href="/glc/examples/estate-agents/properties-for-sale.html" class="font-body text-body-md text-light-inverse-primary hover:text-light-on-primary" data-design-text-token="body-md">Properties For Sale</a>
+          <a href="/glc/examples/estate-agents/lettings.html" class="font-body text-body-md text-light-inverse-primary hover:text-light-on-primary" data-design-text-token="body-md">Lettings (To Let)</a>
+          <a href="/glc/examples/estate-agents/book-a-valuation.html" class="font-body text-body-md text-light-inverse-primary hover:text-light-on-primary" data-design-text-token="body-md">Book a valuation</a>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-2.5">
+          <h3 class="font-label text-label-lg text-light-on-primary" data-design-text-token="label-lg">Example Mockup Notice</h3>
+          <p class="font-body text-body-md text-light-inverse-primary" data-design-text-token="body-md">
+            This is an example website mockup, not a real trading business. All property cards are illustrative example listings.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function filterLetListings() {
+      var q = document.getElementById('filter-let-query').value.trim().toLowerCase();
+      var furnish = document.getElementById('filter-let-furnish').value;
+      var maxRent = parseInt(document.getElementById('filter-let-rent').value, 10);
+      var cards = document.querySelectorAll('[data-let-card]');
+      var visible = 0;
+
+      cards.forEach(function (card) {
+        var loc = card.getAttribute('data-location');
+        var cardFurnish = card.getAttribute('data-furnish');
+        var cardRent = parseInt(card.getAttribute('data-rent'), 10);
+        var match = (!q || loc.indexOf(q) !== -1) && (furnish === 'all' || cardFurnish === furnish) && (cardRent <= maxRent);
+        if (match) {
+          card.removeAttribute('hidden');
+          visible += 1;
+        } else {
+          card.setAttribute('hidden', '');
+        }
+      });
+
+      document.getElementById('let-count').textContent = visible + (visible === 1 ? ' example listing' : ' example listings');
+    }
+
+    function resetLetFilters() {
+      document.getElementById('filter-let-query').value = '';
+      document.getElementById('filter-let-furnish').value = 'all';
+      document.getElementById('filter-let-rent').value = '99999';
+      filterLetListings();
+    }
+  </script>
+
+
+</body></html>

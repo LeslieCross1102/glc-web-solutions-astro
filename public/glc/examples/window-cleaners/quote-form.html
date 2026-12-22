@@ -1,0 +1,407 @@
+<!DOCTYPE html><html lang="en-GB"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quote Form — GLC Window Cleaner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#006194',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#007BB9',
+        'light-on-primary-container': '#FDFCFF',
+        'light-secondary': '#43617C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C1E0FF',
+        'light-on-secondary-container': '#11334B',
+        'light-tertiary': '#894D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#AC6200',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F9FF',
+        'light-on-background': '#181C20',
+        'light-surface': '#F7F9FF',
+        'light-surface-dim': '#D7DAE0',
+        'light-surface-bright': '#F7F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4FA',
+        'light-surface-container': '#EBEEF4',
+        'light-surface-container-high': '#E5E8EE',
+        'light-surface-container-highest': '#DFE3E8',
+        'light-on-surface': '#181C20',
+        'light-surface-variant': '#DBE3EE',
+        'light-on-surface-variant': '#3F4850',
+        'light-outline': '#707881',
+        'light-outline-variant': '#BFC7D2',
+        'light-inverse-surface': '#2D3135',
+        'light-inverse-on-surface': '#EEF1F7',
+        'light-inverse-primary': '#93CCFF',
+        'dark-primary': '#93CCFF',
+        'dark-on-primary': '#003351',
+        'dark-primary-container': '#3198DC',
+        'dark-on-primary-container': '#001524',
+        'dark-secondary': '#ABCAE9',
+        'dark-on-secondary': '#11334B',
+        'dark-secondary-container': '#2D4C66',
+        'dark-on-secondary-container': '#9DBCDA',
+        'dark-tertiary': '#FFB875',
+        'dark-on-tertiary': '#4B2800',
+        'dark-tertiary-container': '#D07D1C',
+        'dark-on-tertiary-container': '#210E00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101418',
+        'dark-on-background': '#DFE3E8',
+        'dark-surface': '#101418',
+        'dark-surface-dim': '#101418',
+        'dark-surface-bright': '#353A3E',
+        'dark-surface-container-lowest': '#0A0F13',
+        'dark-surface-container-low': '#181C20',
+        'dark-surface-container': '#1C2024',
+        'dark-surface-container-high': '#262A2F',
+        'dark-surface-container-highest': '#31353A',
+        'dark-on-surface': '#DFE3E8',
+        'dark-surface-variant': '#3F4850',
+        'dark-on-surface-variant': '#BFC7D2',
+        'dark-outline': '#89929B',
+        'dark-outline-variant': '#3F4850',
+        'dark-inverse-surface': '#DFE3E8',
+        'dark-inverse-on-surface': '#2D3135',
+        'dark-inverse-primary': '#006398',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Utility Strip -->
+    <div class="bg-light-surface-container-low border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 py-2 flex items-center justify-between gap-gutter-md">
+        <span class="font-mono text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+          LONDON &amp; SOUTH EAST ROUNDS · PURE WATER REACH AND WASH
+        </span>
+        <span class="font-mono text-label-sm text-light-secondary" data-design-text-token="label-sm">
+          GLCWINDOWCLEANER.CO.UK · TEL 020 7946 0745
+        </span>
+      </div>
+    </div>
+
+    <!-- Shared Desktop Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-gutter-md lg:gap-gutter-lg">
+        <a href="/glc/examples/window-cleaners/home.html" class="flex items-center gap-gutter-sm shrink-0">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" class="shrink-0">
+            <rect x="2" y="2" width="28" height="28" rx="4" fill="#E7F2FF" stroke="#006194" stroke-width="1.5"></rect>
+            <line x1="16" y1="2" x2="16" y2="30" stroke="#43617C" stroke-width="1.25"></line>
+            <line x1="2" y1="16" x2="30" y2="16" stroke="#43617C" stroke-width="1.25"></line>
+            <path d="M6 12L12 6M19 12L25 6" stroke="#006194" stroke-width="1.5" stroke-linecap="round"></path>
+          </svg>
+          <span class="font-headline text-title-lg text-light-on-surface tracking-tight" data-design-text-token="title-lg">GLC Window Cleaner</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="/glc/examples/window-cleaners/home.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 transition-colors duration-state-change" data-design-text-token="label-lg">Home</a>
+          <a href="/glc/examples/window-cleaners/domestic-rounds.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 transition-colors duration-state-change" data-design-text-token="label-lg">Domestic Rounds</a>
+          <a href="/glc/examples/window-cleaners/commercial-windows.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-1 transition-colors duration-state-change" data-design-text-token="label-lg">Commercial Windows</a>
+          <a href="/glc/examples/window-cleaners/quote-form.html" aria-current="page" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary py-1" data-design-text-token="label-lg">Get a Quote</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <a href="tel:02079460745" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2.5 rounded-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+            <span data-design-text-token="label-lg">Call now</span>
+          </a>
+          <a href="/glc/examples/window-cleaners/quote-form.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Join the round</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 py-12">
+      <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left: Quote Form -->
+        <section class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded p-8 flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs border-b border-light-outline-variant pb-6">
+            <span class="font-mono text-label-sm text-light-secondary" data-design-text-token="label-sm">JOIN THE ROUND · LONDON &amp; SOUTH EAST</span>
+            <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Request a Window Cleaning Quote</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Tell us your postcode and property details below. We will confirm your exact pound-sterling price and next round date by SMS or email.
+            </p>
+          </div>
+
+          <form id="quote-form" class="flex flex-col gap-gutter-lg">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <!-- COMPONENT: input-field-text -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Full name</span>
+                <input type="text" name="name" placeholder="e.g. Hannah Patel" required class="w-full px-3.5 py-2.5 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </label>
+
+              <!-- COMPONENT: input-field-text -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Postcode</span>
+                <input type="text" name="postcode" placeholder="e.g. GU1 3AB" required class="w-full px-3.5 py-2.5 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <!-- COMPONENT: input-field-icon -->
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">UK Telephone</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-[18px] pointer-events-none" aria-hidden="true">call</span>
+                  <input type="tel" name="phone" inputmode="tel" placeholder="020 7946 0745" required class="w-full pl-10 pr-3.5 py-2.5 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                </div>
+              </label>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Email address</span>
+                <input type="email" name="email" inputmode="email" placeholder="you@domain.co.uk" required class="w-full px-3.5 py-2.5 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Property type</span>
+                <select id="property-select" class="w-full px-3.5 py-2.5 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value="18">2-Bed Terrace / Flat (from £18)</option>
+                  <option value="22" selected>3-Bed Semi-Detached (from £22)</option>
+                  <option value="30">4/5-Bed Detached (from £30)</option>
+                  <option value="25">Shop Front / Commercial (from £25)</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Round frequency</span>
+                <select id="frequency-select" class="w-full px-3.5 py-2.5 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value="0" selected>4-Weekly Domestic Round</option>
+                  <option value="4">8-Weekly Domestic Round (+£4)</option>
+                  <option value="0">Fortnightly Commercial</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Optional add-ons</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                <label class="flex items-center gap-gutter-sm p-3 rounded-sm border border-light-outline-variant bg-light-surface cursor-pointer">
+                  <input type="checkbox" class="addon-check rounded-sm text-light-primary focus:ring-light-primary" value="35">
+                  <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Conservatory roof (+£35)</span>
+                </label>
+                <label class="flex items-center gap-gutter-sm p-3 rounded-sm border border-light-outline-variant bg-light-surface cursor-pointer">
+                  <input type="checkbox" class="addon-check rounded-sm text-light-primary focus:ring-light-primary" value="65">
+                  <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Gutter clear (+£65)</span>
+                </label>
+              </div>
+            </div>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Access &amp; gate notes</span>
+              <textarea rows="3" placeholder="Side gate code, parking notes, or rear extension details..." class="w-full px-3.5 py-2.5 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
+            </label>
+
+            <div id="quote-confirmation" hidden class="p-4 rounded-sm bg-light-secondary-container border border-light-outline-variant">
+              <span class="font-label text-label-lg text-light-on-secondary-container" data-design-text-token="label-lg">Enquiry received (example mockup).</span>
+              <p class="font-body text-body-sm text-light-on-secondary-container mt-1" data-design-text-token="body-sm">
+                In a live site, GLC Window Cleaner would confirm your round day for your postcode within one working day.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-2">
+              <span class="font-mono text-title-md text-light-primary tabular-nums" id="estimate-display" data-design-text-token="title-md">Estimated visit: £22</span>
+              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-6 py-3 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change cursor-pointer">
+                <span data-design-text-token="label-lg">Join the round</span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Right: Direct Telephone & Round Info -->
+        <aside class="lg:col-span-5 flex flex-col gap-gutter-lg">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-6 flex flex-col gap-gutter-md">
+            <span class="font-mono text-label-sm text-light-secondary" data-design-text-token="label-sm">PREFER TO SPEAK TO US?</span>
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Call our London &amp; South East desk</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-balance" data-design-text-token="body-md">
+              We can check your street&#39;s next scheduled round day over the telephone and arrange a one-off gutter clear or conservatory wash.
+            </p>
+            <a href="tel:02079460745" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-3 rounded-sm bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-variant transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+              <span data-design-text-token="label-lg">Call now · 020 7946 0745</span>
+            </a>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-6 flex flex-col gap-gutter-sm">
+            <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">How the round works</h3>
+            <ul class="flex flex-col gap-gutter-sm divide-y divide-light-outline-variant">
+              <li class="pt-2 flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-primary text-[20px] shrink-0" aria-hidden="true">sms</span>
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">We send a brief text reminder the evening before your clean so side gates can be unlocked.</span>
+              </li>
+              <li class="pt-3 flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-primary text-[20px] shrink-0" aria-hidden="true">water_drop</span>
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Pure water pole reach and wash cleans glass, frames, and sills up to 18 metres from kerbside.</span>
+              </li>
+              <li class="pt-3 flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-primary text-[20px] shrink-0" aria-hidden="true">payments</span>
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Pay simply by Direct Debit or bank transfer after each completed visit.</span>
+              </li>
+            </ul>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+
+    <!-- Shared Desktop Footer -->
+    <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 py-10 grid grid-cols-1 md:grid-cols-4 gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">GLC Window Cleaner</span>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+            Pure water reach and wash window cleaning rounds across London and the South East.
+          </p>
+          <span class="font-mono text-label-sm text-light-secondary" data-design-text-token="label-sm">glcwindowcleaner.co.uk</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface mb-1" data-design-text-token="label-md">Pages</span>
+          <a href="/glc/examples/window-cleaners/home.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary" data-design-text-token="body-sm">Home</a>
+          <a href="/glc/examples/window-cleaners/domestic-rounds.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary" data-design-text-token="body-sm">Domestic Rounds</a>
+          <a href="/glc/examples/window-cleaners/commercial-windows.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary" data-design-text-token="body-sm">Commercial Windows</a>
+          <a href="/glc/examples/window-cleaners/quote-form.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary" data-design-text-token="body-sm">Get a Quote</a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface mb-1" data-design-text-token="label-md">Key Round Towns</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Guildford GU1 &amp; Surrounds</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Wimbledon SW19 &amp; Kingston KT1</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Reigate RH2 &amp; Epsom KT17</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Sevenoaks TN13 &amp; Richmond TW9</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface mb-1" data-design-text-token="label-md">Telephone Desk</span>
+          <a href="tel:02079460745" class="font-mono text-mono-md text-light-primary" data-design-text-token="mono-md">020 7946 0745</a>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Mon–Fri 08:00–17:30 · Sat 08:30–13:00</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">hello@glcwindowcleaner.co.uk</span>
+        </div>
+      </div>
+      <div class="bg-light-surface-container-low border-t border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-6 py-3 flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Example website mockup · GLC Window Cleaner · glcwindowcleaner.co.uk</span>
+          <span class="font-mono text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">PRICES IN GBP (£) · NOT A REAL TRADING BUSINESS</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var prop = document.getElementById('property-select');
+      var freq = document.getElementById('frequency-select');
+      var checks = document.querySelectorAll('.addon-check');
+      var out = document.getElementById('estimate-display');
+      var form = document.getElementById('quote-form');
+      var confirmBox = document.getElementById('quote-confirmation');
+
+      function updateEstimate() {
+        var total = parseInt(prop.value, 10) + parseInt(freq.value, 10);
+        checks.forEach(function (c) {
+          if (c.checked) total += parseInt(c.value, 10);
+        });
+        out.textContent = 'Estimated visit: £' + total;
+      }
+
+      if (prop && freq && out) {
+        prop.addEventListener('change', updateEstimate);
+        freq.addEventListener('change', updateEstimate);
+        checks.forEach(function (c) { c.addEventListener('change', updateEstimate); });
+      }
+
+      if (form && confirmBox) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          confirmBox.removeAttribute('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

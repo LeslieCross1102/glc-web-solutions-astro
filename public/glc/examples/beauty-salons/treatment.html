@@ -1,0 +1,329 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Treatment — GLC Beauty Salon</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'soft-gold': '#C5A56A',
+        'sage-wash': '#E8EFE9',
+        'ivory-linen': '#F7F4EE',
+        'light-primary': '#344638',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4B5E4F',
+        'light-on-primary-container': '#C1D6C3',
+        'light-secondary': '#765A27',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F3E6CE',
+        'light-on-secondary-container': '#5C4211',
+        'light-tertiary': '#563B3F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#6F5256',
+        'light-on-tertiary-container': '#EEC8CC',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F5',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F5',
+        'light-surface-dim': '#DBDAD6',
+        'light-surface-bright': '#FBF9F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EF',
+        'light-surface-container': '#EFEEEA',
+        'light-surface-container-high': '#EAE8E4',
+        'light-surface-container-highest': '#E4E2DE',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#DFE4DD',
+        'light-on-surface-variant': '#434843',
+        'light-outline': '#737872',
+        'light-outline-variant': '#C3C8C1',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#B7CCB9',
+        'dark-primary': '#B7CCB9',
+        'dark-on-primary': '#233427',
+        'dark-primary-container': '#4B5E4F',
+        'dark-on-primary-container': '#C1D6C3',
+        'dark-secondary': '#E7C184',
+        'dark-on-secondary': '#422C00',
+        'dark-secondary-container': '#5C4211',
+        'dark-on-secondary-container': '#D4B074',
+        'dark-tertiary': '#E3BDC2',
+        'dark-on-tertiary': '#422A2D',
+        'dark-tertiary-container': '#6F5256',
+        'dark-on-tertiary-container': '#EEC8CC',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DE',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393937',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343532',
+        'dark-on-surface': '#E4E2DE',
+        'dark-surface-variant': '#434843',
+        'dark-on-surface-variant': '#C3C8C1',
+        'dark-outline': '#8D928C',
+        'dark-outline-variant': '#434843',
+        'dark-inverse-surface': '#E4E2DE',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#506354',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"EB Garamond"', 'sans-serif'],
+        'headline': ['"EB Garamond"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Header (Task Flow with Back Link & Logo) -->
+    <header class="bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-5xl mx-auto px-gutter-md md:px-gutter-xl min-h-20 py-3 flex flex-wrap items-center justify-between gap-gutter-sm">
+        <a href="/glc/examples/beauty-salons/home.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span>Back to salon</span>
+        </a>
+
+        <a href="/glc/examples/beauty-salons/home.html" class="flex items-center gap-gutter-sm text-light-on-surface">
+          <svg width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="34" height="34" rx="17" stroke="#C5A56A" stroke-width="1.25"></rect>
+            <path d="M18 8C14.5 12.5 14.5 23.5 18 28C21.5 23.5 21.5 12.5 18 8Z" stroke="#344638" stroke-width="1.4" fill="#E8EFE9"></path>
+            <path d="M12 18C15 16.5 21 16.5 24 18" stroke="#C5A56A" stroke-width="1.2"></path>
+          </svg>
+          <span class="font-headline text-headline-sm text-light-on-surface whitespace-nowrap" data-design-text-token="headline-sm">GLC Beauty Salon</span>
+        </a>
+
+        <a href="tel:02079461856" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded border border-soft-gold bg-light-surface-container-lowest text-light-primary font-label text-label-lg hover:bg-ivory-linen transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+          <span data-design-text-token="label-lg">Call now</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 bg-ivory-linen">
+      <div class="max-w-5xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-xl md:py-section grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Booking Form -->
+        <section class="md:col-span-7 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs border-b border-light-outline-variant pb-gutter-md">
+            <span class="font-label text-label-md text-light-secondary uppercase" data-design-text-token="label-md">Appointment Request</span>
+            <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Book a treatment</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Request your preferred treatment and time at our Wimbledon SW19 studio. No deposit is taken on this example form.</p>
+          </div>
+
+          <form id="salon-booking-form" class="flex flex-col gap-gutter-md">
+            <!-- Treatment Select -->
+            <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Treatment</span>
+              <select id="treatment-select" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="Botanical Calm Facial (60 mins · £85)">Botanical Calm Facial (60 mins · £85)</option>
+                <option value="Deep Hydration &amp; Glow Facial (75 mins · £105)">Deep Hydration &amp; Glow Facial (75 mins · £105)</option>
+                <option value="Signature Gel Manicure (50 mins · £48)">Signature Gel Manicure (50 mins · £48)</option>
+                <option value="Builder Gel Overlay (60 mins · £56)">Builder Gel Overlay (60 mins · £56)</option>
+                <option value="Brow Shape &amp; Custom Tint (30 mins · £32)">Brow Shape &amp; Custom Tint (30 mins · £32)</option>
+                <option value="Full Leg &amp; Bikini Waxing (55 mins · £62)">Full Leg &amp; Bikini Waxing (55 mins · £62)</option>
+              </select>
+            </label>
+
+            <!-- Date & Time -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Preferred date</span>
+                <input type="date" value="2026-12-29" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </label>
+
+              <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Preferred time</span>
+                <select class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option>Morning (09:30 – 12:00)</option>
+                  <option>Early Afternoon (12:00 – 15:00)</option>
+                  <option>Late Afternoon (15:00 – 18:30)</option>
+                </select>
+              </label>
+            </div>
+
+            <!-- Full Name -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Full name</span>
+              <input type="text" placeholder="Claire Henderson" required class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+
+            <!-- UK Phone & Email -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">UK Telephone</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">call</span>
+                  <input type="tel" placeholder="020 7946 1856" inputmode="tel" required class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                </div>
+              </label>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Email address</span>
+                <input type="email" placeholder="claire@glcbeautysalon.co.uk" inputmode="email" required class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </label>
+            </div>
+
+            <!-- Notes -->
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Skin sensitivities or notes (optional)</span>
+              <textarea rows="3" placeholder="Let us know if you require gel soak-off removal or have any product allergies." class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
+            </label>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg md:px-gutter-xl py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Book a treatment</span>
+              </button>
+              <a href="tel:02079461856" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded border border-soft-gold bg-light-surface-container-lowest text-light-primary font-label text-label-lg hover:bg-ivory-linen transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Call now</span>
+              </a>
+            </div>
+          </form>
+
+          <div id="booking-confirmation" hidden class="rounded bg-sage-wash border border-light-outline-variant p-gutter-md flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">check_circle</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Example request recorded</span>
+              <p id="confirmation-summary" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Your treatment request has been noted in this website preview.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sidebar Summary -->
+        <aside class="md:col-span-5 flex flex-col gap-gutter-lg">
+          <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Selected Treatment</h2>
+            <div class="rounded bg-sage-wash p-gutter-md flex flex-col gap-gutter-xs">
+              <span id="selected-treatment-label" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Botanical Calm Facial (60 mins · £85)</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Includes welcome consultation and tailored aftercare.</span>
+            </div>
+            <div class="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Salon Location</span>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">14 Ridgway, Wimbledon, London SW19 4QN</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Serving London and the South East</p>
+              <a href="tel:02079461856" class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">020 7946 1856</a>
+            </div>
+          </div>
+
+          <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Arrival &amp; Cancellation</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Please arrive five minutes before your treatment time so you can settle in unhurriedly. Kindly give 24 hours&#39; notice if you need to reschedule.</p>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-light-surface-container-low border-t border-light-outline-variant">
+      <div class="max-w-5xl mx-auto px-gutter-xl py-gutter-lg flex items-center justify-between gap-gutter-lg">
+        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">GLC Beauty Salon · glcbeautysalon.co.uk · 020 7946 1856</span>
+        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Example website mockup — not a real trading business.</span>
+      </div>
+    </footer>
+
+  </div>
+  <script>
+    (function () {
+      var selectEl = document.getElementById('treatment-select');
+      var labelEl = document.getElementById('selected-treatment-label');
+      var formEl = document.getElementById('salon-booking-form');
+      var confirmEl = document.getElementById('booking-confirmation');
+      var summaryEl = document.getElementById('confirmation-summary');
+      if (selectEl && labelEl) {
+        selectEl.addEventListener('change', function () {
+          labelEl.textContent = selectEl.value;
+        });
+      }
+      if (formEl && confirmEl && summaryEl && selectEl) {
+        formEl.addEventListener('submit', function (e) {
+          e.preventDefault();
+          summaryEl.textContent = 'Request previewed for ' + selectEl.value + ' at Wimbledon SW19.';
+          confirmEl.removeAttribute('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

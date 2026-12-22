@@ -1,0 +1,333 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GLC Estate Agent — London &amp; the South East | Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'stone-accent': '#8E7354',
+        'light-primary': '#0C0A08',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#23211E',
+        'light-on-primary-container': '#8C8884',
+        'light-secondary': '#735A3D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FCDAB5',
+        'light-on-secondary-container': '#775E41',
+        'light-tertiary': '#0A0A0B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#212122',
+        'light-on-tertiary-container': '#898889',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF9F4',
+        'light-on-background': '#1C1C19',
+        'light-surface': '#FCF9F4',
+        'light-surface-dim': '#DCDAD5',
+        'light-surface-bright': '#FCF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3EE',
+        'light-surface-container': '#F0EDE9',
+        'light-surface-container-high': '#EBE8E3',
+        'light-surface-container-highest': '#E5E2DD',
+        'light-on-surface': '#1C1C19',
+        'light-surface-variant': '#E9E1D8',
+        'light-on-surface-variant': '#4A463F',
+        'light-outline': '#7C766E',
+        'light-outline-variant': '#CDC5BC',
+        'light-inverse-surface': '#31302D',
+        'light-inverse-on-surface': '#F3F0EB',
+        'light-inverse-primary': '#CBC6C1',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#CBC6C1',
+        'dark-on-primary': '#32302D',
+        'dark-primary-container': '#23211E',
+        'dark-on-primary-container': '#8C8884',
+        'dark-secondary': '#E2C19D',
+        'dark-on-secondary': '#402C13',
+        'dark-secondary-container': '#594327',
+        'dark-on-secondary-container': '#CFB08D',
+        'dark-tertiary': '#C8C6C7',
+        'dark-on-tertiary': '#303031',
+        'dark-tertiary-container': '#212122',
+        'dark-on-tertiary-container': '#898889',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E5E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-dim': '#131411',
+        'dark-surface-bright': '#3A3936',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1C1C19',
+        'dark-surface-container': '#20201D',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#353532',
+        'dark-on-surface': '#E5E2DD',
+        'dark-surface-variant': '#4A463F',
+        'dark-on-surface-variant': '#CDC5BC',
+        'dark-outline': '#969088',
+        'dark-outline-variant': '#4A463F',
+        'dark-inverse-surface': '#E5E2DD',
+        'dark-inverse-on-surface': '#31302D',
+        'dark-inverse-primary': '#615E5A',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Header -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="bg-light-primary text-light-on-primary px-4 py-1.5 flex items-center justify-between gap-2">
+        <span class="font-body text-label-sm text-light-on-primary" data-design-text-token="label-sm">Example mockup</span>
+        <a href="tel:02079462301" class="font-mono text-mono-sm text-light-on-primary tabular-nums" data-design-text-token="mono-sm">020 7946 2301</a>
+      </div>
+
+      <div class="px-4 py-3 flex items-center justify-between gap-3">
+        <a href="/glc/examples/estate-agents/home-mobile.html" class="inline-flex items-center gap-2.5">
+          <svg class="w-8 h-8 text-light-primary" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="34" height="34" rx="4" stroke="currentColor" stroke-width="1.5"></rect>
+            <path d="M9 26V15L18 8L27 15V26" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"></path>
+            <path d="M14.5 26V19.5H21.5V26" stroke="#735A3D" stroke-width="1.75" stroke-linejoin="round"></path>
+          </svg>
+          <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">GLC Estate Agent</span>
+        </a>
+
+        <button type="button" id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Toggle navigation menu" aria-expanded="false" onclick="toggleMobileMenu()" class="inline-flex items-center justify-center w-10 h-10 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <nav id="mobile-nav" aria-label="Mobile navigation" class="px-4 pb-4 pt-2 border-t border-light-outline-variant flex flex-col gap-2 bg-light-surface" hidden>
+        <a href="/glc/examples/estate-agents/home-mobile.html" class="py-2 font-label text-label-lg text-light-secondary" data-design-text-token="label-lg">Home</a>
+        <a href="/glc/examples/estate-agents/properties-for-sale.html" class="py-2 font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">For Sale</a>
+        <a href="/glc/examples/estate-agents/lettings.html" class="py-2 font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">To Let</a>
+        <a href="/glc/examples/estate-agents/book-a-valuation.html" class="py-2 font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Book a valuation</a>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+      <!-- Mobile Hero & Search -->
+      <section class="px-4 py-6 bg-light-surface-container-low border-b border-light-outline-variant flex flex-col gap-5">
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="self-start inline-flex items-center px-2.5 py-1 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+          <span data-design-text-token="label-sm">London &amp; the South East</span>
+        </span>
+
+        <h1 class="font-display text-display-lg-mobile text-light-on-surface text-balance" data-design-text-token="display-lg-mobile">
+          Residential sales and lettings across London and the South East
+        </h1>
+
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Browse example residential properties in Sevenoaks TN13, Richmond TW9, and Greenwich SE10, or book a market valuation.
+        </p>
+
+        <div class="rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
+          <img src="img/43e3afdfbc32b6e3.webp" alt="Georgian brick and cream stucco townhouse terrace in London" class="w-full aspect-[16/9] object-cover">
+        </div>
+
+        <!-- Mobile Search Card -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-3">
+          <div class="grid grid-cols-2 gap-2" role="tablist" aria-label="Property tenure">
+            <button type="button" id="m-tab-sale" role="tab" aria-selected="true" onclick="switchMobileTab(&#39;sale&#39;)" class="py-2 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg">
+              <span data-design-text-token="label-lg">For Sale</span>
+            </button>
+            <button type="button" id="m-tab-let" role="tab" aria-selected="false" onclick="switchMobileTab(&#39;let&#39;)" class="py-2 rounded-sm bg-light-surface-container-low text-light-on-surface-variant font-label text-label-lg">
+              <span data-design-text-token="label-lg">To Let</span>
+            </button>
+          </div>
+
+          <form id="mobile-search-form" action="../properties-for-sale/PropertiesForSale.html" class="flex flex-col gap-3">
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Location or postcode</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-title-md pointer-events-none">search</span>
+                <input type="text" placeholder="Sevenoaks TN13, Richmond TW9..." class="w-full pl-9 pr-3 py-2.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant">
+              </div>
+            </label>
+
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full py-3 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg">
+              <span data-design-text-token="label-lg">Search properties</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Primary CTAs -->
+        <div class="grid grid-cols-2 gap-3">
+          <a href="/glc/examples/estate-agents/book-a-valuation.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center py-3 px-3 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg text-center">
+            <span data-design-text-token="label-lg">Book a valuation</span>
+          </a>
+          <a href="tel:02079462301" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-1.5 py-3 px-3 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+            <span data-design-text-token="label-lg">Call now</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Mobile Example Listings -->
+      <section class="px-4 py-8 flex flex-col gap-5">
+        <div class="flex items-baseline justify-between gap-2">
+          <h2 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">Example listings</h2>
+          <a href="/glc/examples/estate-agents/properties-for-sale.html" class="font-label text-label-lg text-light-secondary underline underline-offset-4" data-design-text-token="label-lg">View all</a>
+        </div>
+
+        <div class="flex flex-col gap-4">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+            <div class="relative aspect-[4/3] bg-light-surface-container">
+              <img src="img/09bafa7191553ad9.webp" alt="Detached family house in Sevenoaks TN13" class="w-full h-full object-cover">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-sm bg-light-surface text-light-on-surface border border-light-outline-variant font-label text-label-sm" data-design-text-token="label-sm">For Sale</span>
+            </div>
+            <div class="p-4 flex flex-col gap-2.5">
+              <span class="font-label text-label-sm text-light-secondary uppercase tracking-wider" data-design-text-token="label-sm">Example listing</span>
+              <h3 class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">Guide Price £1,150,000</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Vine Court Road, Sevenoaks TN13</p>
+              <div class="pt-2.5 border-t border-light-outline-variant flex items-center justify-between text-light-on-surface-variant">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">4 Beds · Freehold</span>
+                <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">EPC B</span>
+              </div>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+            <div class="relative aspect-[4/3] bg-light-surface-container">
+              <img src="img/93b11ca7f7cf9608.webp" alt="Georgian conversion flat in Greenwich SE10" class="w-full h-full object-cover">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-sm bg-light-secondary text-light-on-secondary font-label text-label-sm" data-design-text-token="label-sm">To Let</span>
+            </div>
+            <div class="p-4 flex flex-col gap-2.5">
+              <span class="font-label text-label-sm text-light-secondary uppercase tracking-wider" data-design-text-token="label-sm">Example listing</span>
+              <h3 class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">£2,450 pcm</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Crooms Hill, Greenwich SE10</p>
+              <div class="pt-2.5 border-t border-light-outline-variant flex items-center justify-between text-light-on-surface-variant">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">2 Beds · Unfurnished</span>
+                <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">EPC B</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Footer -->
+    <footer class="bg-light-primary text-light-on-primary px-4 py-8 flex flex-col gap-4">
+      <div class="flex items-center gap-2.5">
+        <svg class="w-7 h-7 text-light-on-primary" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="34" height="34" rx="4" stroke="currentColor" stroke-width="1.5"></rect>
+          <path d="M9 26V15L18 8L27 15V26" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"></path>
+          <path d="M14.5 26V19.5H21.5V26" stroke="#E2C19D" stroke-width="1.75" stroke-linejoin="round"></path>
+        </svg>
+        <span class="font-headline text-title-lg text-light-on-primary" data-design-text-token="title-lg">GLC Estate Agent</span>
+      </div>
+      <p class="font-mono text-mono-sm text-light-inverse-primary" data-design-text-token="mono-sm">glcestateagent.co.uk · 020 7946 2301</p>
+      <p class="font-body text-label-sm text-light-inverse-primary" data-design-text-token="label-sm">
+        Example website mockup — not a real trading business.
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    function toggleMobileMenu() {
+      var btn = document.getElementById('mobile-menu-btn');
+      var nav = document.getElementById('mobile-nav');
+      var isHidden = nav.hasAttribute('hidden');
+      if (isHidden) {
+        nav.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        nav.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function switchMobileTab(mode) {
+      var saleTab = document.getElementById('m-tab-sale');
+      var letTab = document.getElementById('m-tab-let');
+      var form = document.getElementById('mobile-search-form');
+      if (mode === 'sale') {
+        saleTab.setAttribute('aria-selected', 'true');
+        letTab.setAttribute('aria-selected', 'false');
+        saleTab.className = 'py-2 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg';
+        letTab.className = 'py-2 rounded-sm bg-light-surface-container-low text-light-on-surface-variant font-label text-label-lg';
+        form.action = '../properties-for-sale/PropertiesForSale.html';
+      } else {
+        letTab.setAttribute('aria-selected', 'true');
+        saleTab.setAttribute('aria-selected', 'false');
+        letTab.className = 'py-2 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg';
+        saleTab.className = 'py-2 rounded-sm bg-light-surface-container-low text-light-on-surface-variant font-label text-label-lg';
+        form.action = '../lettings/Lettings.html';
+      }
+    }
+  </script>
+
+
+</body></html>

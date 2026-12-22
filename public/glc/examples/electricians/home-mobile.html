@@ -1,0 +1,387 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GLC Electrician — Mobile Homepage</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-yellow': '#F2B705',
+        'charcoal-panel': '#1E2226',
+        'light-primary': '#080B0F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E2226',
+        'light-on-primary-container': '#E0E3E8',
+        'light-secondary': '#785900',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FCC019',
+        'light-on-secondary-container': '#251A00',
+        'light-tertiary': '#100A05',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#28201A',
+        'light-on-tertiary-container': '#EFE0D6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF8F8',
+        'light-on-background': '#1C1B1C',
+        'light-surface': '#FCF8F8',
+        'light-surface-dim': '#DCD9D9',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3F3',
+        'light-surface-container': '#F0EDED',
+        'light-surface-container-high': '#EBE7E7',
+        'light-surface-container-highest': '#E5E2E2',
+        'light-on-surface': '#1C1B1C',
+        'light-surface-variant': '#E1E2E6',
+        'light-on-surface-variant': '#44474A',
+        'light-outline': '#75777B',
+        'light-outline-variant': '#C5C6CA',
+        'light-inverse-surface': '#313030',
+        'light-inverse-on-surface': '#F3F0F0',
+        'light-inverse-primary': '#C3C7CC',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#C3C7CC',
+        'dark-on-primary': '#2D3135',
+        'dark-primary-container': '#1E2226',
+        'dark-on-primary-container': '#E0E3E8',
+        'dark-secondary': '#FFD579',
+        'dark-on-secondary': '#3F2E00',
+        'dark-secondary-container': '#F0B500',
+        'dark-on-secondary-container': '#251A00',
+        'dark-tertiary': '#D2C4BA',
+        'dark-on-tertiary': '#382F28',
+        'dark-tertiary-container': '#28201A',
+        'dark-on-tertiary-container': '#EFE0D6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131314',
+        'dark-on-background': '#E5E2E2',
+        'dark-surface': '#131314',
+        'dark-surface-dim': '#131314',
+        'dark-surface-bright': '#3A3939',
+        'dark-surface-container-lowest': '#0E0E0E',
+        'dark-surface-container-low': '#1C1B1C',
+        'dark-surface-container': '#201F20',
+        'dark-surface-container-high': '#2A2A2A',
+        'dark-surface-container-highest': '#353535',
+        'dark-on-surface': '#E5E2E2',
+        'dark-surface-variant': '#44474A',
+        'dark-on-surface-variant': '#C5C6CA',
+        'dark-outline': '#8F9194',
+        'dark-outline-variant': '#44474A',
+        'dark-inverse-surface': '#E5E2E2',
+        'dark-inverse-on-surface': '#313030',
+        'dark-inverse-primary': '#5B5F63',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.04em', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.03em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col pb-20" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Top Utility Strip -->
+    <div class="bg-light-primary text-light-on-primary px-gutter-md py-1.5 flex items-center justify-between gap-2">
+      <span class="font-mono text-mono-sm text-light-on-primary-container" data-design-text-token="mono-sm">LONDON &amp; SOUTH EAST</span>
+      <span class="font-mono text-mono-sm text-light-secondary-container tabular-nums" data-design-text-token="mono-sm">020 7946 2523</span>
+    </div>
+
+    <!-- Mobile Header -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-30">
+      <div class="px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+        <a href="/glc/examples/electricians/home-mobile.html" class="flex items-center gap-2.5">
+          <svg width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect width="36" height="36" rx="6" fill="#1E2226"></rect>
+            <rect x="6" y="7" width="24" height="22" rx="2" stroke="#E0E3E8" stroke-width="1.5"></rect>
+            <rect x="10" y="12" width="5" height="12" rx="1" fill="#FCC019"></rect>
+            <rect x="17" y="12" width="4" height="12" rx="1" fill="#E0E3E8"></rect>
+            <rect x="23" y="12" width="3" height="12" rx="1" fill="#75777B"></rect>
+          </svg>
+          <span class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg">GLC Electrician</span>
+        </a>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="tel:02079462523" class="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-light-secondary-container text-light-on-secondary-container font-body text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+            <span data-design-text-token="label-md">Call now</span>
+          </a>
+          <button type="button" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" class="inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible Mobile Nav Drawer -->
+      <nav id="mobile-nav-drawer" hidden class="border-t border-light-outline-variant bg-light-surface-container-low px-gutter-md py-3 flex flex-col gap-2">
+        <a href="/glc/examples/electricians/home-mobile.html" class="py-2 font-body text-label-lg text-light-primary" data-design-text-token="label-lg">Home</a>
+        <a href="/glc/examples/electricians/out.html" class="py-2 font-body text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">Emergency Call-Out</a>
+        <a href="/glc/examples/electricians/rewires.html" class="py-2 font-body text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">Rewires</a>
+        <a href="/glc/examples/electricians/quote.html" class="py-2 font-body text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">Get a Quote</a>
+      </nav>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-gutter-xl">
+
+      <!-- Mobile Hero -->
+      <section class="bg-light-primary-container text-light-on-primary px-gutter-md py-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm">
+          <!-- COMPONENT: badge-status -->
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="self-start inline-flex items-center px-2.5 py-1 rounded bg-light-secondary-container text-light-on-secondary-container font-mono text-label-sm">
+            <span data-design-text-token="label-sm">LONDON &amp; SOUTH EAST</span>
+          </span>
+
+          <h1 class="font-headline text-display-lg-mobile text-light-on-primary text-balance" data-design-text-token="display-lg-mobile">
+            Domestic &amp; commercial electrical work, wired to specification.
+          </h1>
+
+          <p class="font-body text-body-md text-light-on-primary-container text-pretty" data-design-text-token="body-md">
+            Consumer units, EICR landlord certificates, rewires, and 24/7 emergency call-outs from Croydon CR0 to Central London.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <!-- COMPONENT: button-with-icon -->
+          <a href="tel:02079462523" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded bg-light-secondary-container text-light-on-secondary-container font-body text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">call</span>
+            <span data-design-text-token="label-lg">Call now · 020 7946 2523</span>
+          </a>
+
+          <a href="/glc/examples/electricians/quote.html" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded border border-light-on-primary-container text-light-on-primary font-body text-label-lg">
+            <span data-design-text-token="label-lg">Get a quote</span>
+          </a>
+        </div>
+
+        <div class="rounded-md overflow-hidden border border-light-outline">
+          <img src="img/dc7667f4016c59fb.webp" alt="Modern UK consumer unit with labelled circuit breakers" class="w-full h-44 object-cover">
+        </div>
+      </section>
+
+      <!-- Guide Pricing Strip -->
+      <section class="px-gutter-md flex flex-col gap-gutter-sm">
+        <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">TRANSPARENT GUIDE RATES</span>
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded px-2.5 py-3 flex flex-col gap-1">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">CALL-OUT</span>
+            <span class="font-headline text-title-md text-light-primary tabular-nums" data-design-text-token="title-md">From £95</span>
+          </div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded px-2.5 py-3 flex flex-col gap-1">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">EICR</span>
+            <span class="font-headline text-title-md text-light-primary tabular-nums" data-design-text-token="title-md">From £145</span>
+          </div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded px-2.5 py-3 flex flex-col gap-1">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">FUSE BOARD</span>
+            <span class="font-headline text-title-md text-light-primary tabular-nums" data-design-text-token="title-md">From £520</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mobile Service Cards -->
+      <section class="px-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">SERVICES</span>
+          <h2 class="font-headline text-display-md-mobile text-light-primary" data-design-text-token="display-md-mobile">Core Electrical Work</h2>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex items-start justify-between gap-2">
+              <div class="flex flex-col gap-1">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">Emergency Call-Out</h3>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">From £95 · 24/7 fault finding</p>
+              </div>
+              <span class="material-symbols-outlined text-headline-sm text-light-secondary" aria-hidden="true">electric_bolt</span>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Tripping RCDs, dead circuits, or burning smells diagnosed and made safe.
+            </p>
+            <footer class="pt-2 border-t border-light-outline-variant flex items-center justify-between">
+              <a href="/glc/examples/electricians/out.html" class="font-body text-label-md text-light-primary" data-design-text-token="label-md">View emergency rates</a>
+              <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">arrow_forward</span>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex items-start justify-between gap-2">
+              <div class="flex flex-col gap-1">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">Consumer Unit Upgrades</h3>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">From £520 · 18th Edition RCBO</p>
+              </div>
+              <span class="material-symbols-outlined text-headline-sm text-light-primary" aria-hidden="true">developer_board</span>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Metal-clad fuse board replacements with surge protection and full circuit testing.
+            </p>
+            <footer class="pt-2 border-t border-light-outline-variant flex items-center justify-between">
+              <a href="/glc/examples/electricians/quote.html" class="font-body text-label-md text-light-primary" data-design-text-token="label-md">Get a quote</a>
+              <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">arrow_forward</span>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex items-start justify-between gap-2">
+              <div class="flex flex-col gap-1">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">EICR Landlord Certificates</h3>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">From £145 · Same-week inspection</p>
+              </div>
+              <span class="material-symbols-outlined text-headline-sm text-light-primary" aria-hidden="true">fact_check</span>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Periodic inspection reports for landlords, letting agents, and homebuyers.
+            </p>
+            <footer class="pt-2 border-t border-light-outline-variant flex items-center justify-between">
+              <a href="/glc/examples/electricians/quote.html" class="font-body text-label-md text-light-primary" data-design-text-token="label-md">Get a quote</a>
+              <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">arrow_forward</span>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex items-start justify-between gap-2">
+              <div class="flex flex-col gap-1">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">Full &amp; Partial Rewires</h3>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">From £3,400 · First &amp; second fix</p>
+              </div>
+              <span class="material-symbols-outlined text-headline-sm text-light-primary" aria-hidden="true">cable</span>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Complete house and flat rewiring with clear first-fix and second-fix scheduling.
+            </p>
+            <footer class="pt-2 border-t border-light-outline-variant flex items-center justify-between">
+              <a href="/glc/examples/electricians/rewires.html" class="font-body text-label-md text-light-primary" data-design-text-token="label-md">Explore rewires</a>
+              <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">arrow_forward</span>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- Postcode Coverage -->
+      <section class="px-gutter-md flex flex-col gap-gutter-sm">
+        <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">POSTCODE COVERAGE</span>
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+            Covering Greater London and the South East including Croydon CR0, Southwark SE1, Bromley BR1, Kingston KT1, and Guildford GU1.
+          </p>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">enquiries@glcelectrician.co.uk</span>
+        </div>
+      </section>
+
+      <!-- Mobile Footer -->
+      <footer class="bg-light-primary text-light-on-primary px-gutter-md py-gutter-lg flex flex-col gap-gutter-sm">
+        <span class="font-headline text-title-lg text-light-on-primary" data-design-text-token="title-lg">GLC Electrician</span>
+        <span class="font-body text-body-sm text-light-on-primary-container tabular-nums" data-design-text-token="body-sm">020 7946 2523 · Croydon CR0 · London &amp; South East</span>
+        <span class="font-mono text-mono-sm text-light-secondary-container" data-design-text-token="mono-sm">Example website mockup · glcelectrician.co.uk</span>
+      </footer>
+
+    </main>
+
+    <!-- Sticky Bottom Action Bar -->
+    <div class="fixed bottom-0 inset-x-0 z-40 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-md py-3 grid grid-cols-2 gap-gutter-sm">
+      <a href="tel:02079462523" class="inline-flex items-center justify-center gap-1.5 py-2.5 rounded bg-light-primary text-light-on-primary font-body text-label-md">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+        <span data-design-text-token="label-md">Call now</span>
+      </a>
+      <a href="/glc/examples/electricians/quote.html" class="inline-flex items-center justify-center gap-1.5 py-2.5 rounded bg-light-secondary-container text-light-on-secondary-container font-body text-label-md">
+        <span data-design-text-token="label-md">Get a quote</span>
+      </a>
+    </div>
+
+  </div>
+
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const drawer = document.getElementById('mobile-nav-drawer');
+    if (menuBtn && drawer) {
+      menuBtn.addEventListener('click', () => {
+        const isHidden = drawer.hasAttribute('hidden');
+        if (isHidden) {
+          drawer.removeAttribute('hidden');
+          menuBtn.setAttribute('aria-expanded', 'true');
+        } else {
+          drawer.setAttribute('hidden', '');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+  </script>
+
+
+</body></html>

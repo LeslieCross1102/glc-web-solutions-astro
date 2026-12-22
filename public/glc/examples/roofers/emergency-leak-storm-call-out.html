@@ -1,0 +1,349 @@
+<!DOCTYPE html><html lang="en-GB"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergency Leak &amp; Storm Call-Out — GLC Roofer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'moss-green': '#2D4739',
+        'warm-clay': '#B85A3A',
+        'pale-stone': '#F6F0E7',
+        'success': '#1F5E3B',
+        'on-success': '#FFFFFF',
+        'warning': '#8C510A',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#173124',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D4739',
+        'light-on-primary-container': '#98B5A3',
+        'light-secondary': '#9B4426',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FE906C',
+        'light-on-secondary-container': '#75280C',
+        'light-tertiary': '#412424',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#5A3939',
+        'light-on-tertiary-container': '#D0A3A3',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F0',
+        'light-on-background': '#1E1B16',
+        'light-surface': '#FFF8F0',
+        'light-surface-dim': '#DFD9D0',
+        'light-surface-bright': '#FFF8F0',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F9F3EA',
+        'light-surface-container': '#F4EDE4',
+        'light-surface-container-high': '#EEE7DE',
+        'light-surface-container-highest': '#E8E2D9',
+        'light-on-surface': '#1E1B16',
+        'light-surface-variant': '#DEE4DE',
+        'light-on-surface-variant': '#424844',
+        'light-outline': '#727973',
+        'light-outline-variant': '#C2C8C2',
+        'light-inverse-surface': '#33302A',
+        'light-inverse-on-surface': '#F6F0E7',
+        'light-inverse-primary': '#B0CDBB',
+        'dark-primary': '#B0CDBB',
+        'dark-on-primary': '#1C3528',
+        'dark-primary-container': '#2D4739',
+        'dark-on-primary-container': '#98B5A3',
+        'dark-secondary': '#FFB59D',
+        'dark-on-secondary': '#5D1800',
+        'dark-secondary-container': '#7C2D11',
+        'dark-on-secondary-container': '#FF9B7A',
+        'dark-tertiary': '#EABBBA',
+        'dark-on-tertiary': '#462828',
+        'dark-tertiary-container': '#5A3939',
+        'dark-on-tertiary-container': '#D0A3A3',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#15130E',
+        'dark-on-background': '#E8E2D9',
+        'dark-surface': '#15130E',
+        'dark-surface-dim': '#15130E',
+        'dark-surface-bright': '#3C3933',
+        'dark-surface-container-lowest': '#100E09',
+        'dark-surface-container-low': '#1E1B16',
+        'dark-surface-container': '#221F1A',
+        'dark-surface-container-high': '#2C2A24',
+        'dark-surface-container-highest': '#37342F',
+        'dark-on-surface': '#E8E2D9',
+        'dark-surface-variant': '#424844',
+        'dark-on-surface-variant': '#C2C8C2',
+        'dark-outline': '#8C928D',
+        'dark-outline-variant': '#424844',
+        'dark-inverse-surface': '#E8E2D9',
+        'dark-inverse-on-surface': '#33302A',
+        'dark-inverse-primary': '#496455',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-sm': '40px',
+        'page-margin': '24px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"PT Serif"', 'sans-serif'],
+        'headline': ['"PT Serif"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared Desktop Header -->
+  <header class="bg-light-surface border-b border-light-outline-variant sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg">
+      <a href="/glc/examples/roofers/home.html" class="flex items-center gap-gutter-sm text-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-sm">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" class="shrink-0">
+          <path d="M3 16L16 5L29 16" stroke="#173124" stroke-width="2.5" stroke-linecap="square"></path>
+          <path d="M7 13V26H25V13" stroke="#9B4426" stroke-width="2"></path>
+          <path d="M21 7V11" stroke="#173124" stroke-width="2.5"></path>
+        </svg>
+        <span class="font-headline text-headline-sm text-light-primary" data-design-text-token="headline-sm">GLC Roofer</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="flex items-center gap-gutter-lg">
+        <a href="/glc/examples/roofers/home.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary py-gutter-xs transition-colors duration-state-change">Overview</a>
+        <a href="/glc/examples/roofers/emergency-leak-storm-call-out.html" aria-current="page" class="font-label text-label-md text-light-primary border-b-2 border-light-primary py-gutter-xs">Emergency Call-Out</a>
+        <a href="/glc/examples/roofers/roof-materials-instant-quote.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary py-gutter-xs transition-colors duration-state-change">Materials &amp; Quote</a>
+        <a href="/glc/examples/roofers/re-roof-survey-request.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary py-gutter-xs transition-colors duration-state-change">Survey Request</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-md">
+        <a href="tel:02079460123" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant px-gutter-md py-gutter-sm rounded font-label text-label-md transition-colors duration-state-change hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+          <span data-design-text-token="label-md">Call now</span>
+        </a>
+        <a href="/glc/examples/roofers/re-roof-survey-request.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm rounded font-label text-label-md transition-colors duration-state-change hover:bg-light-primary-container">
+          <span data-design-text-token="label-md">Request a survey</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Urgent Banner -->
+    <section class="bg-light-secondary text-light-on-secondary py-gutter-md">
+      <div class="max-w-7xl mx-auto px-gutter-xl flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">rainy</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Active water ingress or gale damage? Duty roofer desk: 020 7946 0123</span>
+        </div>
+        <a href="tel:02079460123" class="inline-flex items-center gap-gutter-xs bg-light-surface-container-lowest text-light-secondary px-gutter-md py-gutter-xs rounded font-label text-label-md shrink-0">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">call</span>
+          <span data-design-text-token="label-md">Call now</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-gutter-xl py-section">
+      <div class="grid grid-cols-12 gap-gutter-xl items-start">
+        <!-- Left Column: Scope & Transparent Call-Out Rates -->
+        <div class="col-span-7 flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-md">
+            <h1 class="font-display text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">Emergency leak &amp; storm call-out</h1>
+            <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              Rapid make-safe attendance across London and the South East for active ceiling leaks, dislodged ridge tiles, torn flat-roof membranes, and failed chimney leadwork.
+            </p>
+          </div>
+
+          <!-- Transparent Call-Out Schedule -->
+          <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Make-safe call-out rates (GBP)</h2>
+            <div class="divide-y divide-light-outline-variant">
+              <div class="py-gutter-md flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Daytime emergency inspection &amp; make-safe</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Includes up to 90 minutes on site, ladder access, and temporary sheeting</span>
+                </div>
+                <span class="font-mono text-mono-md text-light-primary tabular-nums shrink-0" data-design-text-token="mono-md">£145</span>
+              </div>
+              <div class="py-gutter-md flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Out-of-hours &amp; weekend storm response</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Evening or weekend attendance across London, Surrey, and Kent</span>
+                </div>
+                <span class="font-mono text-mono-md text-light-primary tabular-nums shrink-0" data-design-text-token="mono-md">£215</span>
+              </div>
+              <div class="py-gutter-md flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Temporary leadwork &amp; tile replacement</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Rosemary clay plain tiles, Welsh slates, or Code 4 lead patch per m²</span>
+                </div>
+                <span class="font-mono text-mono-md text-light-primary tabular-nums shrink-0" data-design-text-token="mono-md">From £85 / m²</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- What Happens on Arrival -->
+          <div class="grid grid-cols-2 gap-gutter-lg items-stretch">
+            <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">water_damage</span>
+              <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Stop water ingress first</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">We trace the entry point at valleys, chimney flashings, or slipped slates and fit temporary weatherproofing before rain worsens.</p>
+            </article>
+            <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">photo_camera</span>
+              <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Photographic roof report</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">You receive dated close-up photographs and a written permanent repair quotation priced in pounds sterling.</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Right Column: Urgent Call-Out Form -->
+        <div class="col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Log an emergency call-out</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-balance" data-design-text-token="body-sm">For immediate dispatch, call 020 7946 0123 or send your postcode below.</p>
+          </div>
+
+          <form class="flex flex-col gap-gutter-md" onsubmit="event.preventDefault(); document.getElementById(&#39;emergency-confirmation&#39;).classList.remove(&#39;hidden&#39;);">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Postcode</span>
+              <input type="text" required placeholder="e.g. GU1 3AB" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">UK telephone number</span>
+              <input type="tel" inputmode="tel" required placeholder="020 7946 0123" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Issue type</span>
+              <select class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option>Active ceiling or loft leak</option>
+                <option>Slipped or missing Rosemary clay tiles / Welsh slates</option>
+                <option>Storm-damaged ridge or chimney flashing</option>
+                <option>Flat roof puncture or pooling water</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Brief description</span>
+              <textarea rows="3" placeholder="e.g. Water dripping near rear chimney breast on second floor" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
+            </label>
+
+            <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+              <button type="submit" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center bg-light-secondary text-light-on-secondary px-gutter-lg py-gutter-md rounded font-label text-label-lg hover:bg-warm-clay transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Send urgent call-out request</span>
+              </button>
+              <a href="tel:02079460123" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-light-surface-container text-light-primary border border-light-outline-variant px-gutter-lg py-gutter-md rounded font-label text-label-md">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+                <span data-design-text-token="label-md">Call now · 020 7946 0123</span>
+              </a>
+            </div>
+
+            <div id="emergency-confirmation" class="hidden p-gutter-md rounded-sm bg-light-surface-container border border-light-primary text-light-primary font-body text-body-sm">
+              Call-out details logged for demonstration. In a live booking, our duty roofer calls back within 20 minutes.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="bg-light-surface-container border-t border-light-outline-variant py-gutter-xl">
+    <div class="max-w-7xl mx-auto px-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="grid grid-cols-12 gap-gutter-lg items-start">
+        <div class="col-span-5 flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M3 16L16 5L29 16" stroke="#173124" stroke-width="2.5" stroke-linecap="square"></path>
+              <path d="M7 13V26H25V13" stroke="#9B4426" stroke-width="2"></path>
+            </svg>
+            <span class="font-headline text-headline-sm text-light-primary" data-design-text-token="headline-sm">GLC Roofer</span>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant max-w-sm" data-design-text-token="body-sm">Traditional pitched &amp; flat roofing, Welsh slate, Rosemary clay plain tiles, and leadwork across London and the South East.</p>
+        </div>
+        <div class="col-span-4 flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Direct contact</span>
+          <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">Tel: 020 7946 0123</span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Surrey desk: 01483 555 019</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">enquiries@glcroofer.co.uk</span>
+        </div>
+        <div class="col-span-3 flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Pages</span>
+          <a href="/glc/examples/roofers/home.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Overview</a>
+          <a href="/glc/examples/roofers/roof-materials-instant-quote.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Materials &amp; Quote (£/m²)</a>
+          <a href="/glc/examples/roofers/re-roof-survey-request.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Request a Survey</a>
+        </div>
+      </div>
+      <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Example website mockup — GLC Roofer is not a real trading business · glcroofer.co.uk</span>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">GBP (£) · m²</span>
+      </div>
+    </div>
+  </footer>
+
+
+
+</body></html>

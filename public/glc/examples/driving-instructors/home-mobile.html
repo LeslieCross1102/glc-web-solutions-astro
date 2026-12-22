@@ -1,0 +1,322 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GLC Driving Instructor — Mobile Homepage</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'l-plate-red': '#DD2E2E',
+        'l-plate-red-soft': '#FFEDEA',
+        'road-amber': '#B45309',
+        'road-amber-soft': '#FEF3C7',
+        'light-primary': '#1E2226',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D3135',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#B90D18',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDAD6',
+        'light-on-secondary-container': '#410002',
+        'light-tertiary': '#44474A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#191C1F',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E1E2E6',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F8FA',
+        'light-surface-container': '#EFF1F4',
+        'light-surface-container-high': '#E1E2E6',
+        'light-surface-container-highest': '#D5D7DB',
+        'light-on-surface': '#191C1F',
+        'light-surface-variant': '#EFF1F4',
+        'light-on-surface-variant': '#44474A',
+        'light-outline': '#75777B',
+        'light-outline-variant': '#C5C6CA',
+        'light-inverse-surface': '#1E2226',
+        'light-inverse-on-surface': '#FFFFFF',
+        'light-inverse-primary': '#C3C7CC',
+        'dark-primary': '#E0E3E8',
+        'dark-on-primary': '#181C20',
+        'dark-primary-container': '#2D3135',
+        'dark-on-primary-container': '#E0E3E8',
+        'dark-secondary': '#FFB4AC',
+        'dark-on-secondary': '#690007',
+        'dark-secondary-container': '#93000E',
+        'dark-on-secondary-container': '#FFDAD6',
+        'dark-tertiary': '#C5C6CA',
+        'dark-on-tertiary': '#2E3134',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121417',
+        'dark-on-background': '#E1E2E6',
+        'dark-surface': '#121417',
+        'dark-surface-dim': '#121417',
+        'dark-surface-bright': '#2E3134',
+        'dark-surface-container-lowest': '#0D0F12',
+        'dark-surface-container-low': '#191C1F',
+        'dark-surface-container': '#1E2226',
+        'dark-surface-container-high': '#282C30',
+        'dark-surface-container-highest': '#33373B',
+        'dark-on-surface': '#E1E2E6',
+        'dark-surface-variant': '#2E3134',
+        'dark-on-surface-variant': '#C5C6CA',
+        'dark-outline': '#8F9194',
+        'dark-outline-variant': '#44474A',
+        'dark-inverse-surface': '#EFF1F4',
+        'dark-inverse-on-surface': '#191C1F',
+        'dark-inverse-primary': '#1E2226',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Mobile Top Strip -->
+  <div class="bg-light-primary text-light-on-primary py-1.5 px-page-margin-mobile flex items-center justify-between">
+    <span class="font-body text-label-sm text-light-on-primary" data-design-text-token="label-sm">London &amp; South East</span>
+    <span class="font-mono text-mono-sm text-light-on-primary tabular-nums" data-design-text-token="mono-sm">020 7946 2290</span>
+  </div>
+
+  <!-- Mobile Header -->
+  <header class="bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-30 px-page-margin-mobile">
+    <div class="h-16 flex items-center justify-between gap-gutter-sm">
+      <a href="/glc/examples/driving-instructors/home-mobile.html" class="flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-l-plate-red text-light-on-secondary font-headline text-title-md font-bold shrink-0" aria-hidden="true">L</span>
+        <span class="font-headline text-title-md text-light-on-surface tracking-tight" data-design-text-token="title-md">GLC Driving Instructor</span>
+      </a>
+      <div class="flex items-center gap-gutter-xs">
+        <a href="tel:02079462290" class="inline-flex items-center justify-center gap-1 rounded border border-light-primary bg-light-surface-container-lowest text-light-primary px-2.5 py-1.5 font-label text-label-md">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">call</span>
+          <span data-design-text-token="label-md">Call now</span>
+        </a>
+        <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav-drawer" aria-label="Mobile navigation" hidden class="pb-gutter-md pt-gutter-xs border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+      <a href="/glc/examples/driving-instructors/home-mobile.html" class="py-2 font-label text-label-lg text-light-secondary" data-design-text-token="label-lg">Home</a>
+      <a href="/glc/examples/driving-instructors/home.html" class="py-2 font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Driving Lessons</a>
+      <a href="/glc/examples/driving-instructors/intensive-courses.html" class="py-2 font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Intensive Courses</a>
+      <a href="/glc/examples/driving-instructors/book-a-lesson.html" class="py-2 font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Book a Lesson</a>
+    </nav>
+  </header>
+
+  <main class="flex-1 flex flex-col">
+    <!-- Mobile Hero -->
+    <section class="px-page-margin-mobile py-gutter-lg flex flex-col gap-gutter-md bg-light-surface">
+      <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="self-start inline-flex items-center rounded-full bg-l-plate-red-soft text-light-on-secondary-container px-3 py-1 font-label text-label-md">
+        <span data-design-text-token="label-md">Dual Controls · Manual &amp; Automatic</span>
+      </span>
+
+      <h1 class="font-headline text-display-lg-mobile text-light-on-surface text-balance" data-design-text-token="display-lg-mobile">
+        Practical driving lessons in London &amp; the South East
+      </h1>
+
+      <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+        Door-to-door driving lessons from your first moving off to theory test and practical test readiness in Reading RG1, Guildford GU1, Croydon CR0, and Kingston KT1.
+      </p>
+
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <a href="/glc/examples/driving-instructors/book-a-lesson.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded bg-light-secondary text-light-on-secondary px-gutter-md py-3 font-label text-label-lg">
+          <span data-design-text-token="label-lg">Book a lesson</span>
+        </a>
+        <a href="tel:02079462290" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-1.5 rounded border border-light-primary bg-light-surface-container-lowest text-light-primary px-gutter-md py-3 font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+          <span data-design-text-token="label-lg">Call now</span>
+        </a>
+      </div>
+
+      <!-- Lesson Car Image with Clear Red L Plate -->
+      <div class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden">
+        <div class="relative">
+          <img src="img/4c811ec4529aae55.webp" alt="GLC Driving Instructor lesson car with L plate" class="w-full h-48 object-cover block">
+          <div class="absolute top-3 left-3 flex items-center gap-2 rounded bg-light-surface-container-lowest border border-light-outline-variant px-2.5 py-1.5">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-sm bg-l-plate-red text-light-on-secondary font-headline text-title-md font-bold" aria-label="Red L plate with white letter L">L</span>
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Dual Controls</span>
+          </div>
+        </div>
+        <div class="px-gutter-md py-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+          <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">1-hr lesson from</span>
+          <span class="font-mono text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">£38</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mobile Lesson Cards -->
+    <section class="px-page-margin-mobile py-gutter-lg bg-light-surface-container-low border-y border-light-outline-variant flex flex-col gap-gutter-md">
+      <h2 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">Lesson options</h2>
+
+      <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">1-Hour Driving Lesson</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Weekly pay-as-you-go tuition</p>
+          </div>
+          <span class="font-mono text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">£38</span>
+        </div>
+        <a href="/glc/examples/driving-instructors/book-a-lesson.html" class="w-full inline-flex items-center justify-center rounded bg-light-secondary text-light-on-secondary py-2.5 font-label text-label-lg" data-design-text-token="label-lg">Book a lesson</a>
+      </article>
+
+      <article class="rounded-md border border-light-primary bg-light-surface-container-lowest p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">2-Hour Driving Lesson</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Full test-route &amp; junction practice</p>
+          </div>
+          <span class="font-mono text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">£76</span>
+        </div>
+        <a href="/glc/examples/driving-instructors/book-a-lesson.html" class="w-full inline-flex items-center justify-center rounded bg-light-secondary text-light-on-secondary py-2.5 font-label text-label-lg" data-design-text-token="label-lg">Book a lesson</a>
+      </article>
+
+      <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Intensive Course (20 hrs)</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">1-week practical test preparation</p>
+          </div>
+          <span class="font-mono text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">£740</span>
+        </div>
+        <a href="/glc/examples/driving-instructors/intensive-courses.html" class="w-full inline-flex items-center justify-center rounded bg-light-primary text-light-on-primary py-2.5 font-label text-label-lg" data-design-text-token="label-lg">View intensive courses</a>
+      </article>
+    </section>
+
+    <!-- Mobile Quick Calendar -->
+    <section class="px-page-margin-mobile py-gutter-lg bg-light-surface flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">Next available slots</h2>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Jan 2027</span>
+      </div>
+
+      <div class="grid grid-cols-5 gap-gutter-xs text-center">
+        <button type="button" class="rounded border border-light-outline-variant py-2 font-mono text-mono-sm text-light-on-surface">Mon 4</button>
+        <button type="button" class="rounded border border-light-outline-variant py-2 font-mono text-mono-sm text-light-on-surface">Tue 5</button>
+        <button type="button" class="rounded bg-light-secondary text-light-on-secondary py-2 font-mono text-mono-sm">Wed 6</button>
+        <button type="button" class="rounded border border-light-outline-variant py-2 font-mono text-mono-sm text-light-on-surface">Thu 7</button>
+        <button type="button" class="rounded border border-light-outline-variant py-2 font-mono text-mono-sm text-light-on-surface">Fri 8</button>
+      </div>
+
+      <div class="flex flex-wrap gap-gutter-xs">
+        <button type="button" class="rounded bg-light-primary text-light-on-primary px-3 py-1.5 font-mono text-mono-sm">09:00</button>
+        <button type="button" class="rounded border border-light-outline-variant px-3 py-1.5 font-mono text-mono-sm text-light-on-surface">11:30</button>
+        <button type="button" class="rounded border border-light-outline-variant px-3 py-1.5 font-mono text-mono-sm text-light-on-surface">14:00</button>
+      </div>
+
+      <div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">South East postcodes covered</span>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Reading RG1 · Guildford GU1 · Croydon CR0 · Kingston KT1 · Maidenhead SL6</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Footer -->
+  <footer class="bg-light-primary text-light-on-primary px-page-margin-mobile py-gutter-lg flex flex-col gap-gutter-sm">
+    <div class="flex items-center gap-2">
+      <span class="inline-flex items-center justify-center w-6 h-6 rounded-sm bg-l-plate-red text-light-on-secondary font-headline text-label-lg font-bold" aria-hidden="true">L</span>
+      <span class="font-headline text-title-md text-light-on-primary" data-design-text-token="title-md">GLC Driving Instructor</span>
+    </div>
+    <p class="font-body text-label-md text-light-inverse-primary" data-design-text-token="label-md">Example website mockup — not a real trading business.</p>
+    <p class="font-mono text-mono-sm text-light-on-primary" data-design-text-token="mono-sm">020 7946 2290 · glcdrivinginstructor.co.uk</p>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var drawer = document.getElementById('mobile-nav-drawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          var isHidden = drawer.hasAttribute('hidden');
+          if (isHidden) {
+            drawer.removeAttribute('hidden');
+            toggle.setAttribute('aria-expanded', 'true');
+          } else {
+            drawer.setAttribute('hidden', '');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

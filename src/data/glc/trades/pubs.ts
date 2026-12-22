@@ -1,4 +1,5 @@
 import { areasPlaces, contactUrl, offerUrl, ourWorkUrl } from "./shared";
+import { applyStitchExample } from "./stitch-examples";
 import type { TradeData } from "./types";
 
 export const pubs: TradeData = {
@@ -146,3 +147,5 @@ export const pubs: TradeData = {
 		formLead: "Tell us about your pub in London or the South-East and claim the free website design offer.",
 	},
 };
+
+applyStitchExample(pubs);

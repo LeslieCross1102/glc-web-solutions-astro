@@ -11,17 +11,17 @@ import type { TemplateMatcher } from "./types";
 /** Mirrors glc_is_custom_{electricians,pubs,landscapers}_page(): exact post_name match against each trade's slug list */
 export const match: TemplateMatcher = ({ slug }) => {
 	if (electricians.slugs.includes(slug)) {
-		return { component: Electricians, bodyClass: electricians.bodyClass, trade: "electricians" };
+		return { component: Electricians, bodyClass: electricians.bodyClass, trade: "electricians", replaceRendered: true };
 	}
 	if (pubs.slugs.includes(slug)) {
-		return { component: Pubs, bodyClass: pubs.bodyClass, trade: "pubs" };
+		return { component: Pubs, bodyClass: pubs.bodyClass, trade: "pubs", replaceRendered: true };
 	}
 	if (landscapers.slugs.includes(slug)) {
-		return { component: Landscapers, bodyClass: landscapers.bodyClass, trade: "landscapers" };
+		return { component: Landscapers, bodyClass: landscapers.bodyClass, trade: "landscapers", replaceRendered: true };
 	}
 	const specialist = specialistBySlug(slug);
 	if (specialist) {
-		return { component: Specialist, bodyClass: specialist.bodyClass, trade: "trade" };
+		return { component: Specialist, bodyClass: specialist.bodyClass, trade: "trade", replaceRendered: true };
 	}
 	return null;
 };

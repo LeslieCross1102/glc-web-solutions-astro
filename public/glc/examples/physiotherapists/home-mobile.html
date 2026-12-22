@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GLC Physiotherapist — Mobile Homepage</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sage-mist': '#DDE4DF',
+        'sage-soft': '#90B3A3',
+        'light-primary': '#325346',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4A6B5D',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#735947',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FCD9C2',
+        'light-on-secondary-container': '#412C1C',
+        'light-tertiary': '#694240',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F6',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F6',
+        'light-surface-dim': '#DBDAD7',
+        'light-surface-bright': '#FBF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F0',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#EAE8E5',
+        'light-surface-container-highest': '#E4E2DF',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#DDE4DF',
+        'light-on-surface-variant': '#414844',
+        'light-outline': '#727974',
+        'light-outline-variant': '#C1C8C3',
+        'light-inverse-surface': '#30312F',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#ABCEBE',
+        'dark-primary': '#ABCEBE',
+        'dark-on-primary': '#15362A',
+        'dark-primary-container': '#4A6B5D',
+        'dark-on-primary-container': '#C6EAD8',
+        'dark-secondary': '#E2C0AA',
+        'dark-on-secondary': '#412C1C',
+        'dark-secondary-container': '#5C4433',
+        'dark-on-secondary-container': '#D3B29C',
+        'dark-tertiary': '#F0B9B6',
+        'dark-on-tertiary': '#492725',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DF',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393938',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E4E2DF',
+        'dark-surface-variant': '#414844',
+        'dark-on-surface-variant': '#C1C8C3',
+        'dark-outline': '#8B928E',
+        'dark-outline-variant': '#414844',
+        'dark-inverse-surface': '#E4E2DF',
+        'dark-inverse-on-surface': '#30312F',
+        'dark-inverse-primary': '#446557',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Gelasio"', 'sans-serif'],
+        'headline': ['"Gelasio"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Header -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+        <a href="/glc/examples/physiotherapists/home-mobile.html" class="flex items-center gap-gutter-sm text-light-on-surface">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#DDE4DF"></rect>
+            <path d="M9 21C9 14.9249 13.9249 10 20 10H23V13C23 19.0751 18.0751 24 12 24H9V21Z" fill="#325346"></path>
+            <circle cx="20.5" cy="11.5" r="2.5" fill="#735947"></circle>
+          </svg>
+          <span class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">GLC Physiotherapist</span>
+        </a>
+
+        <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <nav id="mobile-nav-drawer" aria-label="Mobile navigation" hidden class="px-gutter-md py-gutter-md bg-light-surface-container-low border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+        <a href="/glc/examples/physiotherapists/home-mobile.html" aria-current="page" class="font-label text-label-lg text-light-primary py-gutter-xs" data-design-text-token="label-lg">Home</a>
+        <a href="/glc/examples/physiotherapists/treatments.html" class="font-label text-label-lg text-light-on-surface-variant py-gutter-xs" data-design-text-token="label-lg">Treatments</a>
+        <a href="/glc/examples/physiotherapists/injury.html" class="font-label text-label-lg text-light-on-surface-variant py-gutter-xs" data-design-text-token="label-lg">Sports injury</a>
+        <a href="/glc/examples/physiotherapists/assessment.html" class="font-label text-label-lg text-light-on-surface-variant py-gutter-xs" data-design-text-token="label-lg">Book an assessment</a>
+      </nav>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-gutter-xl pb-gutter-xl">
+      <!-- Mobile Hero -->
+      <section class="px-gutter-md pt-gutter-lg flex flex-col gap-gutter-md">
+        <div class="inline-flex items-center gap-gutter-xs self-start rounded-full bg-light-surface-variant px-gutter-md py-gutter-xs">
+          <span class="material-symbols-outlined text-label-lg text-light-primary" aria-hidden="true">location_on</span>
+          <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">London SW1 · Brighton BN1 · Guildford GU1</span>
+        </div>
+
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-light-on-surface text-balance">Movement-led physiotherapy in London &amp; the South East</h1>
+
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Assessment, back pain care, sports injury rehab, post-operative rehab, and home visits.
+        </p>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <a href="/glc/examples/physiotherapists/assessment.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md font-label text-label-lg">
+            <span data-design-text-token="label-lg">Book an assessment</span>
+          </a>
+          <a href="tel:02079461634" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-gutter-lg py-gutter-md font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">call</span>
+            <span data-design-text-token="label-lg">Call now · 020 7946 1634</span>
+          </a>
+        </div>
+
+        <div class="rounded-md overflow-hidden border border-light-outline-variant mt-gutter-xs">
+          <img src="img/7bab4e042c50b5c6.webp" alt="GLC Physiotherapist movement studio interior" class="w-full h-52 object-cover">
+        </div>
+      </section>
+
+      <!-- Mobile Appointment & Fee Cards -->
+      <section class="px-gutter-md flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">Treatments &amp; fees</h2>
+
+        <div class="flex flex-col gap-gutter-md">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Initial assessment</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">45 min · Back pain, joints &amp; posture</p>
+              </div>
+              <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">£85</span>
+            </header>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Brighton BN1 &amp; London SW1</span>
+              <a href="/glc/examples/physiotherapists/assessment.html" class="font-label text-label-lg text-light-primary" data-design-text-token="label-lg">Book an assessment</a>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Sports injury rehab</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">45 min · Running, tendon &amp; strength</p>
+              </div>
+              <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">£75</span>
+            </header>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Exercise &amp; load plan</span>
+              <a href="/glc/examples/physiotherapists/injury.html" class="font-label text-label-lg text-light-primary" data-design-text-token="label-lg">View pathway</a>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-light-surface-variant border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Home visit</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">60 min · Post-operative rehab at home</p>
+              </div>
+              <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">£110</span>
+            </header>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">London &amp; South East</span>
+              <a href="/glc/examples/physiotherapists/assessment.html" class="font-label text-label-lg text-light-primary" data-design-text-token="label-lg">Book an assessment</a>
+            </footer>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Footer -->
+    <footer class="bg-light-surface-container border-t border-light-outline-variant px-gutter-md py-gutter-lg flex flex-col gap-gutter-sm">
+      <span class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">GLC Physiotherapist</span>
+      <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">020 7946 1634 · glcphysiotherapist.co.uk</span>
+      <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">London SW1 · Brighton BN1 · Guildford GU1</span>
+      <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Example website mockup — not a real trading business.</span>
+    </footer>
+
+  </div>
+  <script>
+    (function () {
+      var btn = document.getElementById('mobile-menu-btn');
+      var drawer = document.getElementById('mobile-nav-drawer');
+      if (btn && drawer) {
+        btn.addEventListener('click', function () {
+          var isHidden = drawer.hasAttribute('hidden');
+          if (isHidden) {
+            drawer.removeAttribute('hidden');
+            btn.setAttribute('aria-expanded', 'true');
+          } else {
+            drawer.setAttribute('hidden', '');
+            btn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

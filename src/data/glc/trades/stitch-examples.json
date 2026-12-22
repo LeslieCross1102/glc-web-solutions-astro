@@ -1,0 +1,534 @@
+{
+	"roofers": {
+		"brand": "GLC Roofer",
+		"urlLabel": "glcroofer.co.uk",
+		"homeTitle": "Homepage",
+		"pages": [
+			{
+				"id": "emergency-leak-storm-call-out",
+				"title": "Emergency Leak & Storm Call-Out"
+			},
+			{
+				"id": "roof-materials-instant-quote",
+				"title": "Roof Materials & Instant Quote (\u00a3/m\u00b2)"
+			},
+			{
+				"id": "re-roof-survey-request",
+				"title": "Re-Roof Survey Request"
+			}
+		]
+	},
+	"builders": {
+		"brand": "GLC Builder",
+		"urlLabel": "glcbuilder.co.uk",
+		"homeTitle": "Homepage",
+		"pages": [
+			{
+				"id": "extension-loft-project-gallery",
+				"title": "Extension & Loft Project Gallery"
+			},
+			{
+				"id": "project-brief-form",
+				"title": "Project Brief Form"
+			},
+			{
+				"id": "planning-build-stages",
+				"title": "Planning & Build Stages"
+			}
+		]
+	},
+	"carpenters": {
+		"brand": "GLC Carpenter",
+		"urlLabel": "glccarpenter.co.uk",
+		"homeTitle": "Homepage",
+		"pages": [
+			{
+				"id": "fitted-joinery-gallery",
+				"title": "Fitted Joinery Gallery"
+			},
+			{
+				"id": "stairs-and-doors",
+				"title": "Stairs & Internal Doors"
+			},
+			{
+				"id": "request-a-quote",
+				"title": "Request a Quote"
+			}
+		]
+	},
+	"painters": {
+		"brand": "GLC Painter",
+		"urlLabel": "glcpainter.co.uk",
+		"homeTitle": "Homepage",
+		"pages": [
+			{
+				"id": "interior-finishes",
+				"title": "Interior Finishes"
+			},
+			{
+				"id": "exterior-decorating",
+				"title": "Exterior Decorating"
+			},
+			{
+				"id": "colour-consultation",
+				"title": "Colour Consultation"
+			}
+		]
+	},
+	"locksmiths": {
+		"brand": "GLC Locksmith",
+		"urlLabel": "glclocksmith.co.uk",
+		"homeTitle": "Homepage",
+		"pages": [
+			{
+				"id": "emergency-lockout",
+				"title": "Emergency Lockout"
+			},
+			{
+				"id": "lock-upgrade",
+				"title": "Lock Upgrades (BS 3621 & uPVC)"
+			},
+			{
+				"id": "call-out-request",
+				"title": "Request a Call-Out"
+			}
+		]
+	},
+	"pest-control": {
+		"brand": "GLC Pest Control",
+		"urlLabel": "glcpestcontrol.co.uk",
+		"homeTitle": "Homepage",
+		"pages": [
+			{
+				"id": "wasp-rodent-treatments",
+				"title": "Wasp & Rodent Treatments"
+			},
+			{
+				"id": "commercial-pest-contracts",
+				"title": "Commercial Pest Contracts"
+			},
+			{
+				"id": "book-an-inspection",
+				"title": "Book an Inspection"
+			}
+		]
+	},
+	"cleaners": {
+		"brand": "GLC Cleaner",
+		"urlLabel": "glccleaner.co.uk",
+		"homeTitle": "Homepage",
+		"pages": [
+			{
+				"id": "cleaning",
+				"title": "Regular Home Cleaning"
+			},
+			{
+				"id": "cleaning-2",
+				"title": "End of Tenancy Cleaning"
+			},
+			{
+				"id": "form",
+				"title": "Get a Cleaning Quote"
+			}
+		]
+	},
+	"window-cleaners": {
+		"brand": "GLC Window Cleaner",
+		"urlLabel": "glcwindowcleaner.co.uk",
+		"homeTitle": "Homepage",
+		"pages": [
+			{
+				"id": "domestic-rounds",
+				"title": "Domestic Rounds"
+			},
+			{
+				"id": "commercial-windows",
+				"title": "Commercial Windows"
+			},
+			{
+				"id": "quote-form",
+				"title": "Quote Form"
+			}
+		]
+	},
+	"removals": {
+		"brand": "GLC Removals",
+		"urlLabel": "glcremovals.co.uk",
+		"homeTitle": "Homepage",
+		"pages": [
+			{
+				"id": "house-moves",
+				"title": "House Moves"
+			},
+			{
+				"id": "office-relocation",
+				"title": "Office Relocation"
+			},
+			{
+				"id": "move-quote-form",
+				"title": "Get a Move Quote"
+			}
+		]
+	},
+	"heating-engineers": {
+		"brand": "GLC Heating Engineer",
+		"urlLabel": "glcheatingengineer.co.uk",
+		"homeTitle": "Homepage",
+		"pages": [
+			{
+				"id": "boiler-service-repair",
+				"title": "Boiler Service & Repair"
+			},
+			{
+				"id": "heating-installation",
+				"title": "Heating Installation"
+			},
+			{
+				"id": "book-a-service",
+				"title": "Book a Service"
+			}
+		]
+	},
+	"kitchen-fitters": {
+		"brand": "GLC Kitchen Fitter",
+		"urlLabel": "glckitchenfitter.co.uk",
+		"homeTitle": "Homepage",
+		"pages": [
+			{
+				"id": "fitted-kitchens",
+				"title": "Fitted Kitchens"
+			},
+			{
+				"id": "worktops-appliances",
+				"title": "Worktops & Appliances"
+			},
+			{
+				"id": "book-a-design-visit",
+				"title": "Book a Design Visit"
+			}
+		]
+	},
+	"bathroom-fitters": {
+		"brand": "GLC Bathroom Fitter",
+		"urlLabel": "glcbathroomfitter.co.uk",
+		"homeTitle": "Homepage",
+		"pages": [
+			{
+				"id": "bathroom-suites",
+				"title": "Bathroom Suites"
+			},
+			{
+				"id": "wet-rooms",
+				"title": "Wet Rooms"
+			},
+			{
+				"id": "book-a-survey",
+				"title": "Book a Survey"
+			}
+		]
+	},
+	"tree-surgeons": {
+		"brand": "GLC Tree Surgeon",
+		"urlLabel": "glctreesurgeon.co.uk",
+		"homeTitle": "Homepage",
+		"pages": [
+			{
+				"id": "tree-surgery",
+				"title": "Tree Surgery"
+			},
+			{
+				"id": "stump-grinding",
+				"title": "Stump Grinding"
+			},
+			{
+				"id": "site-survey-form",
+				"title": "Book a Site Survey"
+			}
+		]
+	},
+	"driveways": {
+		"brand": "GLC Driveway",
+		"urlLabel": "glcdriveway.co.uk",
+		"homeTitle": "Homepage",
+		"pages": [
+			{
+				"id": "paving",
+				"title": "Block Paving Driveways"
+			},
+			{
+				"id": "tarmac",
+				"title": "Resin Bound & Tarmac Driveways"
+			},
+			{
+				"id": "quote",
+				"title": "Get a Driveway Quote"
+			}
+		]
+	},
+	"solar": {
+		"brand": "GLC Solar",
+		"urlLabel": "glcsolar.co.uk",
+		"homeTitle": "Homepage",
+		"pages": [
+			{
+				"id": "solar-panels",
+				"title": "Solar Panels"
+			},
+			{
+				"id": "battery-storage",
+				"title": "Battery Storage"
+			},
+			{
+				"id": "roof-survey-form",
+				"title": "Book a Roof Survey"
+			}
+		]
+	},
+	"dentists": {
+		"brand": "GLC Dentist",
+		"urlLabel": "glcdentist.co.uk",
+		"homeTitle": "Homepage",
+		"pages": [
+			{
+				"id": "treatments",
+				"title": "Treatments & Fees"
+			},
+			{
+				"id": "patients",
+				"title": "New Patients"
+			},
+			{
+				"id": "form",
+				"title": "Book an Appointment"
+			}
+		]
+	},
+	"physiotherapists": {
+		"brand": "GLC Physiotherapist",
+		"urlLabel": "glcphysiotherapist.co.uk",
+		"homeTitle": "Homepage",
+		"pages": [
+			{
+				"id": "treatments",
+				"title": "Treatments"
+			},
+			{
+				"id": "injury",
+				"title": "Sports Injury Rehabilitation"
+			},
+			{
+				"id": "assessment",
+				"title": "Book an Assessment"
+			}
+		]
+	},
+	"hair-salons": {
+		"brand": "GLC Hair Salon",
+		"urlLabel": "glchairsalon.co.uk",
+		"homeTitle": "Homepage",
+		"pages": [
+			{
+				"id": "cuts-and-colour",
+				"title": "Cuts & Colour"
+			},
+			{
+				"id": "bridal-hair",
+				"title": "Bridal Hair"
+			},
+			{
+				"id": "booking-form",
+				"title": "Book an Appointment"
+			}
+		]
+	},
+	"beauty-salons": {
+		"brand": "GLC Beauty Salon",
+		"urlLabel": "glcbeautysalon.co.uk",
+		"homeTitle": "Homepage",
+		"pages": [
+			{
+				"id": "facials",
+				"title": "Facials & Skin Treatments"
+			},
+			{
+				"id": "nails",
+				"title": "Gel Nails & Nail Care"
+			},
+			{
+				"id": "treatment",
+				"title": "Book a Treatment"
+			}
+		]
+	},
+	"restaurants": {
+		"brand": "GLC Restaurant",
+		"urlLabel": "glcrestaurant.co.uk",
+		"homeTitle": "Homepage",
+		"pages": [
+			{
+				"id": "menu",
+				"title": "Menu"
+			},
+			{
+				"id": "dining",
+				"title": "Private Dining"
+			},
+			{
+				"id": "booking",
+				"title": "Table Booking"
+			}
+		]
+	},
+	"accountants": {
+		"brand": "GLC Accountant",
+		"urlLabel": "glcaccountant.co.uk",
+		"homeTitle": "Homepage",
+		"pages": [
+			{
+				"id": "accounts-and-tax",
+				"title": "Accounts & Tax"
+			},
+			{
+				"id": "bookkeeping",
+				"title": "Bookkeeping & Payroll"
+			},
+			{
+				"id": "enquiry-form",
+				"title": "Enquiry Form"
+			}
+		]
+	},
+	"solicitors": {
+		"brand": "GLC Solicitor",
+		"urlLabel": "glcsolicitor.co.uk",
+		"homeTitle": "Homepage",
+		"pages": [
+			{
+				"id": "conveyancing",
+				"title": "Residential Conveyancing"
+			},
+			{
+				"id": "family-law",
+				"title": "Family Law"
+			},
+			{
+				"id": "enquiry-form",
+				"title": "Enquire & Book a Consultation"
+			}
+		]
+	},
+	"driving-instructors": {
+		"brand": "GLC Driving Instructor",
+		"urlLabel": "glcdrivinginstructor.co.uk",
+		"homeTitle": "Homepage",
+		"pages": [
+			{
+				"id": "driving-lessons",
+				"title": "Driving Lessons"
+			},
+			{
+				"id": "intensive-courses",
+				"title": "Intensive Courses"
+			},
+			{
+				"id": "book-a-lesson",
+				"title": "Book a Lesson"
+			}
+		]
+	},
+	"estate-agents": {
+		"brand": "GLC Estate Agent",
+		"urlLabel": "glcestateagent.co.uk",
+		"homeTitle": "Homepage",
+		"pages": [
+			{
+				"id": "properties-for-sale",
+				"title": "Properties For Sale"
+			},
+			{
+				"id": "lettings",
+				"title": "Lettings (To Let)"
+			},
+			{
+				"id": "book-a-valuation",
+				"title": "Book a Valuation"
+			}
+		]
+	},
+	"dog-groomers": {
+		"brand": "GLC Dog Groomer",
+		"urlLabel": "glcdoggroomer.co.uk",
+		"homeTitle": "Homepage",
+		"pages": [
+			{
+				"id": "grooming-services",
+				"title": "Grooming Services"
+			},
+			{
+				"id": "puppy-visits",
+				"title": "Puppy Visits"
+			},
+			{
+				"id": "booking-form",
+				"title": "Book a Groom"
+			}
+		]
+	},
+	"electricians": {
+		"brand": "GLC Electrician",
+		"urlLabel": "glcelectrician.co.uk",
+		"homeTitle": "Homepage",
+		"pages": [
+			{
+				"id": "out",
+				"title": "Emergency Call-Out"
+			},
+			{
+				"id": "rewires",
+				"title": "Full & Partial Rewires"
+			},
+			{
+				"id": "quote",
+				"title": "Get a Quote"
+			}
+		]
+	},
+	"pubs": {
+		"brand": "GLC Pub",
+		"urlLabel": "glcpub.co.uk",
+		"homeTitle": "Homepage",
+		"pages": [
+			{
+				"id": "drink",
+				"title": "Food & Drink"
+			},
+			{
+				"id": "events",
+				"title": "Events"
+			},
+			{
+				"id": "booking",
+				"title": "Table Booking"
+			}
+		]
+	},
+	"landscapers": {
+		"brand": "GLC Landscape Gardener",
+		"urlLabel": "glclandscapegardener.co.uk",
+		"homeTitle": "Homepage",
+		"pages": [
+			{
+				"id": "garden-design-page",
+				"title": "Garden Design"
+			},
+			{
+				"id": "maintenance-page",
+				"title": "Garden Maintenance"
+			},
+			{
+				"id": "garden-visit-form",
+				"title": "Book a Garden Visit"
+			}
+		]
+	}
+}

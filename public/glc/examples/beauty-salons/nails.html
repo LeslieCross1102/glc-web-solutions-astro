@@ -1,0 +1,293 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gel Nails &amp; Nail Care — GLC Beauty Salon</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'soft-gold': '#C5A56A',
+        'sage-wash': '#E8EFE9',
+        'ivory-linen': '#F7F4EE',
+        'light-primary': '#344638',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4B5E4F',
+        'light-on-primary-container': '#C1D6C3',
+        'light-secondary': '#765A27',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F3E6CE',
+        'light-on-secondary-container': '#5C4211',
+        'light-tertiary': '#563B3F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#6F5256',
+        'light-on-tertiary-container': '#EEC8CC',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F5',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F5',
+        'light-surface-dim': '#DBDAD6',
+        'light-surface-bright': '#FBF9F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EF',
+        'light-surface-container': '#EFEEEA',
+        'light-surface-container-high': '#EAE8E4',
+        'light-surface-container-highest': '#E4E2DE',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#DFE4DD',
+        'light-on-surface-variant': '#434843',
+        'light-outline': '#737872',
+        'light-outline-variant': '#C3C8C1',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#B7CCB9',
+        'dark-primary': '#B7CCB9',
+        'dark-on-primary': '#233427',
+        'dark-primary-container': '#4B5E4F',
+        'dark-on-primary-container': '#C1D6C3',
+        'dark-secondary': '#E7C184',
+        'dark-on-secondary': '#422C00',
+        'dark-secondary-container': '#5C4211',
+        'dark-on-secondary-container': '#D4B074',
+        'dark-tertiary': '#E3BDC2',
+        'dark-on-tertiary': '#422A2D',
+        'dark-tertiary-container': '#6F5256',
+        'dark-on-tertiary-container': '#EEC8CC',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DE',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393937',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343532',
+        'dark-on-surface': '#E4E2DE',
+        'dark-surface-variant': '#434843',
+        'dark-on-surface-variant': '#C3C8C1',
+        'dark-outline': '#8D928C',
+        'dark-outline-variant': '#434843',
+        'dark-inverse-surface': '#E4E2DE',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#506354',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"EB Garamond"', 'sans-serif'],
+        'headline': ['"EB Garamond"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Header (Shared Shell) -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl min-h-20 py-3 flex flex-wrap items-center justify-between gap-gutter-md">
+        <a href="/glc/examples/beauty-salons/home.html" class="flex items-center gap-gutter-sm text-light-on-surface">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="34" height="34" rx="17" stroke="#C5A56A" stroke-width="1.25"></rect>
+            <path d="M18 8C14.5 12.5 14.5 23.5 18 28C21.5 23.5 21.5 12.5 18 8Z" stroke="#344638" stroke-width="1.4" fill="#E8EFE9"></path>
+            <path d="M12 18C15 16.5 21 16.5 24 18" stroke="#C5A56A" stroke-width="1.2"></path>
+          </svg>
+          <span class="font-headline text-headline-sm text-light-on-surface whitespace-nowrap" data-design-text-token="headline-sm">GLC Beauty Salon</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="/glc/examples/beauty-salons/home.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Home</a>
+          <a href="/glc/examples/beauty-salons/facials.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Facials</a>
+          <a href="/glc/examples/beauty-salons/nails.html" class="font-label text-label-lg text-light-primary border-b-2 border-soft-gold py-1" data-design-text-token="label-lg">Gel Nails</a>
+          <a href="/glc/examples/beauty-salons/home.html#treatment-menu" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Treatment Menu</a>
+        </nav>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm md:gap-gutter-md">
+          <a href="tel:02079461856" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded border border-soft-gold bg-light-surface-container-lowest text-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-ivory-linen">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+            <span data-design-text-token="label-lg">Call now</span>
+          </a>
+          <a href="/glc/examples/beauty-salons/treatment.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md md:px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+            <span data-design-text-token="label-lg">Book a treatment</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Page Intro -->
+      <section class="bg-ivory-linen border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-xl md:py-section grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-center">
+          <div class="md:col-span-7 flex flex-col gap-gutter-md">
+            <span class="font-label text-label-md text-light-secondary uppercase" data-design-text-token="label-md">Treatment Menu · Gel Nails</span>
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">Clean cuticle work and long-wear gel colour</h1>
+            <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              Our manicure and pedicure tables in Wimbledon SW19 focus on natural nail health—gentle soak-off removal, meticulous cuticle refinement, strengthening builder gel, and a curated palette of sheer neutrals and classic seasonal shades.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <a href="/glc/examples/beauty-salons/treatment.html" class="inline-flex items-center justify-center px-gutter-lg md:px-gutter-xl py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change" data-design-text-token="label-lg">Book a treatment</a>
+              <a href="tel:02079461856" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg md:px-gutter-xl py-3 rounded border border-soft-gold bg-light-surface-container-lowest text-light-primary font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change" data-design-text-token="label-lg">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+                <span>Call now</span>
+              </a>
+            </div>
+          </div>
+          <div class="md:col-span-5">
+            <div class="rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest p-gutter-sm">
+              <img src="img/f82e2e079b96759a.webp" alt="Manicured hands with sheer neutral gel colour on ivory linen" class="w-full aspect-[4/3] object-cover rounded">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Nail Treatment Menu -->
+      <section class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-xl md:py-section">
+        <div class="mb-gutter-xl flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Gel Nails Treatment Menu</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Complimentary soak-off removal is included when re-applying gel colour from our salon.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg md:p-gutter-xl flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-xs border-b border-light-outline-variant pb-gutter-sm">
+                <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Signature Gel Manicure</h3>
+                <span class="font-mono text-mono-md text-light-secondary tabular-nums whitespace-nowrap" data-design-text-token="mono-md">50 mins · £48</span>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Nail shaping, detailed cuticle tidy, LED-cured gel colour, and warm hand cream with botanical cuticle oil.</p>
+            </div>
+            <footer class="pt-gutter-sm">
+              <a href="/glc/examples/beauty-salons/treatment.html" class="inline-flex items-center justify-center px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change" data-design-text-token="label-lg">Book a treatment</a>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-xs border-b border-light-outline-variant pb-gutter-sm">
+                <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Builder Gel Overlay (BIAB)</h3>
+                <span class="font-mono text-mono-md text-light-secondary tabular-nums whitespace-nowrap" data-design-text-token="mono-md">60 mins · £56</span>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">A structured, self-levelling neutral builder gel overlay to protect and strengthen natural nails between appointments.</p>
+            </div>
+            <footer class="pt-gutter-sm">
+              <a href="/glc/examples/beauty-salons/treatment.html" class="inline-flex items-center justify-center px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change" data-design-text-token="label-lg">Book a treatment</a>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-xs border-b border-light-outline-variant pb-gutter-sm">
+                <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Restorative Gel Pedicure</h3>
+                <span class="font-mono text-mono-md text-light-secondary tabular-nums whitespace-nowrap" data-design-text-token="mono-md">60 mins · £58</span>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Warm herbal foot soak, gentle heel smoothing, cuticle care, lower-leg moisturising massage, and long-wear gel colour.</p>
+            </div>
+            <footer class="pt-gutter-sm">
+              <a href="/glc/examples/beauty-salons/treatment.html" class="inline-flex items-center justify-center px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change" data-design-text-token="label-lg">Book a treatment</a>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-xs border-b border-light-outline-variant pb-gutter-sm">
+                <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Natural Nail Tidy &amp; Buff</h3>
+                <span class="font-mono text-mono-md text-light-secondary tabular-nums whitespace-nowrap" data-design-text-token="mono-md">35 mins · £42</span>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Ideal between gel sets: gentle soak-off if needed, shaping, cuticle care, strengthening serum, and a clean satin buff.</p>
+            </div>
+            <footer class="pt-gutter-sm">
+              <a href="/glc/examples/beauty-salons/treatment.html" class="inline-flex items-center justify-center px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change" data-design-text-token="label-lg">Book a treatment</a>
+            </footer>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-light-surface-container-low border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-xl py-gutter-xl flex items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">GLC Beauty Salon</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">14 Ridgway, Wimbledon, London SW19 4QN · glcbeautysalon.co.uk · 020 7946 1856</span>
+        </div>
+        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Example website mockup — not a real trading business.</span>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

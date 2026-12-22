@@ -1,0 +1,502 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu — GLC Restaurant — Greenwich, London SE10</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brass': '#B88E3D',
+        'light-primary': '#3E0011',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#5B1424',
+        'light-on-primary-container': '#FFD9DC',
+        'light-secondary': '#7B5806',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FECD75',
+        'light-on-secondary-container': '#412D00',
+        'light-tertiary': '#002016',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#003728',
+        'light-on-tertiary-container': '#BBEED7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FDF9F2',
+        'light-on-background': '#1C1C18',
+        'light-surface': '#FDF9F2',
+        'light-surface-dim': '#DDDAD3',
+        'light-surface-bright': '#FDF9F2',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3EC',
+        'light-surface-container': '#F1EDE6',
+        'light-surface-container-high': '#EBE8E1',
+        'light-surface-container-highest': '#E6E2DB',
+        'light-on-surface': '#1C1C18',
+        'light-surface-variant': '#F7DCDE',
+        'light-on-surface-variant': '#544244',
+        'light-outline': '#877274',
+        'light-outline-variant': '#D9C1C2',
+        'light-inverse-surface': '#31302C',
+        'light-inverse-on-surface': '#F4F0E9',
+        'light-inverse-primary': '#FFB2BB',
+        'dark-primary': '#FFB2BB',
+        'dark-on-primary': '#5D1525',
+        'dark-primary-container': '#5B1424',
+        'dark-on-primary-container': '#FFD9DC',
+        'dark-secondary': '#EEBF69',
+        'dark-on-secondary': '#412D00',
+        'dark-secondary-container': '#765301',
+        'dark-on-secondary-container': '#FFDEA7',
+        'dark-tertiary': '#9FD1BC',
+        'dark-on-tertiary': '#013829',
+        'dark-tertiary-container': '#003728',
+        'dark-on-tertiary-container': '#BBEED7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141310',
+        'dark-on-background': '#E6E2DB',
+        'dark-surface': '#141310',
+        'dark-surface-dim': '#141310',
+        'dark-surface-bright': '#3A3935',
+        'dark-surface-container-lowest': '#0F0E0B',
+        'dark-surface-container-low': '#1C1C18',
+        'dark-surface-container': '#20201C',
+        'dark-surface-container-high': '#2B2A26',
+        'dark-surface-container-highest': '#363530',
+        'dark-on-surface': '#E6E2DB',
+        'dark-surface-variant': '#544244',
+        'dark-on-surface-variant': '#D9C1C2',
+        'dark-outline': '#A28B8D',
+        'dark-outline-variant': '#544244',
+        'dark-inverse-surface': '#E6E2DB',
+        'dark-inverse-on-surface': '#31302C',
+        'dark-inverse-primary': '#984351',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Crimson Pro"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Recursive"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '15px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&amp;family=Recursive:wght@400;500;600&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Desktop Header -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-6xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="/glc/examples/restaurants/home.html" class="flex items-center gap-3 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-sm">
+          <div class="w-10 h-10 rounded-sm bg-light-primary-container border border-brass flex items-center justify-center shrink-0">
+            <span class="font-headline text-title-md text-light-on-primary tracking-wider">GLC</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface leading-none">GLC Restaurant</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Greenwich SE10</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex items-center gap-gutter-xl">
+          <a href="/glc/examples/restaurants/menu.html" aria-current="page" class="font-body text-label-lg text-light-primary py-2 border-b-2 border-light-primary">Menu</a>
+          <a href="/glc/examples/restaurants/dining.html" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary py-2 border-b-2 border-transparent transition-colors duration-state-change">Private dining</a>
+          <a href="#sunday-roast" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary py-2 border-b-2 border-transparent transition-colors duration-state-change">Sunday roast</a>
+          <a href="/glc/examples/restaurants/home.html#opening-hours" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary py-2 border-b-2 border-transparent transition-colors duration-state-change">Opening hours</a>
+        </nav>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <!-- COMPONENT: button-with-icon -->
+          <a href="tel:02079461967" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-sm border border-brass bg-light-surface-container-low text-light-on-surface font-body transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">call</span>
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Call now</span>
+          </a>
+          <!-- COMPONENT: button-primary -->
+          <a href="/glc/examples/restaurants/booking.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center min-h-[44px] px-5 py-2 rounded-sm bg-light-primary text-light-on-primary font-body transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Book a table</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Page Title Band -->
+      <section class="border-b border-light-outline-variant bg-light-surface-container-low">
+        <div class="max-w-6xl mx-auto px-page-margin py-12 flex items-end justify-between gap-gutter-xl">
+          <div class="flex flex-col gap-3 max-w-2xl">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary uppercase tracking-widest">Seasonal Kitchen</span>
+            <h1 data-design-text-token="display-md" class="font-display text-display-md text-light-on-surface">Menus</h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              Prepared fresh each morning in Greenwich using Kentish orchard produce, day-boat fish from the South Coast, and dry-aged British meats.
+            </p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <a href="/glc/examples/restaurants/booking.html" class="inline-flex items-center justify-center min-h-[44px] px-5 py-2 rounded-sm bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+              Book a table
+            </a>
+            <a href="tel:02079461967" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-sm border border-brass bg-light-surface text-light-on-surface font-body text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">call</span>
+              <span>Call now</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Menu Tabs & Printed Menu -->
+      <section class="max-w-6xl mx-auto px-page-margin py-12">
+        <!-- COMPONENT: tabs-horizontal -->
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+          <div role="tablist" aria-label="Menu sections" class="flex flex-wrap items-center gap-2 border-b border-light-outline-variant pb-1">
+            <button role="tab" id="tab-alacarte" aria-selected="true" aria-controls="panel-alacarte" tabindex="0" class="menu-tab px-5 py-3 min-h-[44px] border-b-2 border-light-primary text-light-primary font-body transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-body text-label-lg">À la carte</span>
+            </button>
+            <button role="tab" id="tab-sunday" aria-selected="false" aria-controls="panel-sunday" tabindex="-1" class="menu-tab px-5 py-3 min-h-[44px] border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-body transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-body text-label-lg">Sunday roast</span>
+            </button>
+            <button role="tab" id="tab-setmenu" aria-selected="false" aria-controls="panel-setmenu" tabindex="-1" class="menu-tab px-5 py-3 min-h-[44px] border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-body transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-body text-label-lg">Set menu</span>
+            </button>
+            <button role="tab" id="tab-drinks" aria-selected="false" aria-controls="panel-drinks" tabindex="-1" class="menu-tab px-5 py-3 min-h-[44px] border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-body transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-body text-label-lg">Wine &amp; drinks</span>
+            </button>
+          </div>
+
+          <!-- Panel 1: A la carte -->
+          <div role="tabpanel" id="panel-alacarte" aria-labelledby="tab-alacarte" tabindex="0" class="pt-10 flex flex-col gap-12">
+            <div class="grid grid-cols-12 gap-gutter-xl items-start">
+              <div class="col-span-8 bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-10">
+                <!-- Starters -->
+                <div class="flex flex-col gap-5">
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary border-b border-brass pb-2">Starters</h2>
+                  <div class="grid grid-cols-1 gap-4">
+                    <div class="flex justify-between items-baseline gap-4">
+                      <div>
+                        <p data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Hand-dived Brixham scallops</p>
+                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Cauliflower purée, crisp pancetta, sea herbs</p>
+                      </div>
+                      <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface tabular-nums">£16</span>
+                    </div>
+                    <div class="flex justify-between items-baseline gap-4">
+                      <div>
+                        <p data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Chicken liver &amp; madeira parfait</p>
+                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Damson chutney, toasted brioche</p>
+                      </div>
+                      <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface tabular-nums">£11</span>
+                    </div>
+                    <div class="flex justify-between items-baseline gap-4">
+                      <div>
+                        <p data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Salt-baked Kentish beetroot (v)</p>
+                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Whipped goat&#39;s curd, toasted walnuts, thyme</p>
+                      </div>
+                      <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface tabular-nums">£10.50</span>
+                    </div>
+                    <div class="flex justify-between items-baseline gap-4">
+                      <div>
+                        <p data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Severn &amp; Wye smoked salmon</p>
+                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Horseradish crème fraîche, soda bread, pickled cucumber</p>
+                      </div>
+                      <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface tabular-nums">£13.50</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Mains -->
+                <div class="flex flex-col gap-5">
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary border-b border-brass pb-2">Mains</h2>
+                  <div class="grid grid-cols-1 gap-4">
+                    <div class="flex justify-between items-baseline gap-4">
+                      <div>
+                        <p data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Dry-aged Herefordshire beef sirloin</p>
+                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">300g, green peppercorn sauce, watercress, triple-cooked chips</p>
+                      </div>
+                      <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface tabular-nums">£36</span>
+                    </div>
+                    <div class="flex justify-between items-baseline gap-4">
+                      <div>
+                        <p data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Roasted Rye Bay plaice</p>
+                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Brown butter, capers, crushed Jersey Royals, samphire</p>
+                      </div>
+                      <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface tabular-nums">£27</span>
+                    </div>
+                    <div class="flex justify-between items-baseline gap-4">
+                      <div>
+                        <p data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Romney Marsh lamb rump</p>
+                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Braised shoulder croquette, spring peas, mint jus</p>
+                      </div>
+                      <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface tabular-nums">£29</span>
+                    </div>
+                    <div class="flex justify-between items-baseline gap-4">
+                      <div>
+                        <p data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Wild mushroom &amp; celeriac pithivier (v)</p>
+                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Cavolo nero, caramelised shallot jus</p>
+                      </div>
+                      <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface tabular-nums">£22</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Puddings -->
+                <div class="flex flex-col gap-5">
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary border-b border-brass pb-2">Puddings &amp; Cheese</h2>
+                  <div class="grid grid-cols-1 gap-4">
+                    <div class="flex justify-between items-baseline gap-4">
+                      <div>
+                        <p data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Sticky toffee pudding (v)</p>
+                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Salted butterscotch sauce, Cornish clotted cream</p>
+                      </div>
+                      <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface tabular-nums">£9.50</span>
+                    </div>
+                    <div class="flex justify-between items-baseline gap-4">
+                      <div>
+                        <p data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Bramley apple &amp; blackberry crumble (v)</p>
+                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Vanilla bean custard</p>
+                      </div>
+                      <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface tabular-nums">£9</span>
+                    </div>
+                    <div class="flex justify-between items-baseline gap-4">
+                      <div>
+                        <p data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">British farmhouse cheeseboard</p>
+                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Stichelton, Montgomery Cheddar, Tunworth, quince jelly, bath olivers</p>
+                      </div>
+                      <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface tabular-nums">£14</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Side Food Photography & Allergen Note -->
+              <div class="col-span-4 flex flex-col gap-gutter-lg">
+                <div class="rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
+                  <img src="img/f92856fa1ac4fb06.webp" alt="Hand-dived Brixham scallops" class="w-full aspect-[4/3] object-cover">
+                  <div class="p-4">
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Hand-dived Brixham scallops with cauliflower purée (£16)</p>
+                  </div>
+                </div>
+                <div class="rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
+                  <img src="img/164206236680454c.webp" alt="Sticky toffee pudding" class="w-full aspect-[4/3] object-cover">
+                  <div class="p-4">
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Sticky toffee pudding with clotted cream (£9.50)</p>
+                  </div>
+                </div>
+                <div class="p-gutter-lg bg-light-surface-container border border-light-outline-variant rounded-md flex flex-col gap-2">
+                  <h3 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Dietary &amp; Service Note</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                    Please inform your server of any allergies or dietary requirements. Prices include VAT. An optional 12.5% service charge is added to your bill.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Sunday Roast -->
+          <div role="tabpanel" id="panel-sunday" aria-labelledby="tab-sunday" tabindex="0" hidden class="pt-10">
+            <div id="sunday-roast" class="grid grid-cols-12 gap-gutter-xl items-start bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-xl">
+              <div class="col-span-7 flex flex-col gap-6">
+                <div class="border-b border-brass pb-3">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary uppercase tracking-widest">Sundays · 12:00 – 16:30</span>
+                  <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary">Traditional Sunday Roast</h2>
+                </div>
+                <div class="flex flex-col gap-4">
+                  <div class="flex justify-between items-baseline gap-4">
+                    <div>
+                      <p data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Roast sirloin of dry-aged Herefordshire beef</p>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Yorkshire pudding, duck-fat roast potatoes, seasonal greens, bone marrow gravy</p>
+                    </div>
+                    <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface tabular-nums">£28</span>
+                  </div>
+                  <div class="flex justify-between items-baseline gap-4">
+                    <div>
+                      <p data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Half roast Creedy Carver chicken</p>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Sage &amp; onion stuffing, bread sauce, roast potatoes, glazed carrots</p>
+                    </div>
+                    <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface tabular-nums">£25</span>
+                  </div>
+                  <div class="flex justify-between items-baseline gap-4">
+                    <div>
+                      <p data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Chestnut &amp; wild mushroom wellington (v)</p>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Olive oil roast potatoes, seasonal greens, vegetarian red wine gravy</p>
+                    </div>
+                    <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface tabular-nums">£23</span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-span-5">
+                <img src="img/44cff0d61215d3ba.webp" alt="Sunday roast beef sirloin and Yorkshire pudding" class="w-full aspect-[4/3] object-cover rounded-md border border-light-outline-variant">
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 3: Set Menu -->
+          <div role="tabpanel" id="panel-setmenu" aria-labelledby="tab-setmenu" tabindex="0" hidden class="pt-10">
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-6 max-w-4xl">
+              <div class="flex justify-between items-end border-b border-brass pb-3">
+                <div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary uppercase tracking-widest">Tuesday – Thursday · Lunch &amp; 17:30 – 19:00</span>
+                  <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary">Seasonal Set Menu</h2>
+                </div>
+                <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary tabular-nums">2 Courses £34 · 3 Courses £42</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                Choose from roasted celeriac soup or chicken liver parfait to start; roasted Rye Bay plaice, braised beef cheek, or wild mushroom risotto for main; followed by sticky toffee pudding or English strawberries with cream.
+              </p>
+            </div>
+          </div>
+
+          <!-- Panel 4: Wine & Drinks -->
+          <div role="tabpanel" id="panel-drinks" aria-labelledby="tab-drinks" tabindex="0" hidden class="pt-10">
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-6 max-w-4xl">
+              <div class="border-b border-brass pb-3">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary uppercase tracking-widest">Cellar &amp; Bar</span>
+                <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary">Wine &amp; Drinks</h2>
+              </div>
+              <div class="flex flex-col gap-4">
+                <div class="flex justify-between items-baseline">
+                  <div>
+                    <p data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Gusbourne Brut Reserve, Kent</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">125ml glass / 750ml bottle</p>
+                  </div>
+                  <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface tabular-nums">£13 / £68</span>
+                </div>
+                <div class="flex justify-between items-baseline">
+                  <div>
+                    <p data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Château Haut-Beauséjour, Saint-Estèphe</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">175ml glass / 750ml bottle</p>
+                  </div>
+                  <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface tabular-nums">£15 / £62</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Desktop Footer -->
+    <footer class="bg-light-primary text-light-on-primary border-t border-brass">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-xl grid grid-cols-12 gap-gutter-xl">
+        <div class="col-span-4 flex flex-col gap-2">
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-primary">GLC Restaurant</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">14 King William Walk, Greenwich, London SE10 9JH</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container tabular-nums">020 7946 1967 · glcrestaurant.co.uk</p>
+        </div>
+        <div class="col-span-4 flex flex-col gap-2">
+          <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary">Opening hours</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">Tue – Fri: 12:00 – 15:00, 17:30 – 22:30</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">Sat: 12:00 – 23:00 · Sun: 12:00 – 16:30</p>
+        </div>
+        <div class="col-span-4 flex flex-col gap-2 items-start">
+          <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary">Reservations &amp; Menus</span>
+          <div class="flex flex-wrap gap-4">
+            <a href="/glc/examples/restaurants/menu.html" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary underline">Menu</a>
+            <a href="/glc/examples/restaurants/dining.html" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary underline">Private dining</a>
+            <a href="/glc/examples/restaurants/booking.html" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary underline">Table booking</a>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-light-on-primary-container/20">
+        <div class="max-w-6xl mx-auto px-page-margin py-4 flex justify-between items-center text-light-on-primary-container">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">GLC Restaurant · London and the South East · Example website mockup</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">All prices in £ sterling inclusive of VAT</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.menu-tab');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.setAttribute('tabindex', '-1');
+            t.classList.remove('border-light-primary', 'text-light-primary');
+            t.classList.add('border-transparent', 'text-light-on-surface-variant');
+            var panelId = t.getAttribute('aria-controls');
+            var panel = document.getElementById(panelId);
+            if (panel) panel.setAttribute('hidden', '');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.setAttribute('tabindex', '0');
+          tab.classList.add('border-light-primary', 'text-light-primary');
+          tab.classList.remove('border-transparent', 'text-light-on-surface-variant');
+          var activePanel = document.getElementById(tab.getAttribute('aria-controls'));
+          if (activePanel) activePanel.removeAttribute('hidden');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

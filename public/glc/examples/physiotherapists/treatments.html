@@ -1,0 +1,343 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Treatments — GLC Physiotherapist</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sage-mist': '#DDE4DF',
+        'sage-soft': '#90B3A3',
+        'light-primary': '#325346',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4A6B5D',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#735947',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FCD9C2',
+        'light-on-secondary-container': '#412C1C',
+        'light-tertiary': '#694240',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F6',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F6',
+        'light-surface-dim': '#DBDAD7',
+        'light-surface-bright': '#FBF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F0',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#EAE8E5',
+        'light-surface-container-highest': '#E4E2DF',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#DDE4DF',
+        'light-on-surface-variant': '#414844',
+        'light-outline': '#727974',
+        'light-outline-variant': '#C1C8C3',
+        'light-inverse-surface': '#30312F',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#ABCEBE',
+        'dark-primary': '#ABCEBE',
+        'dark-on-primary': '#15362A',
+        'dark-primary-container': '#4A6B5D',
+        'dark-on-primary-container': '#C6EAD8',
+        'dark-secondary': '#E2C0AA',
+        'dark-on-secondary': '#412C1C',
+        'dark-secondary-container': '#5C4433',
+        'dark-on-secondary-container': '#D3B29C',
+        'dark-tertiary': '#F0B9B6',
+        'dark-on-tertiary': '#492725',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DF',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393938',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E4E2DF',
+        'dark-surface-variant': '#414844',
+        'dark-on-surface-variant': '#C1C8C3',
+        'dark-outline': '#8B928E',
+        'dark-outline-variant': '#414844',
+        'dark-inverse-surface': '#E4E2DF',
+        'dark-inverse-on-surface': '#30312F',
+        'dark-inverse-primary': '#446557',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Gelasio"', 'sans-serif'],
+        'headline': ['"Gelasio"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Desktop Header -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="/glc/examples/physiotherapists/home.html" class="flex items-center gap-gutter-sm text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#DDE4DF"></rect>
+            <path d="M9 21C9 14.9249 13.9249 10 20 10H23V13C23 19.0751 18.0751 24 12 24H9V21Z" fill="#325346"></path>
+            <circle cx="20.5" cy="11.5" r="2.5" fill="#735947"></circle>
+          </svg>
+          <span class="font-headline text-headline-sm text-light-on-surface whitespace-nowrap" data-design-text-token="headline-sm">GLC Physiotherapist</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex items-center gap-gutter-lg">
+          <a href="/glc/examples/physiotherapists/home.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change whitespace-nowrap" data-design-text-token="label-lg">Home</a>
+          <a href="/glc/examples/physiotherapists/treatments.html" aria-current="page" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-1 whitespace-nowrap" data-design-text-token="label-lg">Treatments</a>
+          <a href="/glc/examples/physiotherapists/injury.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change whitespace-nowrap" data-design-text-token="label-lg">Sports injury</a>
+          <a href="/glc/examples/physiotherapists/assessment.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change whitespace-nowrap" data-design-text-token="label-lg">Book an assessment</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="tel:02079461634" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-variant whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">call</span>
+            <span data-design-text-token="label-lg">Call now</span>
+          </a>
+          <a href="/glc/examples/physiotherapists/assessment.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container whitespace-nowrap">
+            <span data-design-text-token="label-lg">Book an assessment</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Page Intro -->
+      <section class="max-w-7xl mx-auto px-gutter-xl py-section">
+        <div class="grid grid-cols-12 gap-gutter-xl items-center">
+          <div class="col-span-7 flex flex-col gap-gutter-md">
+            <h1 class="font-headline text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+              Physiotherapy treatments &amp; transparent clinic fees
+            </h1>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+              Every appointment is unhurried and one-to-one, combining hands-on clinical care with a personalised movement programme you can continue at home.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <a href="/glc/examples/physiotherapists/assessment.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md font-label text-label-lg hover:bg-light-primary-container">
+                <span data-design-text-token="label-lg">Book an assessment</span>
+              </a>
+              <a href="tel:02079461634" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-gutter-lg py-gutter-md font-label text-label-lg hover:bg-light-surface-variant">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">call</span>
+                <span data-design-text-token="label-lg">Call now · 020 7946 1634</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-span-5">
+            <div class="rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
+              <img src="img/5aae5902d4ee8937.webp" alt="Physiotherapy mobility and back pain treatment session" class="w-full h-72 object-cover">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Treatment Cards Grid -->
+      <section class="bg-light-surface-container-low border-y border-light-outline-variant py-section">
+        <div class="max-w-7xl mx-auto px-gutter-xl flex flex-col gap-gutter-xl">
+          <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Clinical services</h2>
+
+          <div class="grid grid-cols-3 gap-gutter-lg items-stretch">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Initial assessment</h3>
+                  <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">£85</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  45-minute full musculoskeletal screen, diagnosis discussion, first hands-on treatment, and a clear home exercise schedule.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">45 minutes · Clinic</span>
+                <a href="/glc/examples/physiotherapists/assessment.html" class="font-label text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">Book an assessment</a>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Back pain &amp; neck care</h3>
+                  <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">£70</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Targeted spinal mobilisation, soft-tissue therapy, and practical ergonomic pacing for sciatica, stiffness, and postural strain.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">30 minutes · Follow-up</span>
+                <a href="/glc/examples/physiotherapists/assessment.html" class="font-label text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">Book an assessment</a>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Sports injury rehab</h3>
+                  <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">£75</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Progressive strength loading, tendon rehab, and movement testing for runners, cyclists, and team-sport players.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">45 minutes · Studio</span>
+                <a href="/glc/examples/physiotherapists/injury.html" class="font-label text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">Sports injury page</a>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Post-operative rehab</h3>
+                  <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">£85</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Phased mobility and strength recovery following knee, hip, shoulder, or spinal surgery, aligned with your surgeon&#39;s protocol.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">45 minutes · Clinic</span>
+                <a href="/glc/examples/physiotherapists/assessment.html" class="font-label text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">Book an assessment</a>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between rounded-md bg-light-surface-variant border border-light-outline-variant p-gutter-lg gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Home visit</h3>
+                  <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">£110</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Full assessment and rehabilitation in your own home across London SW1, Brighton BN1, Guildford GU1, and surrounding postcodes.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">60 minutes · Home</span>
+                <a href="/glc/examples/physiotherapists/assessment.html" class="font-label text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">Book an assessment</a>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Studio exercise block</h3>
+                  <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">£65</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  One-to-one guided movement session focusing on core stability, balance, and safe load progression.
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">30 minutes · Studio</span>
+                <a href="/glc/examples/physiotherapists/assessment.html" class="font-label text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">Book an assessment</a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Desktop Footer -->
+    <footer class="bg-light-surface-container border-t border-light-outline-variant mt-auto">
+      <div class="max-w-7xl mx-auto px-gutter-xl py-gutter-xl grid grid-cols-12 gap-gutter-xl">
+        <div class="col-span-4 flex flex-col gap-gutter-sm">
+          <span class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">GLC Physiotherapist</span>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Physiotherapy clinics and home visits across London and the South East.
+          </p>
+          <span class="font-mono text-mono-md text-light-primary" data-design-text-token="mono-md">glcphysiotherapist.co.uk</span>
+        </div>
+
+        <div class="col-span-4 flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Clinics &amp; coverage</span>
+          <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">London SW1 — Victoria Street</span>
+          <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Brighton BN1 — North Laine</span>
+          <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Guildford GU1 — High Street</span>
+        </div>
+
+        <div class="col-span-4 flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Appointments desk</span>
+          <a href="tel:02079461634" class="font-mono text-mono-md text-light-primary tabular-nums hover:underline" data-design-text-token="mono-md">020 7946 1634</a>
+          <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Mon–Sat, 08:00 – 19:30</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant pt-gutter-sm" data-design-text-token="label-sm">Example website mockup — not a real trading business.</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

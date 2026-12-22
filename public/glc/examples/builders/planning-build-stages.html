@@ -1,0 +1,369 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planning &amp; Build Stages — GLC Builder</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'oak-40': '#7E562E',
+        'oak-50': '#9A6E44',
+        'oak-60': '#B6875B',
+        'oak-90': '#FFDCBF',
+        'light-primary': '#11100E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#262523',
+        'light-on-primary-container': '#E6E2DE',
+        'light-secondary': '#7E562E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDCBF',
+        'light-on-secondary-container': '#492905',
+        'light-tertiary': '#31302E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E6E2DE',
+        'light-on-tertiary-container': '#1C1B1A',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F4',
+        'light-on-background': '#1B1C19',
+        'light-surface': '#FBF9F4',
+        'light-surface-dim': '#DBDAD5',
+        'light-surface-bright': '#FBF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EE',
+        'light-surface-container': '#F0EEE9',
+        'light-surface-container-high': '#EAE8E3',
+        'light-surface-container-highest': '#E4E2DD',
+        'light-on-surface': '#1B1C19',
+        'light-surface-variant': '#E7E2D9',
+        'light-on-surface-variant': '#494740',
+        'light-outline': '#7A776F',
+        'light-outline-variant': '#CAC6BD',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F1EC',
+        'light-inverse-primary': '#C9C6C2',
+        'dark-primary': '#E6E2DE',
+        'dark-on-primary': '#1C1B1A',
+        'dark-primary-container': '#262523',
+        'dark-on-primary-container': '#E6E2DE',
+        'dark-secondary': '#F1BC8C',
+        'dark-on-secondary': '#492905',
+        'dark-secondary-container': '#66411B',
+        'dark-on-secondary-container': '#FFDCBF',
+        'dark-tertiary': '#C9C5C6',
+        'dark-on-tertiary': '#313031',
+        'dark-tertiary-container': '#31302E',
+        'dark-on-tertiary-container': '#E6E2DE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E4E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-dim': '#131411',
+        'dark-surface-bright': '#393936',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1B1C19',
+        'dark-surface-container': '#1F201D',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#353532',
+        'dark-on-surface': '#E4E2DD',
+        'dark-surface-variant': '#494740',
+        'dark-on-surface-variant': '#CAC6BD',
+        'dark-outline': '#949088',
+        'dark-outline-variant': '#494740',
+        'dark-inverse-surface': '#E4E2DD',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#605E5B',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin-mobile': '16px',
+        'page-margin-desktop': '48px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared Desktop Header -->
+  <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-page-margin-mobile lg:px-page-margin-desktop py-gutter-sm lg:py-0 lg:h-20 flex flex-wrap items-center justify-between gap-gutter-sm lg:gap-gutter-lg">
+      <a href="/glc/examples/builders/home.html" class="flex items-center gap-gutter-sm text-light-on-surface shrink-0">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="25" height="25" stroke="#11100E" stroke-width="2"></rect>
+          <path d="M8 20V8H15.5" stroke="#11100E" stroke-width="2"></path>
+          <path d="M13.5 20V13.5H20V20" stroke="#7E562E" stroke-width="2"></path>
+        </svg>
+        <span class="font-headline text-headline-sm text-light-on-surface tracking-tight" data-design-text-token="headline-sm">GLC Builder</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xl">
+        <a href="/glc/examples/builders/extension-loft-project-gallery.html" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Projects</a>
+        <a href="/glc/examples/builders/planning-build-stages.html" aria-current="page" class="font-body text-label-lg text-light-on-surface border-b-2 border-light-secondary pb-gutter-xs" data-design-text-token="label-lg">Planning &amp; build stages</a>
+        <a href="/glc/examples/builders/project-brief-form.html" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Project brief</a>
+      </nav>
+
+      <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+        <a href="tel:02079460456" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm border border-light-outline bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">call</span>
+          <span class="font-body text-label-lg" data-design-text-token="label-lg">Call now</span>
+        </a>
+
+        <a href="/glc/examples/builders/project-brief-form.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+          <span class="font-body text-label-lg" data-design-text-token="label-lg">Discuss a project</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Page Intro -->
+    <section class="max-w-7xl mx-auto px-page-margin-mobile lg:px-page-margin-desktop pt-section-sm pb-gutter-xl border-b border-light-outline-variant">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
+        <div class="lg:col-span-8 flex flex-col gap-gutter-sm">
+          <span class="font-mono text-mono-sm text-light-secondary uppercase" data-design-text-token="mono-sm">UK residential build sequence</span>
+          <h1 class="font-headline text-display-md-mobile lg:text-display-md text-light-on-surface text-balance" data-design-text-token="display-md">
+            Planning &amp; build stages
+          </h1>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+            How we take a rear extension or loft conversion from initial drawings, planning permission, and party wall awards through structural steels and building regulations sign-off.
+          </p>
+        </div>
+        <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-gutter-sm">
+          <a href="tel:02079460456" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-sm border border-light-primary bg-light-surface text-light-primary hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Call now</span>
+          </a>
+          <a href="/glc/examples/builders/project-brief-form.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Discuss a project</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Build Stages Grid + Structural Photography -->
+    <section class="max-w-7xl mx-auto px-page-margin-mobile lg:px-page-margin-desktop py-section-sm">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+          <!-- COMPONENT: accordion-group -->
+          <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="divide-y divide-light-outline-variant border border-light-outline-variant rounded-sm bg-light-surface-container-lowest">
+            <details class="group" open>
+              <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">Stage 1 · Pre-construction</span>
+                  <span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Planning permission, lawful development &amp; drawings review</span>
+                </div>
+                <span class="material-symbols-outlined text-title-lg text-light-secondary transition-transform duration-surface-enter group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-lg pb-gutter-lg pt-gutter-xs">
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  We verify planning permission conditions, permitted development limits, and structural engineer calculations before setting a fixed programme and site start date.
+                </p>
+              </div>
+            </details>
+
+            <details class="group">
+              <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">Stage 2 · Neighbour notices</span>
+                  <span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Party Wall etc. Act 1996 &amp; site setup</span>
+                </div>
+                <span class="material-symbols-outlined text-title-lg text-light-secondary transition-transform duration-surface-enter group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-lg pb-gutter-lg pt-gutter-xs">
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Where foundations excavate within 3 metres of an adjoining property or steels bear onto a shared wall, party wall awards are agreed and schedules of condition recorded prior to strip-out.
+                </p>
+              </div>
+            </details>
+
+            <details class="group">
+              <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">Stage 3 · Groundworks &amp; shell</span>
+                  <span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Foundations, drainage, London stock brick &amp; steels</span>
+                </div>
+                <span class="material-symbols-outlined text-title-lg text-light-secondary transition-transform duration-surface-enter group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-lg pb-gutter-lg pt-gutter-xs">
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Trench foundations, below-ground drainage, concrete padstones, and fabricated structural steels are installed and inspected by Building Control before the external brick shell is raised.
+                </p>
+              </div>
+            </details>
+
+            <details class="group">
+              <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">Stage 4 · First &amp; second fix</span>
+                  <span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Roofing, glazing, M&amp;E services &amp; oak joinery</span>
+                </div>
+                <span class="material-symbols-outlined text-title-lg text-light-secondary transition-transform duration-surface-enter group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-lg pb-gutter-lg pt-gutter-xs">
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Once weather-tight with rooflights and glazing fitted, plumbing, underfloor heating, electrical first fix, plastering, and bespoke oak joinery proceed in sequence.
+                </p>
+              </div>
+            </details>
+
+            <details class="group">
+              <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">Stage 5 · Handover</span>
+                  <span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Building regulations completion certificate</span>
+                </div>
+                <span class="material-symbols-outlined text-title-lg text-light-secondary transition-transform duration-surface-enter group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-lg pb-gutter-lg pt-gutter-xs">
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Final snagging, electrical Part P and Gas Safe certificates, and the Building Control completion certificate are handed over together.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+          <figure class="overflow-hidden rounded-sm border border-light-outline-variant bg-light-surface-container-low">
+            <img src="img/d2b143491dc9eea3.webp" alt="Structural steel RSJ installation on brick padstones" class="w-full aspect-[4/3] object-cover">
+            <figcaption class="p-gutter-md border-t border-light-outline-variant">
+              <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Structural steelwork &amp; padstone bearing inspected prior to plasterboard lining.</span>
+            </figcaption>
+          </figure>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col gap-gutter-md p-gutter-lg bg-light-surface-container-low border border-light-outline-variant rounded-sm">
+            <header class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Typical programme durations</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Guide timescales on site</p>
+            </header>
+            <div class="flex flex-col gap-gutter-sm border-t border-light-outline-variant pt-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Single-storey rear extension</span>
+                <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">12 – 16 weeks</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Dormer or mansard loft</span>
+                <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">10 – 14 weeks</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Combined extension &amp; loft</span>
+                <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">20 – 26 weeks</span>
+              </div>
+            </div>
+            <footer class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+              <a href="/glc/examples/builders/project-brief-form.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-light-primary text-light-on-primary">
+                <span class="font-body text-label-lg" data-design-text-token="label-lg">Discuss a project</span>
+              </a>
+              <a href="tel:02079460456" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm border border-light-primary bg-light-surface text-light-primary">
+                <span class="font-body text-label-lg" data-design-text-token="label-lg">Call now</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Desktop Footer -->
+  <footer class="bg-light-surface-container-low border-t border-light-outline-variant py-section-sm">
+    <div class="max-w-7xl mx-auto px-page-margin-mobile lg:px-page-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+      <div class="lg:col-span-5 flex flex-col gap-gutter-sm">
+        <span class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">GLC Builder</span>
+        <p class="font-body text-body-sm text-light-on-surface-variant max-w-sm" data-design-text-token="body-sm">
+          Rear extensions, loft conversions, and structural alterations across London and the South East.
+        </p>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Example website mockup · glcbuilder.co.uk · Not a real trading business</span>
+      </div>
+      <div class="lg:col-span-3 flex flex-col gap-gutter-xs">
+        <span class="font-body text-label-md text-light-on-surface uppercase mb-gutter-xs" data-design-text-token="label-md">Coverage</span>
+        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Richmond TW9 &amp; South West London</span>
+        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Dulwich SE21 &amp; North London N1</span>
+        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Surrey, Kent &amp; Home Counties</span>
+      </div>
+      <div class="lg:col-span-4 flex flex-col gap-gutter-xs lg:items-end">
+        <span class="font-body text-label-md text-light-on-surface uppercase mb-gutter-xs" data-design-text-token="label-md">Direct contact</span>
+        <a href="tel:02079460456" class="font-mono text-mono-md text-light-on-surface tabular-nums hover:text-light-secondary" data-design-text-token="mono-md">020 7946 0456</a>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">enquiries@glcbuilder.co.uk</span>
+      </div>
+    </div>
+  </footer>
+
+
+
+</body></html>

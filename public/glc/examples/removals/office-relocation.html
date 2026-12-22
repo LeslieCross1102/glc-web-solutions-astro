@@ -1,0 +1,340 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Office Relocation — GLC Removals</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D97707',
+        'success': '#15803D',
+        'warning': '#B45309',
+        'light-primary': '#091426',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E293B',
+        'light-on-primary-container': '#D8E3FB',
+        'light-secondary': '#904D00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FE932C',
+        'light-on-secondary-container': '#2F1500',
+        'light-tertiary': '#1E1200',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#35260C',
+        'light-on-tertiary-container': '#FADFB8',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF9F6',
+        'light-on-background': '#1A1C1A',
+        'light-surface': '#FAF9F6',
+        'light-surface-dim': '#DBDAD7',
+        'light-surface-bright': '#FAF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F3F0',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#E9E8E5',
+        'light-surface-container-highest': '#E3E2DF',
+        'light-on-surface': '#1A1C1A',
+        'light-surface-variant': '#E1E2E9',
+        'light-on-surface-variant': '#45474C',
+        'light-outline': '#75777D',
+        'light-outline-variant': '#C5C6CD',
+        'light-inverse-surface': '#2F312F',
+        'light-inverse-on-surface': '#F2F1EE',
+        'light-inverse-primary': '#BCC7DE',
+        'dark-primary': '#BCC7DE',
+        'dark-on-primary': '#263143',
+        'dark-primary-container': '#1E293B',
+        'dark-on-primary-container': '#D8E3FB',
+        'dark-secondary': '#FFB77D',
+        'dark-on-secondary': '#4D2600',
+        'dark-secondary-container': '#D97707',
+        'dark-on-secondary-container': '#2D2928',
+        'dark-tertiary': '#DDC39D',
+        'dark-on-tertiary': '#3E2E13',
+        'dark-tertiary-container': '#35260C',
+        'dark-on-tertiary-container': '#FADFB8',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121412',
+        'dark-on-background': '#E3E2DF',
+        'dark-surface': '#121412',
+        'dark-surface-dim': '#121412',
+        'dark-surface-bright': '#383938',
+        'dark-surface-container-lowest': '#0D0F0D',
+        'dark-surface-container-low': '#1A1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#292A29',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E3E2DF',
+        'dark-surface-variant': '#45474C',
+        'dark-on-surface-variant': '#C5C6CD',
+        'dark-outline': '#8F9097',
+        'dark-outline-variant': '#45474C',
+        'dark-inverse-surface': '#E3E2DF',
+        'dark-inverse-on-surface': '#2F312F',
+        'dark-inverse-primary': '#545F73',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '40px',
+        'section': '64px',
+        'page-margin': '24px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared Desktop Header -->
+  <header class="sticky top-0 z-40 bg-light-primary text-light-on-primary border-b border-light-primary-container">
+    <div class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+      <a href="/glc/examples/removals/home.html" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary-container rounded-sm">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="4" fill="#FE932C"></rect>
+          <path d="M8 12H22V24H8V12Z" stroke="#091426" stroke-width="2.5"></path>
+          <path d="M22 16H28L30 19V24H22V16Z" stroke="#091426" stroke-width="2.5"></path>
+          <circle cx="13" cy="25" r="2.5" fill="#091426"></circle>
+          <circle cx="26" cy="25" r="2.5" fill="#091426"></circle>
+        </svg>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-primary tracking-tight">GLC Removals</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-primary-container">LONDON &amp; SOUTH EAST</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-lg">
+        <a href="/glc/examples/removals/house-moves.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">House moves</a>
+        <a href="/glc/examples/removals/office-relocation.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-secondary-container">Office relocation</a>
+        <a href="#crate-inventory" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">Packing &amp; storage</a>
+        <a href="#weekend-programme" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">Move-day timeline</a>
+        <a href="/glc/examples/removals/move-quote-form.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">Move quote</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <a href="tel:02079460856" class="hidden md:inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-sm border border-light-on-primary-container bg-light-primary-container text-light-on-primary font-label text-label-lg hover:bg-light-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md text-light-secondary-container" aria-hidden="true">call</span>
+          <span data-design-text-token="label-lg" class="tabular-nums">Call now: 020 7946 0856</span>
+        </a>
+        <a href="/glc/examples/removals/move-quote-form.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md sm:px-gutter-lg py-2.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg hover:bg-accent hover:text-light-on-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Get a move quote</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero -->
+    <section class="bg-light-primary text-light-on-primary border-b border-light-primary-container">
+      <div class="max-w-7xl mx-auto px-page-margin py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary-container">COMMERCIAL LOGISTICS · LONDON &amp; M25</span>
+          <h1 data-design-text-token="display-md" class="font-display text-display-md text-light-on-primary text-balance">Office relocation built for zero Monday downtime</h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-primary-container text-pretty max-w-prose">Out-of-hours and weekend commercial moves for 10 to 150-desk teams across London, Guildford GU1, Woking GU21, and Croydon CR0. Lidded IT crates, sequential floorplans, and commercial storage included.</p>
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a href="/glc/examples/removals/move-quote-form.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg hover:bg-accent hover:text-light-on-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Get a move quote</span>
+            </a>
+            <a href="tel:02079460856" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-sm border border-light-on-primary-container bg-light-primary-container text-light-on-primary font-label text-label-lg hover:bg-light-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-light-secondary-container" aria-hidden="true">call</span>
+              <span data-design-text-token="label-lg" class="tabular-nums">Call now: 020 7946 0856</span>
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-6">
+          <div class="rounded-md overflow-hidden border border-light-outline">
+            <img src="img/647d91f73ed9e9e9.webp" alt="Lidded commercial moving crates stacked on wheeled dollies in a London office corridor" class="w-full aspect-[4/3] object-cover">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Weekend Move Programme -->
+    <section id="weekend-programme" class="py-section bg-light-surface">
+      <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-xs max-w-2xl">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">WEEKEND TIMELINE</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Typical Friday-to-Sunday office move programme</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter-md items-stretch">
+          <article class="p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary">FRI 18:00</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">IT tagging &amp; crate sealing</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Monitors, docks, and cables bagged per desk number and sealed in anti-static sleeves.</p>
+          </article>
+          <article class="p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary">SAT 08:00</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Lift-protected loading</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Masonite floor sheets and padded lift curtains installed before rolling crate dollies.</p>
+          </article>
+          <article class="p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary">SAT 14:30</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Desk &amp; zone placement</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Workstations reassembled and crates placed on colour-coded floor zones.</p>
+          </article>
+          <article class="p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary">SUN 12:00</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Sign-off &amp; crate sweep</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Facilities manager walk-through; empty crates collected 5 working days later.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Commercial Crate Inventory -->
+    <section id="crate-inventory" class="py-section bg-light-surface-container-low border-y border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">COMMERCIAL EQUIPMENT</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Crate &amp; IT inventory for a 30-desk office</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Guide specification and sterling pricing for a standard 30-workstation relocation within London or Surrey.</p>
+          <div class="p-gutter-lg rounded-md bg-light-primary text-light-on-primary flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary-container">Guide commercial package</span>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-secondary-container tabular-nums">£1,450 – £1,950</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">Includes crate hire, 4 removers, 2 Luton vans, and weekend access.</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+          <div class="bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md flex items-center justify-between">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md">OFFICE MANIFEST · 30 WORKSTATIONS</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary-container tabular-nums">82 crates</span>
+          </div>
+          <div class="divide-y divide-light-outline-variant">
+            <div class="px-gutter-lg py-gutter-md flex items-center justify-between">
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Lidded LC3 security crates</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Stackable 65L crates with tamper-evident zip ties</span>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">60 crates</span>
+            </div>
+            <div class="px-gutter-lg py-gutter-md flex items-center justify-between">
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Monitor &amp; IT roll-cages</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Foam-lined IT trolleys for dual screens and workstations</span>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">12 cages</span>
+            </div>
+            <div class="px-gutter-lg py-gutter-md flex items-center justify-between">
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Metre-long archive crates</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Sequential lever-arch filing and legal binder transfer</span>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">10 crates</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Desktop Footer -->
+  <footer class="bg-light-primary text-light-on-primary border-t border-light-primary-container">
+    <div class="max-w-7xl mx-auto px-page-margin py-section-sm grid grid-cols-1 md:grid-cols-4 gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-sm">
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-primary">GLC Removals</span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">House moves, office relocation, packing service, storage, man and van, and piano moves across London and the South East.</p>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary-container">glcremovals.co.uk</span>
+      </div>
+      <div class="flex flex-col gap-gutter-sm">
+        <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-primary">Services</h3>
+        <a href="/glc/examples/removals/house-moves.html" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary">House move</a>
+        <a href="/glc/examples/removals/office-relocation.html" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary">Office relocation</a>
+        <a href="/glc/examples/removals/move-quote-form.html" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container hover:text-light-on-primary">Man and van &amp; piano move</a>
+      </div>
+      <div class="flex flex-col gap-gutter-sm">
+        <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-primary">South East Dispatch</h3>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">Woking GU21 · Guildford GU1</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">Kingston KT1 · Clapham SW4</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">Sevenoaks TN13 · Croydon CR0</span>
+      </div>
+      <div class="flex flex-col gap-gutter-sm">
+        <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-primary">Booking Desk</h3>
+        <a href="tel:02079460856" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary-container tabular-nums">020 7946 0856</a>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">Mon–Sat, 07:30–19:00</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">quotes@glcremovals.co.uk</span>
+      </div>
+    </div>
+    <div class="border-t border-light-primary-container">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">Example website mockup for GLC Removals (glcremovals.co.uk) — not a real trading business.</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-primary-container">GBP (£) · UK DISPATCH</span>
+      </div>
+    </div>
+  </footer>
+
+
+
+</body></html>

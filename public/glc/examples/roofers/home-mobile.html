@@ -1,0 +1,287 @@
+<!DOCTYPE html><html lang="en-GB"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GLC Roofer — Mobile Homepage</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'moss-green': '#2D4739',
+        'warm-clay': '#B85A3A',
+        'pale-stone': '#F6F0E7',
+        'success': '#1F5E3B',
+        'on-success': '#FFFFFF',
+        'warning': '#8C510A',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#173124',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D4739',
+        'light-on-primary-container': '#98B5A3',
+        'light-secondary': '#9B4426',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FE906C',
+        'light-on-secondary-container': '#75280C',
+        'light-tertiary': '#412424',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#5A3939',
+        'light-on-tertiary-container': '#D0A3A3',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F0',
+        'light-on-background': '#1E1B16',
+        'light-surface': '#FFF8F0',
+        'light-surface-dim': '#DFD9D0',
+        'light-surface-bright': '#FFF8F0',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F9F3EA',
+        'light-surface-container': '#F4EDE4',
+        'light-surface-container-high': '#EEE7DE',
+        'light-surface-container-highest': '#E8E2D9',
+        'light-on-surface': '#1E1B16',
+        'light-surface-variant': '#DEE4DE',
+        'light-on-surface-variant': '#424844',
+        'light-outline': '#727973',
+        'light-outline-variant': '#C2C8C2',
+        'light-inverse-surface': '#33302A',
+        'light-inverse-on-surface': '#F6F0E7',
+        'light-inverse-primary': '#B0CDBB',
+        'dark-primary': '#B0CDBB',
+        'dark-on-primary': '#1C3528',
+        'dark-primary-container': '#2D4739',
+        'dark-on-primary-container': '#98B5A3',
+        'dark-secondary': '#FFB59D',
+        'dark-on-secondary': '#5D1800',
+        'dark-secondary-container': '#7C2D11',
+        'dark-on-secondary-container': '#FF9B7A',
+        'dark-tertiary': '#EABBBA',
+        'dark-on-tertiary': '#462828',
+        'dark-tertiary-container': '#5A3939',
+        'dark-on-tertiary-container': '#D0A3A3',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#15130E',
+        'dark-on-background': '#E8E2D9',
+        'dark-surface': '#15130E',
+        'dark-surface-dim': '#15130E',
+        'dark-surface-bright': '#3C3933',
+        'dark-surface-container-lowest': '#100E09',
+        'dark-surface-container-low': '#1E1B16',
+        'dark-surface-container': '#221F1A',
+        'dark-surface-container-high': '#2C2A24',
+        'dark-surface-container-highest': '#37342F',
+        'dark-on-surface': '#E8E2D9',
+        'dark-surface-variant': '#424844',
+        'dark-on-surface-variant': '#C2C8C2',
+        'dark-outline': '#8C928D',
+        'dark-outline-variant': '#424844',
+        'dark-inverse-surface': '#E8E2D9',
+        'dark-inverse-on-surface': '#33302A',
+        'dark-inverse-primary': '#496455',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-sm': '40px',
+        'page-margin': '24px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"PT Serif"', 'sans-serif'],
+        'headline': ['"PT Serif"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Mobile Header -->
+  <header class="bg-light-surface border-b border-light-outline-variant sticky top-0 z-30">
+    <div class="px-page-margin-mobile py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <a href="/glc/examples/roofers/home-mobile.html" class="flex items-center gap-gutter-sm text-light-primary">
+        <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M3 16L16 5L29 16" stroke="#173124" stroke-width="2.5" stroke-linecap="square"></path>
+          <path d="M7 13V26H25V13" stroke="#9B4426" stroke-width="2"></path>
+        </svg>
+        <span class="font-headline text-headline-sm text-light-primary" data-design-text-token="headline-sm">GLC Roofer</span>
+      </a>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="tel:02079460123" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs bg-light-secondary text-light-on-secondary px-gutter-md py-gutter-sm rounded font-label text-label-sm">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">call</span>
+          <span data-design-text-token="label-sm">Call now</span>
+        </a>
+        <button type="button" aria-label="Open navigation menu" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).classList.toggle(&#39;hidden&#39;)" class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container border border-light-outline-variant text-light-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav-drawer" aria-label="Mobile navigation" class="hidden border-t border-light-outline-variant bg-light-surface-container-low px-page-margin-mobile py-gutter-md flex flex-col gap-gutter-sm">
+      <a href="/glc/examples/roofers/home-mobile.html" class="font-label text-label-lg text-light-primary py-gutter-xs">Overview</a>
+      <a href="/glc/examples/roofers/emergency-leak-storm-call-out.html" class="font-label text-label-lg text-light-on-surface-variant py-gutter-xs">Emergency Call-Out</a>
+      <a href="/glc/examples/roofers/roof-materials-instant-quote.html" class="font-label text-label-lg text-light-on-surface-variant py-gutter-xs">Materials &amp; Quote (£/m²)</a>
+      <a href="/glc/examples/roofers/re-roof-survey-request.html" class="font-label text-label-lg text-light-on-surface-variant py-gutter-xs">Request a Survey</a>
+    </nav>
+  </header>
+
+  <main class="flex-1 flex flex-col gap-gutter-xl pb-gutter-xl">
+    <!-- Mobile Hero -->
+    <section class="px-page-margin-mobile pt-gutter-lg flex flex-col gap-gutter-md">
+      <div class="inline-flex items-center gap-gutter-xs self-start bg-light-surface-container px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant">
+        <span class="material-symbols-outlined text-body-sm text-light-secondary" aria-hidden="true">location_on</span>
+        <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">London &amp; the South East</span>
+      </div>
+
+      <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface text-balance">Architectural roofing craft for brick &amp; stone homes</h1>
+
+      <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+        Rosemary clay plain tiles, Welsh natural slate, flat roofs, and chimney leadwork across Guildford GU1, Richmond TW9, and Greater London.
+      </p>
+
+      <div class="rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
+        <img src="img/c32a82e56ff13bf4.webp" alt="English brick and stone house with Rosemary clay plain tile roof" class="w-full aspect-video object-cover">
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <a href="/glc/examples/roofers/re-roof-survey-request.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md rounded font-label text-label-lg">
+          <span data-design-text-token="label-lg">Request a survey</span>
+        </a>
+        <a href="tel:02079460123" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-light-secondary text-light-on-secondary px-gutter-lg py-gutter-md rounded font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+          <span data-design-text-token="label-lg">Call now · 020 7946 0123</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Mobile Quick Links / Services -->
+    <section class="px-page-margin-mobile flex flex-col gap-gutter-md">
+      <h2 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">Roofing systems (£/m²)</h2>
+
+      <div class="flex flex-col gap-gutter-md">
+        <article class="flex gap-gutter-md items-center bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md">
+          <img src="img/3a1f891fd1590735.webp" alt="Rosemary clay plain tiles" class="w-20 h-20 object-cover rounded-sm shrink-0 border border-light-outline-variant">
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Rosemary clay plain tiles</h3>
+            <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">From £135 / m²</span>
+          </div>
+        </article>
+
+        <article class="flex gap-gutter-md items-center bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md">
+          <img src="img/84b26c861f3ae513.webp" alt="Welsh natural slate" class="w-20 h-20 object-cover rounded-sm shrink-0 border border-light-outline-variant">
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Welsh natural slate</h3>
+            <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">From £165 / m²</span>
+          </div>
+        </article>
+
+        <article class="flex gap-gutter-md items-center bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md">
+          <img src="img/6e634a3281bb434d.webp" alt="Chimney and lead flashing" class="w-20 h-20 object-cover rounded-sm shrink-0 border border-light-outline-variant">
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Chimneys &amp; lead flashing</h3>
+            <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">Code 4 &amp; Code 5 lead</span>
+          </div>
+        </article>
+
+        <article class="flex gap-gutter-md items-center bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md">
+          <img src="img/11007d6b975bfafe.webp" alt="Flat roofs and concrete tiles" class="w-20 h-20 object-cover rounded-sm shrink-0 border border-light-outline-variant">
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Flat roofs &amp; concrete tiles</h3>
+            <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">From £98 / m²</span>
+          </div>
+        </article>
+      </div>
+
+      <a href="/glc/examples/roofers/roof-materials-instant-quote.html" class="w-full inline-flex items-center justify-center gap-gutter-xs bg-light-surface-container-lowest border border-light-outline-variant text-light-primary px-gutter-md py-gutter-md rounded font-label text-label-md">
+        <span data-design-text-token="label-md">Calculate instant m² quote</span>
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+      </a>
+    </section>
+
+    <!-- Mobile Emergency Call-Out Strip -->
+    <section class="px-page-margin-mobile">
+      <div class="bg-light-primary text-light-on-primary rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-lg-mobile text-light-on-primary" data-design-text-token="headline-lg-mobile">Emergency leak &amp; storm call-out</h2>
+        <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Make-safe weatherproofing for active leaks and slipped tiles across London and the South East.</p>
+        <a href="tel:02079460123" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-light-secondary text-light-on-secondary px-gutter-md py-gutter-md rounded font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+          <span data-design-text-token="label-lg">Call now · 020 7946 0123</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-light-surface-container border-t border-light-outline-variant px-page-margin-mobile py-gutter-lg flex flex-col gap-gutter-sm">
+    <div class="flex items-center justify-between">
+      <span class="font-headline text-headline-sm text-light-primary" data-design-text-token="headline-sm">GLC Roofer</span>
+      <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">020 7946 0123</span>
+    </div>
+    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Example website mockup — not a real trading business · glcroofer.co.uk</p>
+  </footer>
+
+
+
+</body></html>

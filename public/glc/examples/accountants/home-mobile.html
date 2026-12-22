@@ -1,0 +1,282 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GLC Accountant — Mobile Homepage</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold-rule': '#B59449',
+        'gold-tint': '#F7F0DC',
+        'success': '#1E5631',
+        'on-success': '#FFFFFF',
+        'warning': '#8A5A00',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#142640',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1F314B',
+        'light-on-primary-container': '#ECF1FF',
+        'light-secondary': '#775A0F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEFD4',
+        'light-on-secondary-container': '#402D00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF8F1',
+        'light-on-background': '#142640',
+        'light-surface': '#FBF8F1',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4EFE4',
+        'light-surface-container': '#EDE7D9',
+        'light-surface-container-high': '#E4DEC9',
+        'light-on-surface': '#142640',
+        'light-on-surface-variant': '#44474D',
+        'light-outline': '#75777E',
+        'light-outline-variant': '#D5CCB8',
+        'dark-primary': '#B6C7E9',
+        'dark-on-primary': '#081C35',
+        'dark-primary-container': '#1F314B',
+        'dark-on-primary-container': '#D5E3FF',
+        'dark-secondary': '#E9C16F',
+        'dark-on-secondary': '#402D00',
+        'dark-secondary-container': '#5C4300',
+        'dark-on-secondary-container': '#FFEFD4',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0D1522',
+        'dark-on-background': '#F4EFE4',
+        'dark-surface': '#0D1522',
+        'dark-surface-container-lowest': '#08101B',
+        'dark-surface-container-low': '#142033',
+        'dark-surface-container': '#1A2940',
+        'dark-surface-container-high': '#23344F',
+        'dark-on-surface': '#F4EFE4',
+        'dark-on-surface-variant': '#C5C6CE',
+        'dark-outline': '#8E9098',
+        'dark-outline-variant': '#364763',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Libre Baskerville"', 'sans-serif'],
+        'headline': ['"Libre Baskerville"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Practice Strip -->
+    <div class="bg-light-primary text-light-on-primary border-b border-gold-rule px-gutter-md py-2 flex items-center justify-between gap-gutter-sm">
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">London EC2 &amp; South East</span>
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">020 7946 2078</span>
+    </div>
+
+    <!-- Mobile Header -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-20 px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+      <a href="/glc/examples/accountants/home-mobile.html" class="flex items-center gap-2.5" aria-label="GLC Accountant home">
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1" y="1" width="34" height="34" rx="3" fill="#142640" stroke="#B59449" stroke-width="1.5"></rect>
+          <line x1="7" y1="10" x2="29" y2="10" stroke="#B59449" stroke-width="1"></line>
+          <text x="18" y="23" text-anchor="middle" fill="#FBF8F1" font-family="Georgia, serif" font-size="11" font-weight="700" letter-spacing="0.5">GLC</text>
+          <line x1="7" y1="27" x2="29" y2="27" stroke="#B59449" stroke-width="1"></line>
+        </svg>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface leading-none">GLC Accountant</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-0.5">glcaccountant.co.uk</span>
+        </div>
+      </a>
+
+      <!-- COMPONENT: button-icon -->
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" onclick="document.getElementById(&#39;mobile-nav&#39;).toggleAttribute(&#39;hidden&#39;)" class="inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+      </button>
+    </header>
+
+    <!-- Collapsible Mobile Nav -->
+    <nav id="mobile-nav" hidden aria-label="Mobile navigation" class="bg-light-surface-container-low border-b border-gold-rule px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
+      <a href="/glc/examples/accountants/home-mobile.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary py-1.5 border-l-2 border-gold-rule pl-gutter-sm">Overview</a>
+      <a href="/glc/examples/accountants/accounts-and-tax.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant py-1.5 pl-gutter-sm">Accounts &amp; tax</a>
+      <a href="/glc/examples/accountants/bookkeeping.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant py-1.5 pl-gutter-sm">Bookkeeping</a>
+      <a href="/glc/examples/accountants/enquiry-form.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant py-1.5 pl-gutter-sm">Enquiry form</a>
+    </nav>
+
+    <main class="flex-1 px-gutter-md py-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- Mobile Hero -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="border-b border-gold-rule pb-1.5 w-fit">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary uppercase">London &amp; South East</span>
+        </div>
+        <h1 data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-light-on-surface text-balance">
+          Clear UK accounts, tax returns, and bookkeeping.
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          Fixed-fee compliance and plain-spoken guidance for limited companies and sole traders across London EC2 and the South East.
+        </p>
+        <div class="flex flex-col gap-gutter-sm pt-1">
+          <!-- COMPONENT: button-primary -->
+          <a href="/glc/examples/accountants/enquiry-form.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Book a consultation</span>
+          </a>
+          <!-- COMPONENT: button-with-icon -->
+          <a href="tel:02079462078" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-surface-container-lowest text-light-primary border border-light-primary font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+            <span data-design-text-token="label-lg">Call now: 020 7946 2078</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Mobile Fee Ledger -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="border-b border-gold-rule pb-gutter-xs">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Guide fee ledger</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-1">
+            Written proposals agreed upfront in pounds sterling (£).
+          </p>
+        </div>
+
+        <!-- COMPONENT: card-outlined -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden">
+          <div class="h-1 bg-gold-rule w-full"></div>
+          <dl class="divide-y divide-light-outline-variant">
+            <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <div>
+                <dt data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Self assessment</dt>
+                <dd data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">SA100 return &amp; HMRC filing</dd>
+              </div>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums shrink-0">From £295</span>
+            </div>
+            <div class="p-gutter-md bg-light-surface-container-low/50 flex items-center justify-between gap-gutter-sm">
+              <div>
+                <dt data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Limited company accounts</dt>
+                <dd data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Statutory accounts &amp; CT600</dd>
+              </div>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums shrink-0">From £850</span>
+            </div>
+            <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <div>
+                <dt data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">VAT return</dt>
+                <dd data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Quarterly Making Tax Digital</dd>
+              </div>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums shrink-0">From £140/qtr</span>
+            </div>
+            <div class="p-gutter-md bg-light-surface-container-low/50 flex items-center justify-between gap-gutter-sm">
+              <div>
+                <dt data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Bookkeeping &amp; payroll</dt>
+                <dd data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Reconciliation &amp; PAYE RTI</dd>
+              </div>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums shrink-0">From £125/mo</span>
+            </div>
+          </dl>
+        </article>
+      </section>
+
+      <!-- Mobile Document Checklist -->
+      <section class="flex flex-col gap-gutter-md">
+        <!-- COMPONENT: card-outlined -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="pb-gutter-xs border-b border-gold-rule flex items-baseline justify-between">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Document checklist</h2>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">START</span>
+          </header>
+          <ul class="divide-y divide-light-outline-variant">
+            <li class="py-2 flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">check_box</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Photo ID &amp; proof of UK address</span>
+            </li>
+            <li class="py-2 flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">check_box</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">UTR, Company Number &amp; VAT number</span>
+            </li>
+            <li class="py-2 flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">check_box</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Prior year accounts or tax return</span>
+            </li>
+            <li class="py-2 flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">check_box</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">12 months of business bank statements</span>
+            </li>
+          </ul>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Mobile Footer -->
+    <footer class="bg-light-primary text-light-on-primary border-t-2 border-gold-rule px-gutter-md py-gutter-lg flex flex-col gap-gutter-sm">
+      <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-primary">GLC Accountant</span>
+      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">18 Bishopsgate, London EC2N 4BQ</span>
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-primary tabular-nums">020 7946 2078 · enquiries@glcaccountant.co.uk</span>
+      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container pt-gutter-xs border-t border-light-primary-container">
+        Example website mockup — not a real trading business.
+      </span>
+    </footer>
+
+  </div>
+
+
+</body></html>

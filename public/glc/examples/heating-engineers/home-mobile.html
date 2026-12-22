@@ -1,0 +1,282 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GLC Heating Engineer — Mobile Homepage</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#2E6F40',
+        'warning': '#A25B00',
+        'light-primary': '#93340B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B34B22',
+        'light-on-primary-container': '#FFE8E2',
+        'light-secondary': '#86503D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FDB69D',
+        'light-on-secondary-container': '#784532',
+        'light-tertiary': '#00597C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00739E',
+        'light-on-tertiary-container': '#DCF0FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FDF9F3',
+        'light-on-background': '#1C1C18',
+        'light-surface': '#FDF9F3',
+        'light-surface-dim': '#DDDAD4',
+        'light-surface-bright': '#FDF9F3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3ED',
+        'light-surface-container': '#F1EDE7',
+        'light-surface-container-high': '#EBE8E2',
+        'light-surface-container-highest': '#E6E2DC',
+        'light-on-surface': '#1C1C18',
+        'light-surface-variant': '#FBDCD2',
+        'light-on-surface-variant': '#57423B',
+        'light-outline': '#8A726A',
+        'light-outline-variant': '#DEC0B7',
+        'light-inverse-surface': '#31302D',
+        'light-inverse-on-surface': '#F4F0EA',
+        'light-inverse-primary': '#FFB59B',
+        'dark-primary': '#FFB59B',
+        'dark-on-primary': '#5C1A00',
+        'dark-primary-container': '#B34B22',
+        'dark-on-primary-container': '#FFE8E2',
+        'dark-secondary': '#FDB69D',
+        'dark-on-secondary': '#4F2414',
+        'dark-secondary-container': '#6D3C2A',
+        'dark-on-secondary-container': '#EDA890',
+        'dark-tertiary': '#7FD0FF',
+        'dark-on-tertiary': '#00344A',
+        'dark-tertiary-container': '#00739E',
+        'dark-on-tertiary-container': '#DCF0FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141310',
+        'dark-on-background': '#E6E2DC',
+        'dark-surface': '#141310',
+        'dark-surface-dim': '#141310',
+        'dark-surface-bright': '#3A3935',
+        'dark-surface-container-lowest': '#0F0E0B',
+        'dark-surface-container-low': '#1C1C18',
+        'dark-surface-container': '#20201C',
+        'dark-surface-container-high': '#2B2A26',
+        'dark-surface-container-highest': '#363531',
+        'dark-on-surface': '#E6E2DC',
+        'dark-surface-variant': '#57423B',
+        'dark-on-surface-variant': '#DEC0B7',
+        'dark-outline': '#A58B82',
+        'dark-outline-variant': '#57423B',
+        'dark-inverse-surface': '#E6E2DC',
+        'dark-inverse-on-surface': '#31302D',
+        'dark-inverse-primary': '#A23F16',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Strip -->
+    <div class="bg-light-inverse-surface text-light-inverse-on-surface px-4 py-2 flex items-center justify-between gap-gutter-sm">
+      <span class="font-body text-label-sm" data-design-text-token="label-sm">London &amp; South East · BR1</span>
+      <a href="tel:02079460967" class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">020 7946 0967</a>
+    </div>
+
+    <!-- Mobile Header -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant px-4 py-3 flex items-center justify-between gap-gutter-sm">
+      <a href="/glc/examples/heating-engineers/home-mobile.html" class="flex items-center gap-gutter-sm">
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="shrink-0">
+          <rect width="36" height="36" rx="8" fill="#93340B"></rect>
+          <path d="M11 26V14C11 11.7909 12.7909 10 15 10H21C23.2091 10 25 11.7909 25 14V26" stroke="#FDF9F3" stroke-width="2.2" stroke-linecap="round"></path>
+          <path d="M18 22C19.933 22 21.5 20.433 21.5 18.5C21.5 16.5 18 13.5 18 13.5C18 13.5 14.5 16.5 14.5 18.5C14.5 20.433 16.067 22 18 22Z" fill="#FFB59B"></path>
+        </svg>
+        <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">GLC Heating Engineer</span>
+      </a>
+
+      <!-- COMPONENT: button-icon -->
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).classList.toggle(&#39;hidden&#39;)" class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+      </button>
+    </header>
+
+    <!-- Collapsible Mobile Nav -->
+    <nav id="mobile-nav-drawer" aria-label="Mobile Navigation" class="hidden bg-light-surface-container-low border-b border-light-outline-variant px-4 py-3 flex flex-col gap-gutter-sm">
+      <a href="/glc/examples/heating-engineers/home-mobile.html" class="font-body text-label-lg text-light-primary py-1" data-design-text-token="label-lg">Home</a>
+      <a href="/glc/examples/heating-engineers/boiler-service-repair.html" class="font-body text-label-lg text-light-on-surface py-1" data-design-text-token="label-lg">Boiler Service &amp; Repair</a>
+      <a href="/glc/examples/heating-engineers/heating-installation.html" class="font-body text-label-lg text-light-on-surface py-1" data-design-text-token="label-lg">Heating Installation</a>
+      <a href="/glc/examples/heating-engineers/book-a-service.html" class="font-body text-label-lg text-light-on-surface py-1" data-design-text-token="label-lg">Book a Service</a>
+    </nav>
+
+    <main class="flex-1">
+      <!-- Mobile Hero -->
+      <section class="px-4 py-6 flex flex-col gap-gutter-md border-b border-light-outline-variant">
+        <span class="inline-flex items-center gap-gutter-xs self-start bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant px-3 py-1 rounded-full font-mono text-mono-sm" data-design-text-token="mono-sm">
+          Bromley BR1 · London &amp; South East
+        </span>
+        <h1 class="font-headline text-display-lg-mobile text-light-on-surface text-balance" data-design-text-token="display-lg-mobile">
+          Boiler servicing, repairs &amp; central heating craft
+        </h1>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Fixed-price combi and system boiler servicing, fault diagnostics, power flushes, and radiator installations across London and the South East.
+        </p>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <!-- COMPONENT: button-primary -->
+          <a href="/glc/examples/heating-engineers/book-a-service.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center bg-light-primary text-light-on-primary px-4 py-3 rounded font-body text-label-lg text-center">
+            <span data-design-text-token="label-lg">Book a service</span>
+          </a>
+          <!-- COMPONENT: button-secondary -->
+          <a href="tel:02079460967" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs bg-light-surface-container-lowest text-light-on-surface border border-light-outline px-4 py-3 rounded font-body text-label-lg text-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+            <span data-design-text-token="label-lg">Call now</span>
+          </a>
+        </div>
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-3">
+          <img src="img/7e9a930e582ba576.webp" alt="Wall-mounted combi boiler with copper pipework" class="w-full h-48 object-cover rounded">
+        </div>
+      </section>
+
+      <!-- Service Cards -->
+      <section class="bg-light-surface-container-low px-4 py-6 flex flex-col gap-gutter-md border-b border-light-outline-variant">
+        <h2 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">Heating &amp; boiler services</h2>
+
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-gutter-sm">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Annual Boiler Service</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Combi &amp; system boilers</p>
+            </div>
+            <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">£95</span>
+          </header>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Combustion analysis, flue check, expansion vessel recharge, and magnetic filter clean.</p>
+          <footer class="pt-2 border-t border-light-outline-variant flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">60 min visit</span>
+            <a href="/glc/examples/heating-engineers/book-a-service.html" class="bg-light-primary text-light-on-primary px-3 py-1.5 rounded font-body text-label-lg" data-design-text-token="label-lg">Book a service</a>
+          </footer>
+        </article>
+
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-gutter-sm">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Landlord Gas Safety (CP12)</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Up to two appliances</p>
+            </div>
+            <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">£85</span>
+          </header>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Annual statutory inspection and same-day digital certificate for London landlords.</p>
+          <footer class="pt-2 border-t border-light-outline-variant flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Same-day PDF</span>
+            <a href="/glc/examples/heating-engineers/book-a-service.html" class="bg-light-primary text-light-on-primary px-3 py-1.5 rounded font-body text-label-lg" data-design-text-token="label-lg">Book a service</a>
+          </footer>
+        </article>
+
+        <!-- COMPONENT: card-interactive -->
+        <a href="/glc/examples/heating-engineers/heating-installation.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Power Flush &amp; New Boilers</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Combi &amp; system boiler installations from £2,150</p>
+          </div>
+          <span class="material-symbols-outlined text-light-primary shrink-0" aria-hidden="true">arrow_forward</span>
+        </a>
+      </section>
+
+      <!-- Mobile Boiler Diagram -->
+      <section class="px-4 py-6 flex flex-col gap-gutter-md border-b border-light-outline-variant">
+        <h2 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">System &amp; Combi Boiler Diagram</h2>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3">
+          <img src="img/a1e65ce3f306db38.webp" alt="Cutaway diagram of a domestic combi boiler and radiator heating loop" class="w-full h-48 object-contain rounded">
+        </div>
+        <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Every service checks primary heat exchanger combustion, magnetic filter cleanliness, expansion vessel pressure, and radiator balancing.</p>
+      </section>
+    </main>
+
+    <!-- Mobile Footer -->
+    <footer class="bg-light-inverse-surface text-light-inverse-on-surface px-4 py-6 flex flex-col gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-headline text-headline-md" data-design-text-token="headline-md">GLC Heating Engineer</span>
+        <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">020 7946 0967 · glcheatingengineer.co.uk</span>
+        <span class="font-body text-body-sm text-light-inverse-on-surface/80" data-design-text-token="body-sm">Bromley BR1 · Greenwich SE10 · Croydon CR0</span>
+      </div>
+      <span class="font-body text-label-sm text-light-inverse-on-surface/70 pt-3 border-t border-light-outline" data-design-text-token="label-sm">
+        Example website mockup — not a real trading business. Prices in GBP (£).
+      </span>
+    </footer>
+
+  </div>
+
+
+</body></html>

@@ -1,0 +1,448 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GLC Tree Surgeon — Tree Surgery &amp; Site Surveys Across London &amp; the South East</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#1E462B',
+        'bark-brown': '#5C4033',
+        'stone-paper': '#F6ECE6',
+        'light-primary': '#042F17',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E462B',
+        'light-on-primary-container': '#88B491',
+        'light-secondary': '#765749',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FED4C2',
+        'light-on-secondary-container': '#795A4C',
+        'light-tertiary': '#0F2E10',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#264524',
+        'light-on-tertiary-container': '#8FB388',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F5',
+        'light-on-background': '#1F1B17',
+        'light-surface': '#FFF8F5',
+        'light-surface-dim': '#E2D8D2',
+        'light-surface-bright': '#FFF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FCF2EB',
+        'light-surface-container': '#F6ECE6',
+        'light-surface-container-high': '#F0E6E0',
+        'light-surface-container-highest': '#EAE1DA',
+        'light-on-surface': '#1F1B17',
+        'light-surface-variant': '#DDE5DB',
+        'light-on-surface-variant': '#414942',
+        'light-outline': '#727971',
+        'light-outline-variant': '#C1C8BF',
+        'light-inverse-surface': '#342F2B',
+        'light-inverse-on-surface': '#F9EFE8',
+        'light-inverse-primary': '#A5D1AD',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#A5D1AD',
+        'dark-on-primary': '#0E381E',
+        'dark-primary-container': '#1E462B',
+        'dark-on-primary-container': '#88B491',
+        'dark-secondary': '#E6BEAD',
+        'dark-on-secondary': '#432A1F',
+        'dark-secondary-container': '#5C4033',
+        'dark-on-secondary-container': '#D4AD9C',
+        'dark-tertiary': '#ABD0A4',
+        'dark-on-tertiary': '#183717',
+        'dark-tertiary-container': '#264524',
+        'dark-on-tertiary-container': '#8FB388',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#17130F',
+        'dark-on-background': '#EAE1DA',
+        'dark-surface': '#17130F',
+        'dark-surface-dim': '#17130F',
+        'dark-surface-bright': '#3E3834',
+        'dark-surface-container-lowest': '#110D0A',
+        'dark-surface-container-low': '#1F1B17',
+        'dark-surface-container': '#231F1B',
+        'dark-surface-container-high': '#2E2925',
+        'dark-surface-container-highest': '#393430',
+        'dark-on-surface': '#EAE1DA',
+        'dark-surface-variant': '#414942',
+        'dark-on-surface-variant': '#C1C8BF',
+        'dark-outline': '#8B938A',
+        'dark-outline-variant': '#414942',
+        'dark-inverse-surface': '#EAE1DA',
+        'dark-inverse-on-surface': '#342F2B',
+        'dark-inverse-primary': '#3F6749',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Castoro"', 'sans-serif'],
+        'headline': ['"Castoro"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Castoro&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Survey Utility Bar -->
+    <div class="bg-light-primary text-light-on-primary border-b border-light-primary-container">
+      <div class="max-w-6xl mx-auto px-gutter-xl py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-lg">
+          <span class="font-mono text-mono-sm text-light-on-primary-container" data-design-text-token="mono-sm">COVERAGE: LONDON &amp; SOUTH EAST</span>
+          <span class="font-mono text-mono-sm text-light-on-primary" data-design-text-token="mono-sm">SEVENOAKS TN13 · BROMLEY BR1 · RICHMOND TW9</span>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <span class="font-mono text-mono-sm text-light-on-primary-container" data-design-text-token="mono-sm">glctreesurgeon.co.uk · Example website mockup</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shared Header -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-30">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <a href="/glc/examples/tree-surgeons/home.html" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-sm">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="shrink-0">
+            <rect width="36" height="36" rx="4" fill="#042F17"></rect>
+            <path d="M18 6L26 18H21L27 26H9L15 18H10L18 6Z" fill="#88B491"></path>
+            <rect x="16" y="26" width="4" height="5" fill="#FED4C2"></rect>
+          </svg>
+          <span class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">GLC Tree Surgeon</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex flex-wrap items-center gap-gutter-md md:gap-gutter-lg">
+          <a href="/glc/examples/tree-surgeons/home.html" aria-current="page" class="font-body text-label-lg text-light-primary border-b-2 border-light-primary pb-gutter-xs" data-design-text-token="label-lg">Overview</a>
+          <a href="/glc/examples/tree-surgeons/home.html" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Tree surgery</a>
+          <a href="/glc/examples/tree-surgeons/stump-grinding.html" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Stump grinding</a>
+          <a href="/glc/examples/tree-surgeons/site-survey-form.html" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Site survey</a>
+        </nav>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <!-- COMPONENT: button-secondary -->
+          <a href="tel:02079461290" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm border border-light-primary bg-light-surface-container-lowest text-light-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container tabular-nums">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+            <span data-design-text-token="label-lg">Call now</span>
+          </a>
+
+          <!-- COMPONENT: button-primary -->
+          <a href="/glc/examples/tree-surgeons/site-survey-form.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+            <span data-design-text-token="label-lg">Book a site survey</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Woodland Survey Hero -->
+      <section class="bg-light-surface-container-low border-b border-light-outline-variant py-section">
+        <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-start">
+          <div class="md:col-span-7 flex flex-col gap-gutter-lg">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-variant text-light-on-surface-variant font-mono text-mono-sm" data-design-text-token="mono-sm">SURVEY LOG // LONDON &amp; SOUTH EAST</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm" data-design-text-token="mono-sm">SEVENOAKS TN13</span>
+            </div>
+
+            <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+              Measured tree surgery &amp; site surveys across London and the South East
+            </h1>
+
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+              Every job begins with a ground-level site survey, Tree Preservation Order (TPO) check, and a clear written specification in pounds sterling before any climbing or felling takes place.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <!-- COMPONENT: button-primary -->
+              <a href="/glc/examples/tree-surgeons/site-survey-form.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-sm bg-light-primary text-light-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+                <span data-design-text-token="label-lg">Book a site survey</span>
+              </a>
+
+              <!-- COMPONENT: button-with-icon -->
+              <a href="tel:02079461290" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-md rounded-sm bg-light-secondary text-light-on-secondary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-bark-brown tabular-nums">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+                <span data-design-text-token="label-lg">Call now: 020 7946 1290</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Hero Photo + Tree Survey Field Note -->
+          <div class="md:col-span-5 flex flex-col gap-gutter-md">
+            <div class="rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
+              <img src="img/8c918413ffe29369.webp" alt="Arborist inspecting the canopy of a mature English oak during a woodland site survey in Kent" class="w-full h-64 object-cover">
+            </div>
+
+            <!-- COMPONENT: card-elevated -->
+            <aside data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-sm p-gutter-lg rounded bg-light-surface-container-low border border-light-outline-variant">
+              <header class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+                <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">FIELD NOTE // SPECIMEN T1</span>
+                <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">BS 3998</span>
+              </header>
+              <dl class="grid grid-cols-2 gap-gutter-sm">
+                <div>
+                  <dt class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Typical survey fee</dt>
+                  <dd class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">£0 (written quote)</dd>
+                </div>
+                <div>
+                  <dt class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Storm response</dt>
+                  <dd class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">020 7946 1290</dd>
+                </div>
+              </dl>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Core Arboricultural Services (Site Survey Index) -->
+      <section class="py-section bg-light-surface">
+        <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-lg border-b border-light-outline-variant pb-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">SECTION 01 // SERVICES &amp; GUIDE PRICING</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Core tree surgery &amp; site clearance</h2>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-md text-pretty" data-design-text-token="body-md">
+              All guide figures include green-waste chipping, timber stacking or removal, and public liability cover.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded bg-light-surface-container-low border border-light-outline-variant">
+              <div class="flex flex-col gap-gutter-md">
+                <img src="img/b2a4969a66c3bd62.webp" alt="Arborist carrying out a selective crown reduction on a mature oak" class="w-full h-44 object-cover rounded-sm">
+                <header class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+                  <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Crown reduction</h3>
+                  <span class="font-mono text-mono-md text-light-primary tabular-nums shrink-0" data-design-text-token="mono-md">From £280</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Measured crown reduction, crown thinning, and sectional dismantling near roofs, boundaries, and overhead lines.
+                </p>
+              </div>
+              <footer>
+                <a href="/glc/examples/tree-surgeons/home.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-body text-label-lg transition-colors duration-state-change hover:bg-light-primary-container w-full">
+                  <span data-design-text-token="label-lg">View tree surgery</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded bg-light-surface-container-low border border-light-outline-variant">
+              <div class="flex flex-col gap-gutter-md">
+                <img src="img/cfa3477c91a8b01c.webp" alt="Tracked stump grinder removing a tree stump in a Kent garden" class="w-full h-44 object-cover rounded-sm">
+                <header class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+                  <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Stump grinding</h3>
+                  <span class="font-mono text-mono-md text-light-primary tabular-nums shrink-0" data-design-text-token="mono-md">From £160</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Narrow-access tracked grinders clear stumps 250mm–350mm below soil level so lawns, borders, or paving can be reinstated.
+                </p>
+              </div>
+              <footer>
+                <a href="/glc/examples/tree-surgeons/stump-grinding.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-body text-label-lg transition-colors duration-state-change hover:bg-light-primary-container w-full">
+                  <span data-design-text-token="label-lg">View stump grinding</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded bg-light-surface-container-low border border-light-outline-variant">
+              <div class="flex flex-col gap-gutter-md">
+                <img src="img/064c320d6520f5dd.webp" alt="Trimmed yew hedge and neatly stacked storm-damaged branch timber" class="w-full h-44 object-cover rounded-sm">
+                <header class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+                  <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Hedge &amp; storm work</h3>
+                  <span class="font-mono text-mono-md text-light-primary tabular-nums shrink-0" data-design-text-token="mono-md">From £190</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Seasonal hedge shaping, height reductions, and make-safe clearance for windblown limbs and storm-damaged trees.
+                </p>
+              </div>
+              <footer>
+                <a href="/glc/examples/tree-surgeons/site-survey-form.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-light-secondary text-light-on-secondary font-body text-label-lg transition-colors duration-state-change hover:bg-bark-brown w-full">
+                  <span data-design-text-token="label-lg">Book a site survey</span>
+                </a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Site Survey Notes & TPO / Coverage Matrix -->
+      <section class="py-section bg-light-surface-container border-t border-b border-light-outline-variant">
+        <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-start">
+          <div class="md:col-span-7 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">SECTION 02 // TREE NOTES &amp; PLANNING</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Tree Preservation Orders &amp; conservation areas</h2>
+            </div>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              Before pruning or felling protected trees across London boroughs and Kent or Surrey districts, we check local authority registers and prepare the required planning notice.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <div class="p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">NOTE 01 // TPO CHECK</span>
+                <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Council register check</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  We confirm whether a Tree Preservation Order or conservation area notice applies to your postcode.
+                </p>
+              </div>
+              <div class="p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">NOTE 02 // BOUNDARY ACCESS</span>
+                <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Neighbours &amp; kerbside</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Site surveys record gate widths, overhanging branches, and chipper parking so work runs cleanly.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="md:col-span-5 p-gutter-lg rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-md">
+            <header class="border-b border-light-outline-variant pb-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">South East coverage</h3>
+              <span class="font-mono text-mono-sm text-light-secondary shrink-0" data-design-text-token="mono-sm">POSTCODE LOG</span>
+            </header>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-md">
+              <li class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-xs">
+                <span class="text-light-on-surface min-w-0" data-design-text-token="body-md">Sevenoaks &amp; Westerham</span>
+                <span class="font-mono text-mono-sm text-light-primary shrink-0" data-design-text-token="mono-sm">TN13 · TN16</span>
+              </li>
+              <li class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-xs">
+                <span class="text-light-on-surface min-w-0" data-design-text-token="body-md">Bromley &amp; Beckenham</span>
+                <span class="font-mono text-mono-sm text-light-primary shrink-0" data-design-text-token="mono-sm">BR1 · BR3</span>
+              </li>
+              <li class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-xs">
+                <span class="text-light-on-surface min-w-0" data-design-text-token="body-md">Richmond &amp; Kew</span>
+                <span class="font-mono text-mono-sm text-light-primary shrink-0" data-design-text-token="mono-sm">TW9 · TW10</span>
+              </li>
+              <li class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-xs">
+                <span class="text-light-on-surface min-w-0" data-design-text-token="body-md">Guildford &amp; Cobham</span>
+                <span class="font-mono text-mono-sm text-light-primary shrink-0" data-design-text-token="mono-sm">GU1 · KT11</span>
+              </li>
+              <li class="flex items-center justify-between gap-gutter-sm">
+                <span class="text-light-on-surface min-w-0" data-design-text-token="body-md">Tunbridge Wells &amp; Tonbridge</span>
+                <span class="font-mono text-mono-sm text-light-primary shrink-0" data-design-text-token="mono-sm">TN1 · TN9</span>
+              </li>
+            </ul>
+            <div class="pt-gutter-sm flex flex-col gap-gutter-sm">
+              <a href="/glc/examples/tree-surgeons/site-survey-form.html" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-body text-label-lg transition-colors duration-state-change hover:bg-light-primary-container">
+                <span data-design-text-token="label-lg">Book a site survey</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-light-inverse-surface text-light-inverse-on-surface py-section">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+        <div class="md:col-span-5 flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <rect width="36" height="36" rx="4" fill="#1E462B"></rect>
+              <path d="M18 6L26 18H21L27 26H9L15 18H10L18 6Z" fill="#88B491"></path>
+              <rect x="16" y="26" width="4" height="5" fill="#FED4C2"></rect>
+            </svg>
+            <span class="font-headline text-headline-sm text-light-inverse-on-surface" data-design-text-token="headline-sm">GLC Tree Surgeon</span>
+          </div>
+          <p class="font-body text-body-md text-light-inverse-on-surface text-pretty" data-design-text-token="body-md">
+            Arboricultural services, crown reduction, stump grinding, and site surveys across London and the South East.
+          </p>
+          <p class="font-mono text-mono-sm text-light-inverse-primary" data-design-text-token="mono-sm">
+            glctreesurgeon.co.uk · Example website mockup (not a real trading business)
+          </p>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 class="font-body text-label-lg text-light-inverse-on-surface" data-design-text-token="label-lg">Pages</h3>
+          <a href="/glc/examples/tree-surgeons/home.html" class="font-body text-body-md text-light-inverse-on-surface hover:underline" data-design-text-token="body-md">Overview</a>
+          <a href="/glc/examples/tree-surgeons/home.html" class="font-body text-body-md text-light-inverse-on-surface hover:underline" data-design-text-token="body-md">Tree surgery</a>
+          <a href="/glc/examples/tree-surgeons/stump-grinding.html" class="font-body text-body-md text-light-inverse-on-surface hover:underline" data-design-text-token="body-md">Stump grinding</a>
+          <a href="/glc/examples/tree-surgeons/site-survey-form.html" class="font-body text-body-md text-light-inverse-on-surface hover:underline" data-design-text-token="body-md">Site survey</a>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+          <h3 class="font-body text-label-lg text-light-inverse-on-surface" data-design-text-token="label-lg">Survey desk</h3>
+          <p class="font-mono text-mono-md text-light-inverse-on-surface tabular-nums" data-design-text-token="mono-md">020 7946 1290</p>
+          <p class="font-body text-body-md text-light-inverse-on-surface" data-design-text-token="body-md">enquiries@glctreesurgeon.co.uk</p>
+          <p class="font-body text-body-md text-light-inverse-on-surface" data-design-text-token="body-md">Sevenoaks TN13 &amp; Greater London</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

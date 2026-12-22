@@ -1,0 +1,304 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GLC Pest Control — Mobile Homepage</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#254B3B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#3D6352',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#53625A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D6E7DC',
+        'light-on-secondary-container': '#101E18',
+        'light-tertiary': '#623837',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#7D4F4D',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9F6',
+        'light-on-background': '#1A1C1B',
+        'light-surface': '#F9F9F6',
+        'light-surface-dim': '#DADAD7',
+        'light-surface-bright': '#F9F9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F4F1',
+        'light-surface-container': '#EEEEEB',
+        'light-surface-container-high': '#E8E8E5',
+        'light-surface-container-highest': '#E2E3E0',
+        'light-on-surface': '#1A1C1B',
+        'light-surface-variant': '#DDE4DE',
+        'light-on-surface-variant': '#414844',
+        'light-outline': '#717974',
+        'light-outline-variant': '#C1C8C2',
+        'light-inverse-surface': '#2F312F',
+        'light-inverse-on-surface': '#F1F1EE',
+        'light-inverse-primary': '#A6D0BB',
+        'dark-primary': '#A6D0BB',
+        'dark-on-primary': '#0F3728',
+        'dark-primary-container': '#3D6352',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#BACAC0',
+        'dark-on-secondary': '#25332C',
+        'dark-secondary-container': '#3B4A42',
+        'dark-on-secondary-container': '#E4F5EA',
+        'dark-tertiary': '#F4B8B5',
+        'dark-on-tertiary': '#4B2524',
+        'dark-tertiary-container': '#7D4F4D',
+        'dark-on-tertiary-container': '#FFDAD8',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121412',
+        'dark-on-background': '#E2E3E0',
+        'dark-surface': '#121412',
+        'dark-surface-dim': '#121412',
+        'dark-surface-bright': '#383A38',
+        'dark-surface-container-lowest': '#0C0F0D',
+        'dark-surface-container-low': '#1A1C1B',
+        'dark-surface-container': '#1E201F',
+        'dark-surface-container-high': '#282A29',
+        'dark-surface-container-highest': '#333533',
+        'dark-on-surface': '#E2E3E0',
+        'dark-surface-variant': '#414844',
+        'dark-on-surface-variant': '#C1C8C2',
+        'dark-outline': '#8B938D',
+        'dark-outline-variant': '#414844',
+        'dark-inverse-surface': '#E2E3E0',
+        'dark-inverse-on-surface': '#2F312F',
+        'dark-inverse-primary': '#406655',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mona Sans"', 'sans-serif'],
+        'headline': ['"Mona Sans"', 'sans-serif'],
+        'title': ['"Mona Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Mona Sans"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Mobile Top Strip -->
+  <div class="bg-light-surface-container-low border-b border-light-outline-variant px-gutter-md py-gutter-xs flex items-center justify-between">
+    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">London &amp; South East</span>
+    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">020 7946 0523</span>
+  </div>
+
+  <!-- Mobile Header -->
+  <header class="bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-30 px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm">
+    <a href="#top" class="flex items-center gap-gutter-sm">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="30" height="30" rx="6" fill="#F3F4F1" stroke="#254B3B" stroke-width="1.5"></rect>
+        <path d="M16 6V26M6 16H26" stroke="#C1C8C2" stroke-width="1"></path>
+        <rect x="9" y="9" width="14" height="14" rx="2" stroke="#254B3B" stroke-width="1.5"></rect>
+        <path d="M12.5 16L15 18.5L20 13.5" stroke="#254B3B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">GLC Pest Control</span>
+    </a>
+
+    <!-- COMPONENT: button-icon -->
+    <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" onclick="document.getElementById(&#39;mobile-nav&#39;).toggleAttribute(&#39;hidden&#39;)" class="inline-flex items-center justify-center w-10 h-10 bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+    </button>
+  </header>
+
+  <nav id="mobile-nav" hidden aria-label="Mobile navigation" class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
+    <a href="#overview" class="font-label text-label-lg text-light-primary py-gutter-xs">Overview</a>
+    <a href="#wasp-rodent" class="font-label text-label-lg text-light-on-surface py-gutter-xs">Wasp &amp; Rodent Treatments</a>
+    <a href="#commercial" class="font-label text-label-lg text-light-on-surface py-gutter-xs">Commercial Pest Contracts</a>
+    <a href="#booking" class="font-label text-label-lg text-light-on-surface py-gutter-xs">Book an inspection</a>
+  </nav>
+
+  <main class="flex-1 flex flex-col gap-gutter-xl pb-gutter-xl">
+    <!-- Mobile Hero -->
+    <section class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md py-gutter-lg flex flex-col gap-gutter-md">
+      <div class="inline-flex items-center gap-gutter-xs self-start bg-light-secondary-container text-light-on-secondary-container px-gutter-sm py-gutter-xs rounded-sm">
+        <span class="material-symbols-outlined text-label-md" aria-hidden="true">fact_check</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Inspection &amp; Proofing</span>
+      </div>
+
+      <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface text-balance">
+        Methodical pest inspection and proofing
+      </h1>
+
+      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+        Structured treatments for wasps, rats, mice, and bed bugs across London and the South East, including Brighton BN1.
+      </p>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <a href="#booking" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md rounded">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Book an inspection</span>
+        </a>
+        <a href="tel:02079460523" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-xs bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-lg py-gutter-md rounded">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">call</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Call now · 020 7946 0523</span>
+        </a>
+      </div>
+
+      <div class="rounded-md overflow-hidden border border-light-outline-variant mt-gutter-xs">
+        <img src="img/0dfc80b2cd280914.webp" alt="Technician inspecting an exterior brick airbrick vent on a London terraced house" class="w-full h-48 object-cover">
+      </div>
+    </section>
+
+    <!-- Mobile Treatment Guide Fees -->
+    <section class="px-gutter-md flex flex-col gap-gutter-md">
+      <div class="flex items-baseline justify-between">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+          Guide treatments
+        </h2>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">GBP (£)</span>
+      </div>
+
+      <div class="flex flex-col gap-gutter-md">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Wasp Nest Treatment</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Single-visit residual dust</p>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">£75</span>
+          </header>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            Targeted application to roof eaves, lofts, and external wall cavities.
+          </p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Rats, Mice &amp; Proofing</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">3 visits + entry-point sealing</p>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">£195</span>
+          </header>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            Lockable baiting stations with stainless-steel mesh proofing over airbricks.
+          </p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Commercial Kitchen Contract</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Environmental health logbook</p>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">From £240</span>
+          </header>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            Routine scheduled visits, insect monitors, and audit-ready site records.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Mobile Inspection Checklist -->
+    <section class="px-gutter-md flex flex-col gap-gutter-md">
+      <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+        Inspection checklist
+      </h2>
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md divide-y divide-light-outline-variant">
+        <div class="p-gutter-md flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-light-primary text-title-md shrink-0" aria-hidden="true">check_box</span>
+          <div>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">01. Species &amp; harbourage survey</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Written site sheet issued on arrival</p>
+          </div>
+        </div>
+        <div class="p-gutter-md flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-light-primary text-title-md shrink-0" aria-hidden="true">check_box</span>
+          <div>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">02. Physical proofing audit</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Airbricks, pipework, and door thresholds</p>
+          </div>
+        </div>
+        <div class="p-gutter-md flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-light-primary text-title-md shrink-0" aria-hidden="true">check_box</span>
+          <div>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">03. Clearance &amp; COSHH record</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Safety data and follow-up sign-off</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Footer -->
+  <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-md py-gutter-lg flex flex-col gap-gutter-sm">
+    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">GLC Pest Control</span>
+    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">glcpestcontrol.co.uk · 020 7946 0523</span>
+    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">London SE1 · Brighton BN1 · Croydon CR0 · Guildford GU1. Example website mockup.</span>
+  </footer>
+
+
+
+</body></html>

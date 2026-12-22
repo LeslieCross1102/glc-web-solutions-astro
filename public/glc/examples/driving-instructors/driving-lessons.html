@@ -1,0 +1,417 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Driving Lessons — GLC Driving Instructor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'l-plate-red': '#DD2E2E',
+        'l-plate-red-soft': '#FFEDEA',
+        'road-amber': '#B45309',
+        'road-amber-soft': '#FEF3C7',
+        'light-primary': '#1E2226',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D3135',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#B90D18',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDAD6',
+        'light-on-secondary-container': '#410002',
+        'light-tertiary': '#44474A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#191C1F',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E1E2E6',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F8FA',
+        'light-surface-container': '#EFF1F4',
+        'light-surface-container-high': '#E1E2E6',
+        'light-surface-container-highest': '#D5D7DB',
+        'light-on-surface': '#191C1F',
+        'light-surface-variant': '#EFF1F4',
+        'light-on-surface-variant': '#44474A',
+        'light-outline': '#75777B',
+        'light-outline-variant': '#C5C6CA',
+        'light-inverse-surface': '#1E2226',
+        'light-inverse-on-surface': '#FFFFFF',
+        'light-inverse-primary': '#C3C7CC',
+        'dark-primary': '#E0E3E8',
+        'dark-on-primary': '#181C20',
+        'dark-primary-container': '#2D3135',
+        'dark-on-primary-container': '#E0E3E8',
+        'dark-secondary': '#FFB4AC',
+        'dark-on-secondary': '#690007',
+        'dark-secondary-container': '#93000E',
+        'dark-on-secondary-container': '#FFDAD6',
+        'dark-tertiary': '#C5C6CA',
+        'dark-on-tertiary': '#2E3134',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121417',
+        'dark-on-background': '#E1E2E6',
+        'dark-surface': '#121417',
+        'dark-surface-dim': '#121417',
+        'dark-surface-bright': '#2E3134',
+        'dark-surface-container-lowest': '#0D0F12',
+        'dark-surface-container-low': '#191C1F',
+        'dark-surface-container': '#1E2226',
+        'dark-surface-container-high': '#282C30',
+        'dark-surface-container-highest': '#33373B',
+        'dark-on-surface': '#E1E2E6',
+        'dark-surface-variant': '#2E3134',
+        'dark-on-surface-variant': '#C5C6CA',
+        'dark-outline': '#8F9194',
+        'dark-outline-variant': '#44474A',
+        'dark-inverse-surface': '#EFF1F4',
+        'dark-inverse-on-surface': '#191C1F',
+        'dark-inverse-primary': '#1E2226',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Utility Bar -->
+  <div class="bg-light-primary text-light-on-primary py-2 px-gutter-lg border-b border-light-primary-container">
+    <div class="max-w-[1200px] mx-auto flex flex-wrap items-center justify-between gap-gutter-sm">
+      <p class="font-body text-label-md text-light-on-primary" data-design-text-token="label-md">
+        London &amp; the South East: Reading RG1 · Guildford GU1 · Croydon CR0 · Kingston KT1
+      </p>
+      <div class="flex flex-wrap items-center gap-gutter-md min-w-0">
+        <span class="font-mono text-mono-sm text-light-on-primary tabular-nums" data-design-text-token="mono-sm">020 7946 2290</span>
+        <span class="font-mono text-mono-sm text-light-on-primary" data-design-text-token="mono-sm">glcdrivinginstructor.co.uk</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Desktop Header -->
+  <header class="bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-30 px-gutter-md md:px-gutter-lg">
+    <div class="max-w-[1200px] mx-auto min-h-20 py-3 flex flex-wrap items-center justify-between gap-gutter-md">
+      <a href="/glc/examples/driving-instructors/home.html" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-l-plate-red text-light-on-secondary font-headline text-headline-sm font-bold shrink-0" aria-hidden="true">L</span>
+        <span class="font-headline text-title-lg text-light-on-surface tracking-tight whitespace-nowrap" data-design-text-token="title-lg">GLC Driving Instructor</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+        <a href="/glc/examples/driving-instructors/home.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-1 transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Home</a>
+        <a href="/glc/examples/driving-instructors/home.html" aria-current="page" class="font-label text-label-lg text-light-secondary border-b-2 border-light-secondary py-1" data-design-text-token="label-lg">Driving Lessons</a>
+        <a href="/glc/examples/driving-instructors/intensive-courses.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-1 transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Intensive Courses</a>
+        <a href="/glc/examples/driving-instructors/book-a-lesson.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-1 transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Book a Lesson</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <a href="tel:02079462290" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm rounded border border-light-primary bg-light-surface-container-lowest text-light-primary px-gutter-md py-2.5 font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+          <span data-design-text-token="label-lg">Call now</span>
+        </a>
+        <a href="/glc/examples/driving-instructors/book-a-lesson.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm rounded bg-light-secondary text-light-on-secondary px-gutter-md py-2.5 font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change hover:bg-light-primary">
+          <span data-design-text-token="label-lg">Book a lesson</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Page Header -->
+    <section class="py-section px-gutter-lg bg-light-surface-container-low border-b border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm">
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Driving lessons &amp; tuition rates</h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose" data-design-text-token="body-lg">
+            Choose manual or automatic driving lessons in dual-control cars across London and the South East.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm" role="tablist" aria-label="Filter by transmission">
+          <button type="button" data-filter="all" class="filter-tab rounded bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-lg">All lessons</button>
+          <button type="button" data-filter="manual" class="filter-tab rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-2 font-label text-label-lg hover:border-light-primary">Manual</button>
+          <button type="button" data-filter="automatic" class="filter-tab rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-2 font-label text-label-lg hover:border-light-primary">Automatic</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lesson Cards Grid -->
+    <section class="py-section px-gutter-lg bg-light-surface">
+      <div class="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <article data-transmission="manual automatic" class="lesson-card h-full flex flex-col justify-between gap-gutter-lg rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg">
+          <div class="flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div>
+                <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">1-Hour Driving Lesson</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Manual or Automatic</p>
+              </div>
+              <span class="font-mono text-headline-sm text-light-on-surface tabular-nums" data-design-text-token="headline-sm">£38</span>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Single 60-minute session with door-to-door pickup. Suited to regular weekly learners and targeted manoeuvre practice.
+            </p>
+          </div>
+          <footer class="pt-gutter-sm border-t border-light-outline-variant">
+            <a href="/glc/examples/driving-instructors/book-a-lesson.html" class="w-full inline-flex items-center justify-center rounded bg-light-secondary text-light-on-secondary py-2.5 font-label text-label-lg hover:bg-light-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Book a lesson</a>
+          </footer>
+        </article>
+
+        <article data-transmission="manual automatic" class="lesson-card h-full flex flex-col justify-between gap-gutter-lg rounded-md border border-light-primary bg-light-surface-container-lowest p-gutter-lg">
+          <div class="flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div>
+                <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">2-Hour Driving Lesson</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Manual or Automatic</p>
+              </div>
+              <span class="font-mono text-headline-sm text-light-on-surface tabular-nums" data-design-text-token="headline-sm">£76</span>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Full 120-minute session allowing time to reach local DVSA practical test routes, dual carriageways, and multi-lane roundabouts.
+            </p>
+          </div>
+          <footer class="pt-gutter-sm border-t border-light-outline-variant">
+            <a href="/glc/examples/driving-instructors/book-a-lesson.html" class="w-full inline-flex items-center justify-center rounded bg-light-secondary text-light-on-secondary py-2.5 font-label text-label-lg hover:bg-light-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Book a lesson</a>
+          </footer>
+        </article>
+
+        <article data-transmission="manual" class="lesson-card h-full flex flex-col justify-between gap-gutter-lg rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg">
+          <div class="flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div>
+                <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">10-Hour Lesson Block</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Manual Tuition</p>
+              </div>
+              <span class="font-mono text-headline-sm text-light-on-surface tabular-nums" data-design-text-token="headline-sm">£360</span>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Pre-booked block of ten hours (£36 per hour) covering clutch control, hill starts, junctions, and independent driving.
+            </p>
+          </div>
+          <footer class="pt-gutter-sm border-t border-light-outline-variant">
+            <a href="/glc/examples/driving-instructors/book-a-lesson.html" class="w-full inline-flex items-center justify-center rounded bg-light-primary text-light-on-primary py-2.5 font-label text-label-lg hover:bg-light-secondary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Book a lesson</a>
+          </footer>
+        </article>
+
+        <article data-transmission="automatic" class="lesson-card h-full flex flex-col justify-between gap-gutter-lg rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg">
+          <div class="flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div>
+                <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">10-Hour Automatic Block</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Automatic Tuition</p>
+              </div>
+              <span class="font-mono text-headline-sm text-light-on-surface tabular-nums" data-design-text-token="headline-sm">£380</span>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Ten hours in a dual-control automatic car so you can focus directly on road positioning, mirrors, and hazard awareness.
+            </p>
+          </div>
+          <footer class="pt-gutter-sm border-t border-light-outline-variant">
+            <a href="/glc/examples/driving-instructors/book-a-lesson.html" class="w-full inline-flex items-center justify-center rounded bg-light-primary text-light-on-primary py-2.5 font-label text-label-lg hover:bg-light-secondary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Book a lesson</a>
+          </footer>
+        </article>
+
+        <article data-transmission="manual automatic" class="lesson-card h-full flex flex-col justify-between gap-gutter-lg rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg">
+          <div class="flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div>
+                <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Practical Test Package</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Test Day Car &amp; Warm-Up</p>
+              </div>
+              <span class="font-mono text-headline-sm text-light-on-surface tabular-nums" data-design-text-token="headline-sm">£115</span>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Includes a 1-hour warm-up driving lesson before your practical test, car use during the test, and return drop-off.
+            </p>
+          </div>
+          <footer class="pt-gutter-sm border-t border-light-outline-variant">
+            <a href="/glc/examples/driving-instructors/book-a-lesson.html" class="w-full inline-flex items-center justify-center rounded bg-light-secondary text-light-on-secondary py-2.5 font-label text-label-lg hover:bg-light-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Book a lesson</a>
+          </footer>
+        </article>
+
+        <article data-transmission="manual automatic" class="lesson-card h-full flex flex-col justify-between gap-gutter-lg rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg">
+          <div class="flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div>
+                <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Motorway &amp; Refresher</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Full Licence Holders</p>
+              </div>
+              <span class="font-mono text-headline-sm text-light-on-surface tabular-nums" data-design-text-token="headline-sm">£42</span>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Per hour. Build confidence on the M4, M25, and A3, night driving, or returning to UK roads after a break.
+            </p>
+          </div>
+          <footer class="pt-gutter-sm border-t border-light-outline-variant">
+            <a href="/glc/examples/driving-instructors/book-a-lesson.html" class="w-full inline-flex items-center justify-center rounded bg-light-primary text-light-on-primary py-2.5 font-label text-label-lg hover:bg-light-secondary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Book a lesson</a>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <!-- Dual Controls & Curriculum Band -->
+    <section class="py-section px-gutter-lg bg-light-surface-container-low border-t border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-5">
+          <img src="img/54c449c607870712.webp" alt="Dual-control pedals and steering wheel inside GLC Driving Instructor car" class="w-full h-72 object-cover rounded-md border border-light-outline-variant block">
+        </div>
+        <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">What every driving lesson covers</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-prose" data-design-text-token="body-md">
+            Each session follows a structured progression log so you always know what you have mastered and what comes next before booking your practical test.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
+              <h3 class="font-title text-title-md text-light-on-surface mb-1" data-design-text-token="title-md">Dual-control safety</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Instructor brake and clutch pedals fitted for calm support in busy traffic.</p>
+            </div>
+            <div class="rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
+              <h3 class="font-title text-title-md text-light-on-surface mb-1" data-design-text-token="title-md">Theory test guidance</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Highway Code rules, road signs, and hazard perception discussed on the road.</p>
+            </div>
+            <div class="rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
+              <h3 class="font-title text-title-md text-light-on-surface mb-1" data-design-text-token="title-md">Manoeuvres &amp; parking</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Parallel parking, bay parking, and pulling up on the right safely.</p>
+            </div>
+            <div class="rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
+              <h3 class="font-title text-title-md text-light-on-surface mb-1" data-design-text-token="title-md">Mock practical tests</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Independent sat-nav driving and full 40-minute test route practice.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Desktop Footer -->
+  <footer class="bg-light-primary text-light-on-primary py-section px-gutter-lg mt-auto">
+    <div class="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-sm bg-l-plate-red text-light-on-secondary font-headline text-title-md font-bold" aria-hidden="true">L</span>
+          <span class="font-headline text-title-md text-light-on-primary" data-design-text-token="title-md">GLC Driving Instructor</span>
+        </div>
+        <p class="font-body text-body-md text-light-inverse-primary" data-design-text-token="body-md">Example website mockup — not a real trading business.</p>
+        <p class="font-mono text-mono-sm text-light-on-primary" data-design-text-token="mono-sm">020 7946 2290 · glcdrivinginstructor.co.uk</p>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 class="font-label text-label-lg text-light-on-primary mb-1" data-design-text-token="label-lg">Pages</h3>
+        <a href="/glc/examples/driving-instructors/home.html" class="font-body text-body-md text-light-inverse-primary hover:text-light-on-primary" data-design-text-token="body-md">Home</a>
+        <a href="/glc/examples/driving-instructors/home.html" class="font-body text-body-md text-light-inverse-primary hover:text-light-on-primary" data-design-text-token="body-md">Driving Lessons</a>
+        <a href="/glc/examples/driving-instructors/intensive-courses.html" class="font-body text-body-md text-light-inverse-primary hover:text-light-on-primary" data-design-text-token="body-md">Intensive Courses</a>
+        <a href="/glc/examples/driving-instructors/book-a-lesson.html" class="font-body text-body-md text-light-inverse-primary hover:text-light-on-primary" data-design-text-token="body-md">Lesson Booking Form</a>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 class="font-label text-label-lg text-light-on-primary mb-1" data-design-text-token="label-lg">Coverage</h3>
+        <span class="font-body text-body-md text-light-inverse-primary" data-design-text-token="body-md">Reading RG1 &amp; Maidenhead SL6</span>
+        <span class="font-body text-body-md text-light-inverse-primary" data-design-text-token="body-md">Guildford GU1 &amp; Windsor SL4</span>
+        <span class="font-body text-body-md text-light-inverse-primary" data-design-text-token="body-md">Croydon CR0 &amp; Kingston KT1</span>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 class="font-label text-label-lg text-light-on-primary mb-1" data-design-text-token="label-lg">Tuition</h3>
+        <span class="font-body text-body-md text-light-inverse-primary" data-design-text-token="body-md">Manual &amp; automatic driving lessons</span>
+        <span class="font-body text-body-md text-light-inverse-primary" data-design-text-token="body-md">Theory test &amp; practical test prep</span>
+        <span class="font-body text-body-md text-light-inverse-primary" data-design-text-token="body-md">Dual-control vehicles</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.filter-tab');
+      var cards = document.querySelectorAll('.lesson-card');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var filter = tab.getAttribute('data-filter');
+          tabs.forEach(function (t) {
+            t.className = 'filter-tab rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-2 font-label text-label-lg hover:border-light-primary';
+          });
+          tab.className = 'filter-tab rounded bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-lg';
+          cards.forEach(function (card) {
+            var trans = card.getAttribute('data-transmission') || '';
+            if (filter === 'all' || trans.indexOf(filter) !== -1) {
+              card.removeAttribute('hidden');
+            } else {
+              card.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

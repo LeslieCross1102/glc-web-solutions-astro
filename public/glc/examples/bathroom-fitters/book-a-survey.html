@@ -1,0 +1,297 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Survey — GLC Bathroom Fitter</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#024E56',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#28666E',
+        'on-primary-container': '#A6E1EB',
+        'secondary': '#496361',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#C8E5E3',
+        'on-secondary-container': '#4D6866',
+        'tertiary': '#663C19',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#82532E',
+        'on-tertiary-container': '#FFCEAC',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FFF9EF',
+        'on-background': '#1D1B16',
+        'surface': '#FFF9EF',
+        'surface-dim': '#DFD9D0',
+        'surface-bright': '#FFF9EF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F9F3E9',
+        'surface-container': '#F3EDE4',
+        'surface-container-high': '#EDE7DE',
+        'surface-container-highest': '#E7E2D8',
+        'on-surface': '#1D1B16',
+        'surface-variant': '#DBE4E5',
+        'on-surface-variant': '#40484A',
+        'outline': '#70797A',
+        'outline-variant': '#BFC8C9',
+        'inverse-surface': '#32302A',
+        'inverse-on-surface': '#F6F0E6',
+        'inverse-primary': '#95D0D9',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared Desktop Header -->
+  <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-30">
+    <div class="max-w-[1200px] mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+      <a href="#" class="flex items-center gap-gutter-sm text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+        <svg class="w-8 h-8 text-primary shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="6" stroke="currentColor" stroke-width="2"></rect>
+          <path d="M9 19C9 14.5817 12.5817 11 17 11H23V17C23 21.4183 19.4183 25 15 25H9V19Z" fill="#C8E5E3" stroke="currentColor" stroke-width="1.5"></path>
+          <circle cx="16" cy="18" r="2.5" fill="currentColor"></circle>
+        </svg>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tracking-tight">GLC Bathroom Fitter</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="flex items-center gap-gutter-xl">
+        <a href="#" class="font-label text-label-lg text-on-surface-variant hover:text-primary pb-1 transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Home</span>
+        </a>
+        <a href="#" class="font-label text-label-lg text-on-surface-variant hover:text-primary pb-1 transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Bathroom Suites</span>
+        </a>
+        <a href="#" class="font-label text-label-lg text-on-surface-variant hover:text-primary pb-1 transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Wet Rooms</span>
+        </a>
+        <a href="#" aria-current="page" class="font-label text-label-lg text-primary border-b-2 border-primary pb-1">
+          <span data-design-text-token="label-lg">Book a Survey</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="tel:02079461189" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded bg-surface-container-lowest text-primary border border-outline-variant font-label text-label-lg hover:bg-secondary-container hover:text-on-secondary-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+          <span data-design-text-token="label-lg">Call now</span>
+        </a>
+        <a href="#" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[40px] rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Book a survey</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 py-section bg-surface">
+    <div class="max-w-[1200px] mx-auto px-page-margin grid grid-cols-12 gap-gutter-xl items-start">
+      <!-- Left: Survey Request Form -->
+      <div class="col-span-7 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-secondary-container bg-secondary-container px-gutter-sm py-gutter-xs rounded-sm w-fit">
+            Site Survey Request
+          </span>
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+            Book a bathroom survey
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            Share your postcode and approximate room dimensions in metres. We will confirm a visit slot and prepare a written fixture specification.
+          </p>
+        </div>
+
+        <form class="flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <!-- COMPONENT: input-field-text -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Full name</span>
+              <input type="text" placeholder="e.g. Hannah Whitaker" class="w-full rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+
+            <!-- COMPONENT: input-field-icon -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Telephone number</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-on-surface-variant absolute left-3 pointer-events-none text-title-md" aria-hidden="true">call</span>
+                <input type="tel" inputmode="tel" placeholder="020 7946 1189" class="w-full rounded bg-surface-container-lowest border border-outline-variant pl-10 pr-gutter-md py-gutter-sm text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Postcode</span>
+              <input type="text" placeholder="e.g. Tunbridge Wells TN1" class="w-full rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Email address</span>
+              <input type="email" inputmode="email" placeholder="you@glcbathroomfitter.co.uk" class="w-full rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Project type</span>
+              <select class="w-full rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                <option>Complete bathroom suite</option>
+                <option>Level-access wet room</option>
+                <option>En-suite or cloakroom</option>
+                <option>Shower enclosure &amp; tiling</option>
+              </select>
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Approximate room size (metres)</span>
+              <input type="text" placeholder="e.g. 2.4 m × 1.8 m" class="w-full rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Scope notes (optional)</span>
+            <textarea rows="3" placeholder="Note any waste and plumbing moves, preferred tile colour, or access details" class="w-full rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary"></textarea>
+          </label>
+
+          <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Survey visits across London &amp; the South East</span>
+            <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-sm min-h-[44px] rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Book a survey</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Right: Survey Specification Summary & Call Now -->
+      <aside class="col-span-5 flex flex-col gap-gutter-lg">
+        <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">What happens at your survey</h2>
+          <ul class="flex flex-col gap-gutter-sm text-body-md text-on-surface-variant">
+            <li class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">straighten</span>
+              <span data-design-text-token="body-md">Laser measurement of walls, floor area in m², and ceiling height in metres.</span>
+            </li>
+            <li class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">plumbing</span>
+              <span data-design-text-token="body-md">Inspection of soil stack position, water pressure, and waste and plumbing falls.</span>
+            </li>
+            <li class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">description</span>
+              <span data-design-text-token="body-md">Itemised fixture specification and fixed-price quotation in pounds sterling (£).</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Prefer to speak directly?</span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">020 7946 1189</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            Covering London and the South East, including Tunbridge Wells TN1, Sevenoaks TN13, Guildford GU1, and Dulwich SE21.
+          </p>
+          <a href="tel:02079461189" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-secondary-container text-on-secondary-container font-label text-label-lg hover:bg-surface-variant transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+            <span data-design-text-token="label-lg">Call now</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Shared Desktop Footer -->
+  <footer class="bg-surface-container-lowest border-t border-outline-variant py-gutter-xl">
+    <div class="max-w-[1200px] mx-auto px-page-margin grid grid-cols-12 gap-gutter-lg items-start">
+      <div class="col-span-5 flex flex-col gap-gutter-xs">
+        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">GLC Bathroom Fitter</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">glcbathroomfitter.co.uk</span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+          Bathroom suites, wet rooms, tiling, and waste and plumbing across London and the South East. Example website mockup, not a real trading business.
+        </p>
+      </div>
+      <div class="col-span-3 flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Specifications</span>
+        <a href="#" class="font-body text-body-sm text-on-surface-variant hover:text-primary"><span data-design-text-token="body-sm">Bathroom Suites</span></a>
+        <a href="#" class="font-body text-body-sm text-on-surface-variant hover:text-primary"><span data-design-text-token="body-sm">Wet Rooms</span></a>
+        <a href="#" class="font-body text-body-sm text-on-surface-variant hover:text-primary"><span data-design-text-token="body-sm">Book a Survey</span></a>
+      </div>
+      <div class="col-span-4 flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Direct enquiries</span>
+        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">020 7946 1189</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Tunbridge Wells TN1 · London &amp; South East</span>
+      </div>
+    </div>
+  </footer>
+
+
+
+</body></html>

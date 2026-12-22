@@ -1,0 +1,328 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GLC Pub — Mobile Homepage | Kingston KT1</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brass-highlight': '#BA882F',
+        'pub-red-bright': '#8E1F24',
+        'wood-deep': '#2B160D',
+        'light-primary': '#6D0310',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#8E1F24',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#7F5700',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFC566',
+        'light-on-secondary-container': '#281900',
+        'light-tertiary': '#462E23',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#5F4438',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F5',
+        'light-on-background': '#221A13',
+        'light-surface': '#FFF8F5',
+        'light-surface-dim': '#E7D7CC',
+        'light-surface-bright': '#FFF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1E8',
+        'light-surface-container': '#FCEBDF',
+        'light-surface-container-high': '#F6E5DA',
+        'light-surface-container-highest': '#F0DFD4',
+        'light-on-surface': '#221A13',
+        'light-surface-variant': '#FCDBD9',
+        'light-on-surface-variant': '#584140',
+        'light-outline': '#8B716F',
+        'light-outline-variant': '#DFBFBD',
+        'light-inverse-surface': '#382F27',
+        'light-inverse-on-surface': '#FFEEE2',
+        'light-inverse-primary': '#FFB3AF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB3AF',
+        'dark-on-primary': '#68000E',
+        'dark-primary-container': '#8E1F24',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#F6BD5F',
+        'dark-on-secondary': '#432C00',
+        'dark-secondary-container': '#8C6000',
+        'dark-on-secondary-container': '#FFE4C0',
+        'dark-tertiary': '#E5BEAF',
+        'dark-on-tertiary': '#432B20',
+        'dark-tertiary-container': '#5F4438',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#19120B',
+        'dark-on-background': '#F0DFD4',
+        'dark-surface': '#19120B',
+        'dark-surface-dim': '#19120B',
+        'dark-surface-bright': '#41372F',
+        'dark-surface-container-lowest': '#140D07',
+        'dark-surface-container-low': '#221A13',
+        'dark-surface-container': '#261E17',
+        'dark-surface-container-high': '#312821',
+        'dark-surface-container-highest': '#3D332B',
+        'dark-on-surface': '#F0DFD4',
+        'dark-surface-variant': '#584140',
+        'dark-on-surface-variant': '#DFBFBD',
+        'dark-outline': '#A68A88',
+        'dark-outline-variant': '#584140',
+        'dark-inverse-surface': '#F0DFD4',
+        'dark-inverse-on-surface': '#382F27',
+        'dark-inverse-primary': '#AA3436',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bona Nova"', 'sans-serif'],
+        'headline': ['"Bona Nova"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bona+Nova:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto bg-light-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Top Header -->
+    <header class="bg-light-tertiary text-light-on-tertiary border-b-2 border-brass-highlight sticky top-0 z-30">
+      <div class="px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+        <a href="/glc/examples/pubs/home-mobile.html" class="inline-flex items-center gap-gutter-sm">
+          <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true" class="shrink-0">
+            <rect x="2" y="2" width="36" height="36" rx="6" fill="#2B160D" stroke="#BA882F" stroke-width="2"></rect>
+            <path d="M12 27V14C12 12.8954 12.8954 12 14 12H24C25.1046 12 26 12.8954 26 14V27C26 28.1046 25.1046 29 24 29H14C12.8954 29 12 28.1046 12 27Z" fill="#8E1F24" stroke="#FFC566" stroke-width="1.5"></path>
+            <path d="M26 16H28.5C29.8807 16 31 17.1193 31 18.5V22.5C31 23.8807 29.8807 25 28.5 25H26" stroke="#FFC566" stroke-width="1.5"></path>
+            <path d="M12 16H26" stroke="#FFF8F5" stroke-width="2"></path>
+          </svg>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-light-on-tertiary leading-none" data-design-text-token="title-lg">GLC Pub</span>
+            <span class="font-body text-label-sm text-dark-secondary" data-design-text-token="label-sm">Kingston KT1</span>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-gutter-xs">
+          <a href="/glc/examples/pubs/booking.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-body text-label-md border border-brass-highlight" data-design-text-token="label-md">
+            Book a table
+          </a>
+          <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-9 h-9 rounded bg-wood-deep border border-brass-highlight text-light-on-tertiary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible Mobile Nav -->
+      <nav id="mobile-nav" hidden aria-label="Mobile navigation" class="bg-wood-deep px-gutter-md py-3 border-t border-light-tertiary-container flex flex-col gap-gutter-sm">
+        <a href="/glc/examples/pubs/home-mobile.html" class="font-body text-label-lg text-dark-secondary" data-design-text-token="label-lg">Home</a>
+        <a href="/glc/examples/pubs/drink.html" class="font-body text-label-lg text-light-on-tertiary" data-design-text-token="label-lg">Food &amp; Drink</a>
+        <a href="/glc/examples/pubs/events.html" class="font-body text-label-lg text-light-on-tertiary" data-design-text-token="label-lg">Events</a>
+        <a href="/glc/examples/pubs/booking.html" class="font-body text-label-lg text-light-on-tertiary" data-design-text-token="label-lg">Table Booking</a>
+      </nav>
+    </header>
+
+    <main class="flex-1 flex flex-col">
+      <!-- Mobile Hero -->
+      <section class="bg-wood-deep text-light-on-tertiary border-b-4 border-light-primary">
+        <div class="relative">
+          <img src="img/eb6779b85191f052.webp" alt="Warm interior of GLC Pub in Kingston KT1" class="w-full h-52 object-cover">
+        </div>
+        <div class="px-gutter-md py-gutter-lg flex flex-col gap-gutter-md">
+          <span class="self-start px-gutter-sm py-1 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm border border-brass-highlight" data-design-text-token="label-sm">
+            Kingston KT1 · London &amp; the South East
+          </span>
+          <h1 class="font-headline text-display-lg-mobile text-light-on-tertiary text-balance" data-design-text-token="display-lg-mobile">
+            Cask ale, Sunday roast &amp; warm pub hospitality
+          </h1>
+          <p class="font-body text-body-md text-light-inverse-on-surface text-pretty" data-design-text-token="body-md">
+            Six hand-pulled cask ales, fresh British pub dishes daily, Thursday quiz night, and a private upstairs function room.
+          </p>
+          <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+            <a href="/glc/examples/pubs/booking.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs py-3 rounded bg-light-primary text-light-on-primary font-body text-label-lg border border-brass-highlight">
+              <span data-design-text-token="label-lg">Book a table</span>
+            </a>
+            <a href="tel:02079462634" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-xs py-3 rounded bg-light-secondary text-light-on-secondary font-body text-label-lg">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">call</span>
+              <span data-design-text-token="label-lg">Call now</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Opening Hours Card -->
+      <section class="px-gutter-md py-gutter-lg bg-light-surface-container-low border-b border-light-outline-variant flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">schedule</span>
+          <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Opening hours</h2>
+        </div>
+        <div class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+          <div class="flex justify-between"><span>Mon – Thu</span><span class="font-mono tabular-nums text-light-on-surface">11:30 – 23:00</span></div>
+          <div class="flex justify-between"><span>Fri – Sat</span><span class="font-mono tabular-nums text-light-on-surface">11:30 – 00:00</span></div>
+          <div class="flex justify-between"><span>Sunday (Roast until 20:00)</span><span class="font-mono tabular-nums text-light-on-surface">12:00 – 22:30</span></div>
+        </div>
+      </section>
+
+      <!-- Food & Drink Highlights -->
+      <section class="px-gutter-md py-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between">
+          <h2 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">Food &amp; drink</h2>
+          <a href="/glc/examples/pubs/drink.html" class="font-body text-label-md text-light-primary" data-design-text-token="label-md">Full menu →</a>
+        </div>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col">
+          <img src="img/f1acae86aa26e47f.webp" alt="Sunday roast sirloin of beef with Yorkshire pudding" class="w-full h-44 object-cover">
+          <header class="p-gutter-md pb-gutter-xs flex items-baseline justify-between gap-gutter-sm">
+            <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Sunday Roast Sirloin</h3>
+            <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">£19.50</span>
+          </header>
+          <div class="px-gutter-md pb-gutter-md">
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Dry-aged British beef, Yorkshire pudding, roast potatoes, and bone-marrow gravy.</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col">
+          <img src="img/3cb155ba135da635.webp" alt="Two pints of British cask ale" class="w-full h-44 object-cover">
+          <header class="p-gutter-md pb-gutter-xs flex items-baseline justify-between gap-gutter-sm">
+            <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Cellar Cask Ales</h3>
+            <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">£5.40 / pt</span>
+          </header>
+          <div class="px-gutter-md pb-gutter-md">
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Six hand-pulls rotating London and Surrey bitters, golden ales, and dark porters.</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Events & Function Room -->
+      <section class="px-gutter-md py-gutter-xl bg-light-surface-container border-t border-light-outline-variant flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between">
+          <h2 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">Events &amp; hire</h2>
+          <a href="/glc/examples/pubs/events.html" class="font-body text-label-md text-light-primary" data-design-text-token="label-md">All events →</a>
+        </div>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex flex-col gap-gutter-xs">
+            <span class="self-start px-gutter-sm py-0.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm" data-design-text-token="label-sm">Thursdays · 20:00</span>
+            <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Thursday Quiz Night</h3>
+          </header>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Teams up to six, £2 entry per person, £50 bar tab prize for first place.</p>
+          <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center gap-gutter-sm">
+            <a href="/glc/examples/pubs/booking.html" class="inline-flex items-center justify-center px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-body text-label-md" data-design-text-token="label-md">Book a table</a>
+            <a href="tel:02079462634" class="inline-flex items-center justify-center px-gutter-md py-2 rounded border border-light-secondary text-light-secondary font-body text-label-md" data-design-text-token="label-md">Call now</a>
+          </footer>
+        </article>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex flex-col gap-gutter-xs">
+            <span class="self-start px-gutter-sm py-0.5 rounded-sm bg-light-surface-variant text-light-on-surface-variant font-body text-label-sm" data-design-text-token="label-sm">Up to 45 seated</span>
+            <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Upstairs Function Room</h3>
+          </header>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Private oak-panelled room with its own bar for birthdays and family gatherings.</p>
+        </article>
+      </section>
+    </main>
+
+    <!-- Mobile Footer -->
+    <footer class="bg-wood-deep text-light-inverse-on-surface px-gutter-md py-gutter-xl border-t-4 border-brass-highlight flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <span class="font-headline text-headline-sm text-light-on-tertiary" data-design-text-token="headline-sm">GLC Pub</span>
+        <span class="font-mono text-mono-sm text-dark-secondary tabular-nums" data-design-text-token="mono-sm">020 7946 2634</span>
+      </div>
+      <p class="font-body text-body-sm text-light-inverse-on-surface" data-design-text-token="body-sm">
+        14 Thames Street, Kingston KT1 1PE · London &amp; the South East · glcpub.co.uk
+      </p>
+      <p class="font-body text-body-sm text-dark-secondary" data-design-text-token="body-sm">
+        Example website mockup, not a real trading business.
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    const btn = document.getElementById('mobile-menu-btn');
+    const nav = document.getElementById('mobile-nav');
+    if (btn && nav) {
+      btn.addEventListener('click', () => {
+        const isOpen = !nav.hidden;
+        nav.hidden = isOpen;
+        btn.setAttribute('aria-expanded', String(!isOpen));
+      });
+    }
+  </script>
+
+
+</body></html>
