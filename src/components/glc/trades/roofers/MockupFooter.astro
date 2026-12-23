@@ -1,0 +1,33 @@
+---
+interface Props {
+	device: "laptop" | "phone";
+	variant?: "desktop" | "mobile";
+}
+
+const { device, variant = "desktop" } = Astro.props;
+---
+
+{
+	variant === "mobile" ? (
+		<footer class="glc-rf__foot glc-rf__foot--phone">
+			<strong>GLC ROOFER</strong>
+			<span>(512) 555-0148 · TX LIC #RC-48291</span>
+		</footer>
+	) : (
+		<footer class={`glc-rf__foot${device === "phone" ? " glc-rf__foot--compact" : ""}`}>
+			<span class="glc-rf__foot-brand">
+				<img src="/glc/assets/images/roofers/logo-mark.webp" alt="" width="28" height="16" />
+				<span>
+					<strong>GLC ROOFER</strong>
+					<small>TX LIC #RC-48291 · $2M GENERAL LIABILITY</small>
+				</span>
+			</span>
+			<span class="glc-rf__foot-links">
+				<span>Quote Calculator</span>
+				<span>Tile Selector</span>
+				<span>Storm Inspection</span>
+			</span>
+			<span class="glc-rf__foot-hours">MON–SAT 7AM–7PM · 24/7 STORM</span>
+		</footer>
+	)
+}

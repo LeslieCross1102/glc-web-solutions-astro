@@ -49,6 +49,18 @@ export interface PortfolioItem {
 
 export const portfolio: PortfolioItem[] = [
 	{
+		eyebrow: "Community Advocacy",
+		title: "Respect for Life",
+		text: "A volunteer-led community website for people, animals and the living world — current and future work, booklet covers, a founder-editable blog, and Cloudflare hosting.",
+		url: "/website-design-for-respect-for-life/",
+		image: {
+			src: "/glc/uploads/2026/12/respect-for-life-homepage-desktop.png",
+			width: 1024,
+			height: 640,
+			alt: "Respect for Life homepage with landscape hero and founder quotation",
+		},
+	},
+	{
 		eyebrow: "Bespoke Staircases & Joinery",
 		title: "Bliss Stairs Ltd",
 		text: "A photography-led website for Kent staircase craftsmen — Get a Quote, WhatsApp, FAQs and a clear path to the Chatham workshop.",

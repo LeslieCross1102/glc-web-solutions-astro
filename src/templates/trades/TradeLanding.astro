@@ -11,6 +11,7 @@ import SectionStudies from "../../components/glc/trades/SectionStudies.astro";
 import type { TradeData } from "../../data/glc/trades/types";
 import SectionFaq from "../../components/glc/shared/SectionFaq.astro";
 import SectionPricing from "../../components/glc/trades/SectionPricing.astro";
+import SectionRelatedBusinesses from "../../components/glc/trades/SectionRelatedBusinesses.astro";
 import type { TemplateProps } from "../types";
 
 interface Props extends TemplateProps {
@@ -29,4 +30,5 @@ const { trade } = Astro.props;
 <SectionAreas trade={trade} />
 <SectionStudies trade={trade} />
 <SectionFaq context={trade.key} />
+<SectionRelatedBusinesses trade={trade} />
 <SectionContact trade={trade} />

@@ -1,33 +1,7 @@
 ---
-import { specialistList } from "../../data/glc/trades/specialists";
+import { groupedBusinessPages } from "../../data/glc/business-pages";
 
-const labels: Record<string, string> = {
-	roofers: "Roofers",
-	builders: "Builders",
-	carpenters: "Carpenters and joiners",
-	painters: "Painters and decorators",
-	locksmiths: "Locksmiths",
-	"pest-control": "Pest control",
-	cleaners: "Cleaning companies",
-	"window-cleaners": "Window cleaners",
-	removals: "Removal companies",
-	"heating-engineers": "Heating engineers",
-	"kitchen-fitters": "Kitchen fitters",
-	"bathroom-fitters": "Bathroom fitters",
-	"tree-surgeons": "Tree surgeons",
-	driveways: "Driveway contractors",
-	solar: "Solar installers",
-	dentists: "Dentists",
-	physiotherapists: "Physiotherapists",
-	"hair-salons": "Hair salons",
-	"beauty-salons": "Beauty salons",
-	restaurants: "Restaurants",
-	accountants: "Accountants",
-	solicitors: "Solicitors",
-	"driving-instructors": "Driving instructors",
-	"estate-agents": "Estate agents",
-	"dog-groomers": "Dog groomers",
-};
+const groups = groupedBusinessPages();
 ---
 
 <section class="glc-home-section glc-home-section--surface" id="glc-specialist-websites" aria-labelledby="glc-specialist-websites-title">
@@ -39,18 +13,24 @@ const labels: Record<string, string> = {
 				<p>Trade and local-business pages for firms that need a site built around how their customers actually enquire.</p>
 			</div>
 		</header>
-		<ul class="glc-specialist-index">
-			<li><a href="/services/website-design-for-electricians/">Electricians</a></li>
-			<li><a href="/services/website-design-for-pubs/">Pubs</a></li>
-			<li><a href="/services/website-design-for-landscape-gardeners/">Landscape gardeners</a></li>
+		<div class="glc-specialist-index">
 			{
-				specialistList.map((trade) => (
-					<li>
-						<a href={`/services/${trade.slugs[0]}/`}>{labels[trade.key] ?? trade.key}</a>
-					</li>
+				groups.map((group) => (
+					<section class="glc-specialist-index__group" id={group.anchor} aria-labelledby={`${group.anchor}-title`}>
+						<h3 class="glc-specialist-index__group-title" id={`${group.anchor}-title`}>
+							{group.title}
+						</h3>
+						<ul>
+							{group.items.map((page) => (
+								<li>
+									<a href={page.href}>{page.label}</a>
+								</li>
+							))}
+						</ul>
+					</section>
 				))
 			}
-		</ul>
+		</div>
 	</div>
 </section>
 
@@ -58,9 +38,30 @@ const labels: Record<string, string> = {
 	.glc-specialist-index {
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
-		gap: 0.65rem 1rem;
-		margin: 1.25rem 0 0;
+		gap: 1.75rem 1.5rem;
+		margin: 1.5rem 0 0;
+	}
+	.glc-specialist-index__group {
+		margin: 0;
+		min-width: 0;
+		scroll-margin-top: 6rem;
+	}
+	.glc-specialist-index__group-title {
+		margin: 0 0 0.75rem;
+		font-size: 0.95rem;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+	}
+	.glc-specialist-index ul {
+		display: grid;
+		gap: 0.45rem;
+		margin: 0;
 		padding: 0;
+		list-style: none !important;
+	}
+	.glc-specialist-index li {
+		margin: 0;
 		list-style: none;
 	}
 	.glc-specialist-index a {

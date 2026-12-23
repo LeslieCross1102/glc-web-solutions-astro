@@ -1,0 +1,42 @@
+---
+interface Props {
+	device: "laptop" | "phone";
+	active: "home" | "quote" | "tiles" | "storm";
+}
+
+const { device, active } = Astro.props;
+const phone = device === "phone";
+---
+
+{
+	phone ? (
+		<header class="glc-rf__nav glc-rf__nav--phone">
+			<span class="glc-rf__brand">
+				<img src="/glc/assets/images/roofers/logo-mark.webp" alt="" width="28" height="16" />
+				<span>GLC ROOFER</span>
+			</span>
+			<span class="glc-rf__dispatch">24-Hr Dispatch</span>
+			<span class="glc-rf__menu" aria-hidden="true"></span>
+		</header>
+	) : (
+		<header class="glc-rf__nav">
+			<span class="glc-rf__brand">
+				<img src="/glc/assets/images/roofers/logo-mark.webp" alt="" width="34" height="20" />
+				<span>
+					<strong>GLC ROOFER</strong>
+					<small>LIC #RC-48291</small>
+				</span>
+			</span>
+			<nav class="glc-rf__links">
+				<span class={active === "home" ? "is-on" : undefined}>Home</span>
+				<span class={active === "quote" ? "is-on" : undefined}>Quote Calculator</span>
+				<span class={active === "tiles" ? "is-on" : undefined}>Tile Selector</span>
+				<span class={active === "storm" ? "is-on" : undefined}>Storm Inspection</span>
+			</nav>
+			<span class="glc-rf__nav-end">
+				<span class="glc-rf__phone">(512) 555-0148</span>
+				<span class="glc-rf__cta glc-rf__cta--rust">Book 24-hr inspection</span>
+			</span>
+		</header>
+	)
+}

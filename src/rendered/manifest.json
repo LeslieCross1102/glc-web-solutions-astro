@@ -5120,6 +5120,34 @@
 		"sections": true,
 		"trade": null
 	},
+	"/website-design-for-respect-for-life/": {
+		"key": "website-design-for-respect-for-life",
+		"kind": "page",
+		"bodyClass": [
+			"wp-singular",
+			"page-template-default",
+			"page",
+			"page-id-respect-for-life",
+			"wp-custom-logo",
+			"wp-embed-responsive",
+			"wp-theme-astra",
+			"wp-child-theme-glc-web-solutions",
+			"glc-front",
+			"glc-location",
+			"glc-case-study",
+			"glc-case-study--respect",
+			"ast-desktop",
+			"ast-plain-container",
+			"ast-no-sidebar",
+			"astra-4.13.7",
+			"ast-single-post",
+			"ast-inherit-site-logo-transparent",
+			"ast-hfb-header",
+			"ast-normal-title-enabled"
+		],
+		"sections": true,
+		"trade": null
+	},
 	"/what-we-do/": {
 		"key": "what-we-do",
 		"kind": "page",

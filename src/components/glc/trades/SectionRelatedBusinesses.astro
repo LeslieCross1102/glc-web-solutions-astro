@@ -1,0 +1,77 @@
+---
+import { relatedBusinessPages, specialistHubHref } from "../../../data/glc/business-pages";
+import { tradeLabel } from "../../../data/glc/trades/catalog";
+import type { TradeData } from "../../../data/glc/trades/types";
+
+interface Props {
+	trade: TradeData;
+}
+
+const { trade } = Astro.props;
+const related = relatedBusinessPages(trade.key);
+const currentLabel = tradeLabel(trade.key);
+---
+
+{
+	related.length > 0 && (
+		<section
+			class="glc-home-section glc-home-section--lowest"
+			id={`glc-${trade.key}-related-businesses`}
+			aria-labelledby={`glc-${trade.key}-related-businesses-title`}
+		>
+			<div class="glc-container">
+				<header class="glc-home-heading">
+					<span class="glc-eyebrow glc-eyebrow--micro">More business types</span>
+					<h2 class="glc-home-heading__title" id={`glc-${trade.key}-related-businesses-title`}>
+						Related specialist websites
+					</h2>
+					<div class="glc-home-heading__intro">
+						<p>
+							If you are comparing website design for {currentLabel.toLowerCase()} with nearby business types, these
+							pages cover the same full-service build for London and the South-East.
+						</p>
+					</div>
+				</header>
+				<ul class="glc-related-businesses">
+					{related.map((page) => (
+						<li>
+							<a href={page.href}>{page.label}</a>
+						</li>
+					))}
+				</ul>
+				<p class="glc-related-businesses__hub">
+					<a class="glc-arrow-link" href={specialistHubHref}>
+						See all specialist websites
+						<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+					</a>
+				</p>
+			</div>
+		</section>
+	)
+}
+
+<style>
+	.glc-related-businesses {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+		gap: 0.75rem 1rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.glc-related-businesses a {
+		display: block;
+		padding: 0.85rem 1rem;
+		border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+		color: inherit;
+		text-decoration: none;
+		font-weight: 600;
+	}
+	.glc-related-businesses a:hover,
+	.glc-related-businesses a:focus-visible {
+		border-color: currentColor;
+	}
+	.glc-related-businesses__hub {
+		margin: 1.5rem 0 0;
+	}
+</style>

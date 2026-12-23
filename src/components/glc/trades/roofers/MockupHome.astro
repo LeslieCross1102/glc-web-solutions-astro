@@ -1,0 +1,220 @@
+---
+/** Props: { device: "laptop" | "phone" } */
+import MockupFooter from "./MockupFooter.astro";
+import MockupNav from "./MockupNav.astro";
+
+interface Props {
+	device: "laptop" | "phone";
+}
+
+const { device } = Astro.props;
+const phone = device === "phone";
+---
+
+<div class={`glc-rf glc-rf--home${phone ? " glc-rf--phone" : ""}`}>
+	<MockupNav device={device} active="home" />
+
+	{
+		phone ? (
+			<>
+				<div class="glc-rf__fold">
+				<div class="glc-rf__tabs">
+					<span class="is-on">Residential</span>
+					<span>Commercial</span>
+				</div>
+				<div class="glc-rf__hero glc-rf__hero--phone">
+					<img src="/glc/assets/images/roofers/hero-mobile.webp" alt="" width="780" height="440" />
+					<div class="glc-rf__hero-copy">
+						<span class="glc-rf__kicker">10-YR WORKMANSHIP · 50-YR MATERIAL</span>
+						<p class="glc-rf__headline">Clear roof pricing before a ladder goes up.</p>
+						<p class="glc-rf__lede">Class-4 impact shingles, terracotta clay tile, and standing seam steel installed by our in-house crews.</p>
+					</div>
+				</div>
+				<div class="glc-rf__estimate glc-rf__estimate--phone">
+					<div class="glc-rf__estimate-top">
+						<strong>Quick Estimate</strong>
+						<span class="glc-rf__mono">2,200 sq ft</span>
+					</div>
+					<span class="glc-rf__slider" aria-hidden="true"><i style="width:62%"></i></span>
+					<div class="glc-rf__estimate-top">
+						<div>
+							<small>ESTIMATED RANGE</small>
+							<strong class="glc-rf__mono glc-rf__price">$11,880 – $13,660</strong>
+						</div>
+						<span class="glc-rf__cta">Full quote</span>
+					</div>
+				</div>
+				</div>
+				<div class="glc-rf__tools">
+					<strong>Customer roofing tools</strong>
+					<span>
+						<b>Instant Quote Calculator</b>
+						<small>Pitch, tear-off & line-item cost</small>
+					</span>
+					<span>
+						<b>Tile & Material Selector</b>
+						<small>Compare clay, metal & shingles</small>
+					</span>
+					<span>
+						<b>24-Hr Storm Inspection</b>
+						<small>Emergency tarp & hail claim check</small>
+					</span>
+				</div>
+				<section class="glc-rf__section">
+					<p class="glc-rf__section-title">Popular roof systems</p>
+					<article class="glc-rf__sys">
+						<img src="/glc/assets/images/roofers/terracotta-clay.webp" alt="" width="480" height="280" />
+						<div>
+							<small>50+ YR · $14.80 / SQ FT</small>
+							<strong>Spanish Terracotta Clay Tile</strong>
+							<p>High thermal mass and Class-4 hail durability.</p>
+						</div>
+					</article>
+					<article class="glc-rf__sys">
+						<img src="/glc/assets/images/roofers/architectural-shingle.webp" alt="" width="480" height="280" />
+						<div>
+							<small>130 MPH · $5.40 / SQ FT</small>
+							<strong>Architectural Impact Shingle</strong>
+							<p>SBS rubberized asphalt for severe storm zones.</p>
+						</div>
+					</article>
+				</section>
+				<MockupFooter device={device} variant="mobile" />
+			</>
+		) : (
+			<>
+				<div class="glc-rf__fold">
+				<div class="glc-rf__meta">
+					<div class="glc-rf__tabs">
+						<span class="is-on">Residential Homes</span>
+						<span>Commercial & Industrial</span>
+					</div>
+					<div class="glc-rf__pills">
+						<span class="glc-rf__pill glc-rf__pill--rust">24-Hr Storm Dispatch Active</span>
+						<span class="glc-rf__pill">50-YR MATERIAL WARRANTY</span>
+					</div>
+				</div>
+				<div class="glc-rf__hero">
+					<img src="/glc/assets/images/roofers/hero-desktop.webp" alt="" width="960" height="540" />
+					<div class="glc-rf__hero-copy">
+						<p class="glc-rf__headline">Clear line-item roof pricing before a ladder goes up.</p>
+						<p class="glc-rf__lede">NFRC-accredited roofers installing Rosemary clay plain tiles, Welsh natural slate, and concrete pantiles backed by a 10-year workmanship guarantee.</p>
+						<div class="glc-rf__actions">
+							<span class="glc-rf__cta">Launch quote calculator</span>
+							<span class="glc-rf__cta glc-rf__cta--ghost">Browse UK tile & slate swatches</span>
+						</div>
+					</div>
+				</div>
+				<div class="glc-rf__estimate">
+					<label>
+						<small>Roof area (sq m)</small>
+						<span class="glc-rf__slider" aria-hidden="true"><i style="width:48%"></i></span>
+						<span class="glc-rf__mono">140</span>
+					</label>
+					<label>
+						<small>UK roofing system</small>
+						<span class="glc-rf__select">Concrete Pantile (£78/sq m)</span>
+					</label>
+					<div>
+						<small>ESTIMATED INSTALLED RANGE</small>
+						<strong class="glc-rf__mono">£10,920 – £12,560</strong>
+					</div>
+					<span class="glc-rf__cta">Customize full quote</span>
+				</div>
+				</div>
+				<section class="glc-rf__section">
+					<p class="glc-rf__section-title">Self-service tools built for property owners</p>
+					<p class="glc-rf__lede">Measure your roof cost, compare hail-rated tile and metal finishes, or schedule a drone-assisted storm inspection without sales pressure.</p>
+					<div class="glc-rf__toolgrid">
+						<article>
+							<strong>Instant Quote Calculator</strong>
+							<p>Dial in square footage, roof pitch, tear-off layers, and underlayment for an itemized cost range.</p>
+							<span>LINE-ITEM BREAKDOWN</span>
+						</article>
+						<article>
+							<strong>Tile & Material Selector</strong>
+							<p>Preview clay, slate, standing seam steel, and TPO colors side-by-side with wind and hail impact ratings.</p>
+							<span>6 SYSTEMS · 24 FINISHES</span>
+						</article>
+						<article>
+							<strong>24-Hr Storm Inspection</strong>
+							<p>Report active leaks, missing shingles, or hail bruising and book an emergency tarp or insurance photo audit.</p>
+							<span>SAME-DAY DISPATCH</span>
+						</article>
+					</div>
+				</section>
+				<section class="glc-rf__section glc-rf__section--tint">
+					<div class="glc-rf__section-head">
+						<div>
+							<p class="glc-rf__section-title">Systems engineered for residential & commercial roofs</p>
+							<p class="glc-rf__lede">Every installation includes a 22-point deck check and full synthetic underlayment.</p>
+						</div>
+						<span class="glc-rf__linkish">Compare all 6 systems</span>
+					</div>
+					<div class="glc-rf__sysgrid">
+						<article>
+							<img src="/glc/assets/images/roofers/rosemary-clay.webp" alt="" width="480" height="280" />
+							<small>60+ YR LIFESPAN · BS EN 1304</small>
+							<strong>Rosemary Clay Plain Tile</strong>
+							<p>Traditional double-lap British clay plain tiles with frost-resistant firing and heritage russet tones.</p>
+							<div>
+								<b class="glc-rf__mono">£105 / sq m</b>
+								<span>Inspect swatches</span>
+							</div>
+						</article>
+						<article>
+							<img src="/glc/assets/images/roofers/welsh-slate.webp" alt="" width="480" height="280" />
+							<small>100+ YR LIFESPAN · A1 NON-COMBUSTIBLE</small>
+							<strong>Welsh Penrhyn Natural Slate</strong>
+							<p>Hand-dressed natural slate with Code 4 lead ridge and valley flashings for Georgian, Victorian, and modern homes.</p>
+							<div>
+								<b class="glc-rf__mono">£135 / sq m</b>
+								<span>Inspect swatches</span>
+							</div>
+						</article>
+						<article>
+							<img src="/glc/assets/images/roofers/commercial-membrane.webp" alt="" width="480" height="280" />
+							<small>25-YR GUARANTEE · 1.5MM SINGLE-PLY</small>
+							<strong>Commercial Single-Ply Membrane</strong>
+							<p>Hot-air welded seams, tapered PIR insulation for zero ponding, and custom parapet detailing for commercial units.</p>
+							<div>
+								<b class="glc-rf__mono">£85 / sq m</b>
+								<span>Price commercial roof</span>
+							</div>
+						</article>
+					</div>
+				</section>
+				<section class="glc-rf__section glc-rf__trust">
+					<div>
+						<p class="glc-rf__section-title">Why property owners trust GLC Roofer</p>
+						<p class="glc-rf__lede">No subcontractors, no surprise deck-rot markups, and magnetic nail sweeps after every shift. We photograph every stage from bare sheathing to final ridge cap.</p>
+						<span class="glc-rf__cta">Schedule a free 22-point inspection</span>
+					</div>
+					<div class="glc-rf__stats">
+						<article>
+							<b class="glc-rf__mono">1,420+</b>
+							<strong>Roofs installed since 2011</strong>
+							<p>Residential homes, retail strips, and industrial warehouses across Central Texas.</p>
+						</article>
+						<article>
+							<b class="glc-rf__mono">10 YR</b>
+							<strong>No-leak workmanship guarantee</strong>
+							<p>Transferable to the next homeowner if you sell your property.</p>
+						</article>
+						<article>
+							<b class="glc-rf__mono">24 HR</b>
+							<strong>Emergency storm tarping</strong>
+							<p>Rapid water-intrusion containment and drone claim documentation.</p>
+						</article>
+						<article>
+							<b class="glc-rf__mono">4.9 / 5</b>
+							<strong>Verified homeowner rating</strong>
+							<p>Backed by 380+ post-installation inspections and insurance sign-offs.</p>
+						</article>
+					</div>
+				</section>
+				<MockupFooter device={device} variant="desktop" />
+			</>
+		)
+	}
+</div>

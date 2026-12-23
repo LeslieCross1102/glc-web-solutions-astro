@@ -3304,7 +3304,9 @@
 .glc-case-study--longshore .glc-case-study-hero__figure,
 .glc-case-study--longshore .glc-case-study-hero__figure img,
 .glc-case-study--bliss .glc-case-study-hero__figure,
-.glc-case-study--bliss .glc-case-study-hero__figure img {
+.glc-case-study--bliss .glc-case-study-hero__figure img,
+.glc-case-study--respect .glc-case-study-hero__figure,
+.glc-case-study--respect .glc-case-study-hero__figure img {
 	background-color: transparent;
 }
 
@@ -3315,9 +3317,33 @@
 .glc-case-study--longshore .glc-case-visual__frame,
 .glc-case-study--longshore .glc-case-visual--feature .glc-case-visual__frame,
 .glc-case-study--bliss .glc-case-visual__frame,
-.glc-case-study--bliss .glc-case-visual--feature .glc-case-visual__frame {
+.glc-case-study--bliss .glc-case-visual--feature .glc-case-visual__frame,
+.glc-case-study--respect .glc-case-visual__frame,
+.glc-case-study--respect .glc-case-visual--feature .glc-case-visual__frame {
 	background: transparent;
 	box-shadow: none;
+}
+
+.glc-case-study--respect .glc-case-visual__frame,
+.glc-case-study--respect .glc-case-visual--feature .glc-case-visual__frame {
+	overflow: visible;
+}
+
+.glc-case-study--respect .glc-case-visual--tablet .glc-case-visual__frame,
+.glc-case-study--respect .glc-case-visual--phone .glc-case-visual__frame {
+	min-height: 0;
+	padding: 0;
+}
+
+.glc-case-study--respect .glc-case-visual--tablet .glc-case-visual__frame img,
+.glc-case-study--respect .glc-case-visual--phone .glc-case-visual__frame img {
+	width: auto;
+	max-width: min(18rem, 78%);
+	max-height: 28rem;
+}
+
+.glc-case-study--respect .glc-case-brief__shot img {
+	background: transparent;
 }
 
 .glc-case-study-hero .glc-case-meta {
@@ -4824,4 +4850,115 @@ a.glc-contact-channel:focus-visible {
 	margin: 0.75rem 0 0;
 	color: var(--glc-secondary);
 	line-height: var(--glc-leading-relaxed);
+}
+
+.glc-lh-scores {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1.25rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+@media (min-width: 720px) {
+	.glc-lh-scores {
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		gap: 1.5rem;
+	}
+}
+
+.glc-lh-score {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.85rem;
+	padding: 1.35rem 1rem 1.5rem;
+	border-radius: var(--glc-radius-card);
+	background: var(--glc-surface-container-lowest);
+	box-shadow: var(--glc-shadow-ambient);
+	text-align: center;
+}
+
+.glc-lh-score__icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--glc-primary) 10%, transparent);
+	color: var(--glc-primary);
+}
+
+.glc-lh-score__icon svg {
+	width: 1.45rem;
+	height: 1.45rem;
+	display: block;
+	fill: currentColor;
+}
+
+.glc-lh-score__ring {
+	--glc-lh-score: 0;
+	position: relative;
+	display: grid;
+	place-items: center;
+	width: 6.4rem;
+	height: 6.4rem;
+	border-radius: 50%;
+	background:
+		radial-gradient(closest-side, var(--glc-surface-container-lowest) 76%, transparent 77% 100%),
+		conic-gradient(#0cce6b calc(var(--glc-lh-score) * 1%), #e6ecec 0);
+}
+
+.glc-lh-score__value {
+	font-family: var(--glc-font-headline);
+	font-size: 1.55rem;
+	font-weight: 800;
+	letter-spacing: -0.03em;
+	color: var(--glc-on-background);
+	line-height: 1;
+}
+
+.glc-lh-score__label {
+	font-family: var(--glc-font-headline);
+	font-size: 0.95rem;
+	font-weight: 700;
+	color: var(--glc-primary);
+}
+
+.glc-lh-metrics {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 0.85rem;
+	margin: 2rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+@media (min-width: 720px) {
+	.glc-lh-metrics {
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+	}
+}
+
+.glc-lh-metrics li {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	padding: 1rem 1.1rem;
+	border-radius: 1rem;
+	background: var(--glc-surface-container-low);
+}
+
+.glc-lh-metrics strong {
+	font-family: var(--glc-font-headline);
+	font-size: 1.2rem;
+	color: var(--glc-on-background);
+}
+
+.glc-lh-metrics span {
+	font-size: 0.85rem;
+	color: var(--glc-secondary);
+	line-height: 1.4;
 }

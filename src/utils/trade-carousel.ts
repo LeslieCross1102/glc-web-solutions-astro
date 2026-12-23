@@ -1,34 +1,7 @@
+import { tradeHref, tradeLabel } from "../data/glc/trades/catalog";
 import { specialistSpecs } from "../data/glc/trades/specialists";
 
 const CARD_SIZES = "(max-width: 480px) 59vw, (max-width: 800px) 252px, (max-width: 1100px) 284px, 343px";
-
-const labels: Record<string, string> = {
-	roofers: "Roofers",
-	builders: "Builders",
-	carpenters: "Carpenters and joiners",
-	painters: "Painters and decorators",
-	locksmiths: "Locksmiths",
-	"pest-control": "Pest control",
-	cleaners: "Cleaning companies",
-	"window-cleaners": "Window cleaners",
-	removals: "Removal companies",
-	"heating-engineers": "Heating engineers",
-	"kitchen-fitters": "Kitchen fitters",
-	"bathroom-fitters": "Bathroom fitters",
-	"tree-surgeons": "Tree surgeons",
-	driveways: "Driveway contractors",
-	solar: "Solar installers",
-	dentists: "Dentists",
-	physiotherapists: "Physiotherapists",
-	"hair-salons": "Hair salons",
-	"beauty-salons": "Beauty salons",
-	restaurants: "Restaurants",
-	accountants: "Accountants",
-	solicitors: "Solicitors",
-	"driving-instructors": "Driving instructors",
-	"estate-agents": "Estate agents",
-	"dog-groomers": "Dog groomers",
-};
 
 const alts: Record<string, string> = {
 	roofers: "Roofer replacing clay tiles on a house roof",
@@ -113,9 +86,9 @@ function sentence(value: string): string {
 
 function specialistCards(): TradeCard[] {
 	return specialistSpecs.map((spec) => {
-		const title = labels[spec.key] ?? spec.name;
+		const title = tradeLabel(spec.key);
 		return {
-			href: `/services/${spec.slug}/`,
+			href: tradeHref(spec.key),
 			title,
 			excerpt: sentence(spec.faqFocus),
 			alt: alts[spec.key] ?? title,

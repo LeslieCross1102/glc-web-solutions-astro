@@ -1,9 +1,38 @@
 ---
 import { footerHtml } from "./chrome";
+import { businessPages, specialistHubHref } from "../../data/glc/business-pages";
 import locationGroups from "../../generated/footer-locations.json";
+
+const barMarker = '<div class="glc-footer__bar">';
+const barIndex = footerHtml.indexOf(barMarker);
+if (barIndex < 0) {
+	throw new Error("Footer markup is missing the social bar.");
+}
+
+const footerBeforeBar = footerHtml.slice(0, barIndex);
+const footerFromBar = footerHtml.slice(barIndex);
 ---
 
-<Fragment set:html={footerHtml} />
+<Fragment set:html={footerBeforeBar} />
+	<div class="glc-footer-businesses">
+		<div class="glc-container">
+			<nav aria-labelledby="glc-footer-businesses-title">
+				<p class="glc-footer__column-title" id="glc-footer-businesses-title">
+					<a href={specialistHubHref}>Business types</a>
+				</p>
+				<ul class="glc-footer-businesses__list">
+					{
+						businessPages.map((page) => (
+							<li>
+								<a href={page.href}>{page.label}</a>
+							</li>
+						))
+					}
+				</ul>
+			</nav>
+		</div>
+	</div>
+	<Fragment set:html={footerFromBar} />
 <div class="glc-footer-locations-wrap glc-footer-locations-wrap--mu">
 	<div class="container">
 		<nav class="glc-footer-locations" aria-label="Service areas">

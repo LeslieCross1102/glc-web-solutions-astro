@@ -1,0 +1,79 @@
+---
+/** Props: { device: "laptop" | "phone" } */
+import MockupFooter from "./MockupFooter.astro";
+import MockupNav from "./MockupNav.astro";
+
+interface Props {
+	device: "laptop" | "phone";
+}
+
+const { device } = Astro.props;
+const phone = device === "phone";
+---
+
+<div class={`glc-rf glc-rf--quote${phone ? " glc-rf--phone" : ""}`}>
+	<MockupNav device={device} active="quote" />
+	<div class="glc-rf__pagehead">
+		<p class="glc-rf__headline">Instant Roof Quote Calculator</p>
+		<p class="glc-rf__lede">Configure your roof dimensions, slope pitch, and material system for a transparent line-item estimate including tear-off, underlayment, and disposal.</p>
+	</div>
+	<div class="glc-rf__split">
+		<div class="glc-rf__stack">
+			<section class="glc-rf__card">
+				<div class="glc-rf__card-top">
+					<strong>1. Roof footprint & roofing squares</strong>
+					<span class="glc-rf__pill">24.0 SQUARES</span>
+				</div>
+				<div class="glc-rf__estimate-top">
+					<span class="glc-rf__slider" aria-hidden="true"><i style="width:58%"></i></span>
+					<span class="glc-rf__mono">2,400 sq ft</span>
+				</div>
+				<p class="glc-rf__hint">One roofing square equals 100 sq ft. Not sure of your roof area? Multiply your home's living footprint by 1.15 for overhangs.</p>
+			</section>
+			<section class="glc-rf__card">
+				<strong>2. Roof slope / pitch</strong>
+				<div class="glc-rf__choices">
+					<span>2/12<small>Low / Flat</small></span>
+					<span class="is-on">5/12<small>Standard</small></span>
+					<span>8/12<small>Steep</small></span>
+					<span>10/12+<small>Complex</small></span>
+				</div>
+			</section>
+			<section class="glc-rf__card">
+				<div class="glc-rf__card-top">
+					<strong>3. Material system</strong>
+					<span class="glc-rf__linkish">Compare finishes in Tile Selector</span>
+				</div>
+				<div class="glc-rf__choices glc-rf__choices--2">
+					<span class="is-on">Architectural Shingle<small>$5.40/sf · Class-4 hail rated · 30-yr warranty</small></span>
+					<span>Standing Seam Steel<small>$11.20/sf · 24-gauge concealed fastener · 50-yr</small></span>
+					<span>Spanish Clay Tile<small>$14.80/sf · Kiln-fired barrel tile · 50+ yr</small></span>
+					<span>Commercial TPO Flat<small>$7.90/sf · Heat-welded membrane · 25-yr NDL</small></span>
+				</div>
+			</section>
+			<section class="glc-rf__card glc-rf__tearoff">
+				<strong>4. Tear-off & weatherproofing</strong>
+				<div class="glc-rf__checks">
+					<span class="is-on">Full old-roof tear-off<small>Strip existing layer & haul away (+$1.15/sf)</small></span>
+					<span class="is-on">Ice & water valley shield<small>Self-sealing membrane in valleys (+$0.45/sf)</small></span>
+				</div>
+			</section>
+		</div>
+		<aside class="glc-rf__card glc-rf__summary">
+			<small>LINE-ITEM ESTIMATE</small>
+			<strong>Architectural Impact Shingle</strong>
+			<p><span>Materials & ridge caps</span><b class="glc-rf__mono">$8,398</b></p>
+			<p><span>Crew labor & pitch factor</span><b class="glc-rf__mono">$5,599</b></p>
+			<p><span>Tear-off, shield & disposal</span><b class="glc-rf__mono">$3,840</b></p>
+			<p><span>City permit & magnetic sweep</span><b>INCLUDED</b></p>
+			<div class="glc-rf__total">
+				<small>TOTAL ESTIMATED INVESTMENT</small>
+				<strong class="glc-rf__mono">$17,837 – $19,620</strong>
+				<span class="glc-rf__finance">Or from $218/mo with 120-month roofing financing</span>
+			</div>
+			<span class="glc-rf__cta">Lock in quote with free measurement</span>
+			<p class="glc-rf__hint">Final price is guaranteed in writing after an on-site laser & drone measurement.</p>
+		</aside>
+	</div>
+	<MockupFooter device={device} variant="desktop" />
+</div>

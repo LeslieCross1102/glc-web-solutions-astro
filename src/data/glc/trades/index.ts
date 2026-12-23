@@ -11,4 +11,13 @@ export function tradeBySlug(slug: string): TradeData | undefined {
 }
 
 export { specialistBySlug, specialistList, specialists };
+export {
+	SPECIALIST_HUB_HREF,
+	groupedTradeLinks,
+	relatedTradeLinks,
+	tradeHref,
+	tradeLabel,
+	tradeLinks,
+	tradeGroups,
+} from "./catalog";
 export type { TradeData, TradeKey } from "./types";

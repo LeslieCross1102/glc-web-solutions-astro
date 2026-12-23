@@ -40,6 +40,7 @@ const SHARE_IMAGES: Record<string, string> = {
 	"/": "/_emdash/api/media/file/01M3J6T9SED6PRQ53RNGFHD6T1.png",
 	"/our-work/": "/glc/uploads/2026/08/waggz-dog-walking-website-design.png",
 	"/website-design-for-dog-walkers/": "/glc/uploads/2026/08/waggz-dog-walking-website-design.png",
+	"/website-design-for-respect-for-life/": "/glc/uploads/2026/12/respect-for-life-homepage-desktop.png",
 	"/website-design-for-holiday-homes/": "/glc/uploads/2026/08/no-1-longshore-homepage-desktop.png",
 	"/website-design-for-life-coaches/": "/glc/uploads/2021/01/lifecoach-hypnotherapist-website-build-1024x754.png",
 	"/services/website-design-for-electricians/": "/glc/assets/images/electricians/electrician-website-hero-desktop.jpg",

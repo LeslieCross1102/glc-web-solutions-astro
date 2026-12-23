@@ -1143,8 +1143,53 @@
 
 @media (min-width: 1200px) {
 	.glc-footer__columns {
-		grid-template-columns: repeat(5, minmax(0, 1fr));
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
+}
+
+.glc-footer-businesses {
+	border-top: 1px solid var(--glc-footer-rule);
+	padding: 1.5rem 0 1.75rem;
+}
+
+.glc-footer-businesses .glc-footer__column-title {
+	margin: 0 0 0.85rem;
+}
+
+.glc-footer-businesses .glc-footer__column-title a {
+	color: #ffffff;
+	text-decoration: none;
+}
+
+.glc-footer-businesses .glc-footer__column-title a:hover,
+.glc-footer-businesses .glc-footer__column-title a:focus-visible {
+	color: var(--glc-footer-muted);
+}
+
+.glc-footer-businesses__list {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.45rem 1.25rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+@media (min-width: 700px) {
+	.glc-footer-businesses__list {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+.glc-footer-businesses__list a {
+	color: var(--glc-footer-muted);
+	font-size: var(--glc-text-xs);
+	text-decoration: none;
+}
+
+.glc-footer-businesses__list a:hover,
+.glc-footer-businesses__list a:focus-visible {
+	color: #ffffff;
 }
 
 .glc-footer__column {

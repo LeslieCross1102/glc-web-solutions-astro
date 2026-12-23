@@ -1,0 +1,100 @@
+---
+/** Props: { device: "laptop" | "phone" } */
+import MockupFooter from "./MockupFooter.astro";
+import MockupNav from "./MockupNav.astro";
+
+interface Props {
+	device: "laptop" | "phone";
+}
+
+const { device } = Astro.props;
+const phone = device === "phone";
+---
+
+<div class={`glc-rf glc-rf--tiles${phone ? " glc-rf--phone" : ""}`}>
+	<MockupNav device={device} active="tiles" />
+	<div class="glc-rf__pagehead glc-rf__pagehead--row">
+		<div>
+			<p class="glc-rf__headline">Tile & Material Selector</p>
+			<p class="glc-rf__lede">Select color finishes, inspect wind and hail impact ratings, and pin materials to compare side-by-side.</p>
+		</div>
+		<div class="glc-rf__tabs">
+			<span class="is-on">All Systems</span>
+			<span>Clay & Concrete</span>
+			<span>Metal</span>
+			<span>Shingles</span>
+			<span>Commercial</span>
+		</div>
+	</div>
+	<div class="glc-rf__materials">
+		<article>
+			<img src="/glc/assets/images/roofers/terracotta-clay.webp" alt="" width="480" height="280" />
+			<div>
+				<small>50+ YR · CLASS 4 HAIL</small>
+				<b class="glc-rf__mono">$14.80/sf</b>
+			</div>
+			<strong>Spanish Terracotta Clay</strong>
+			<p>Kiln-fired clay barrel tiles with natural solar reflectance and zero fade.</p>
+			<span class="glc-rf__swatches"><i style="background:#c4652d"></i><i style="background:#d7b48a"></i><i style="background:#8a4b32"></i> Kiln Terracotta</span>
+			<span class="glc-rf__tile-actions">
+				<em>+ Pin to compare</em>
+				<em>Quote this</em>
+			</span>
+		</article>
+		<article>
+			<img src="/glc/assets/images/roofers/standing-seam.webp" alt="" width="480" height="280" />
+			<div>
+				<small>50 YR · 160 MPH WIND</small>
+				<b class="glc-rf__mono">$11.20/sf</b>
+			</div>
+			<strong>Standing Seam 24-Ga Steel</strong>
+			<p>Concealed-clip Kynar 500 panels engineered for solar clamp mounting.</p>
+			<span class="glc-rf__swatches"><i style="background:#2d5b3e"></i><i style="background:#3a3f3c"></i><i style="background:#c5c8c4"></i> Moss Slate</span>
+			<span class="glc-rf__tile-actions">
+				<em>+ Pin to compare</em>
+				<em>Quote this</em>
+			</span>
+		</article>
+		<article>
+			<img src="/glc/assets/images/roofers/architectural-shingle.webp" alt="" width="480" height="280" />
+			<div>
+				<small>30 YR · CLASS 4 IMPACT</small>
+				<b class="glc-rf__mono">$5.40/sf</b>
+			</div>
+			<strong>Architectural Impact Shingle</strong>
+			<p>SBS rubberized asphalt mat with algae-resistant copper granules.</p>
+			<span class="glc-rf__swatches"><i style="background:#5c6560"></i><i style="background:#6b4a32"></i><i style="background:#2f4a38"></i> Weathered Slate</span>
+			<span class="glc-rf__tile-actions">
+				<em>+ Pin to compare</em>
+				<em>Quote this</em>
+			</span>
+		</article>
+	</div>
+	<section class="glc-rf__card glc-rf__compare">
+		<div class="glc-rf__card-top">
+			<div>
+				<strong>Side-by-Side Material Comparison</strong>
+				<p class="glc-rf__hint">Pin any material above to compare durability, wind uplift, and installed pricing.</p>
+			</div>
+			<span class="glc-rf__cta">Price selected system</span>
+		</div>
+		<div class="glc-rf__table">
+			<span>Material System</span>
+			<span>Expected Lifespan</span>
+			<span>Wind Rating</span>
+			<span>Hail Impact</span>
+			<span>Installed Cost</span>
+			<b>Spanish Terracotta Clay</b>
+			<span>50+ Years</span>
+			<span>150 mph</span>
+			<span>Class 4</span>
+			<span class="glc-rf__mono">$14.80/sf</span>
+			<b>Standing Seam 24-Ga Steel</b>
+			<span>50 Years</span>
+			<span>160 mph</span>
+			<span>Class 4</span>
+			<span class="glc-rf__mono">$11.20/sf</span>
+		</div>
+	</section>
+	<MockupFooter device={device} variant="desktop" />
+</div>

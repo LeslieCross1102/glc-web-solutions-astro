@@ -1,0 +1,69 @@
+---
+/** Props: { device: "laptop" | "phone" } */
+import MockupFooter from "./MockupFooter.astro";
+import MockupNav from "./MockupNav.astro";
+
+interface Props {
+	device: "laptop" | "phone";
+}
+
+const { device } = Astro.props;
+const phone = device === "phone";
+---
+
+<div class={`glc-rf glc-rf--storm${phone ? " glc-rf--phone" : ""}`}>
+	<MockupNav device={device} active="storm" />
+	<div class="glc-rf__pagehead glc-rf__pagehead--row">
+		<div>
+			<p class="glc-rf__headline">Storm Damage & Roof Inspection</p>
+			<p class="glc-rf__lede">Book a 22-point drone and attic inspection. Emergency leak tarping crews dispatch within 24 hours.</p>
+		</div>
+		<span class="glc-rf__pill glc-rf__pill--rust">3 Dispatch Slots Open Today</span>
+	</div>
+	<div class="glc-rf__split">
+		<div class="glc-rf__stack">
+			<section class="glc-rf__card">
+				<strong>1. Inspection urgency</strong>
+				<div class="glc-rf__choices">
+					<span class="is-on is-rust">Active Leak<small>24-hr tarp & stop</small></span>
+					<span>Storm / Hail<small>Insurance photo report</small></span>
+					<span>Routine Audit<small>Annual wear check</small></span>
+				</div>
+			</section>
+			<section class="glc-rf__card">
+				<strong>2. What are you noticing?</strong>
+				<div class="glc-rf__checks">
+					<span class="is-on">Ceiling stain or dripping</span>
+					<span>Missing or lifted shingles</span>
+					<span>Hail dents on vents / gutters</span>
+					<span>Commercial flat-roof ponding</span>
+				</div>
+			</section>
+			<section class="glc-rf__card">
+				<strong>3. Property & arrival window</strong>
+				<div class="glc-rf__fields">
+					<span>418 Oakridge Terrace, Austin TX</span>
+					<span>(512) 555-0194</span>
+				</div>
+				<div class="glc-rf__choices">
+					<span class="is-on">Today 2–4 PM</span>
+					<span>Tomorrow 8–10 AM</span>
+					<span>Tomorrow 1–3 PM</span>
+				</div>
+				<span class="glc-rf__cta glc-rf__cta--rust glc-rf__cta--wide">Confirm free roof inspection</span>
+			</section>
+		</div>
+		<aside class="glc-rf__card glc-rf__summary">
+			<small>DISPATCH SUMMARY</small>
+			<strong>Active Leak (24-Hr Emergency)</strong>
+			<p><span>Arrival window</span><b>Today, 2:00 PM – 4:00 PM</b></p>
+			<p><span>Inspection fee</span><b>$0 (FREE)</b></p>
+			<ul>
+				<li>High-resolution drone & flashing photo log</li>
+				<li>Attic moisture & decking integrity check</li>
+				<li>Written insurance-ready scope if storm damaged</li>
+			</ul>
+		</aside>
+	</div>
+	<MockupFooter device={device} variant="desktop" />
+</div>
