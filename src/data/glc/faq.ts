@@ -175,7 +175,7 @@ export const faqSections: Record<string, FaqSection> = {
 		"items": [
 			{
 				"q": "What kinds of businesses have you built websites for?",
-				"a": "Community advocacy (Respect for Life), staircase joinery (Bliss Stairs), a Porth holiday let (No. 1 Longshore), life coaching (Perspective Coaching), dog walking (Waggz), Surrey garden rooms (My Retreat), and a Sunningdale plumber and gas engineer (Talis Heating Solutions). The through-line is local businesses that need the site to produce enquiries, not look pretty in a portfolio."
+				"a": "Surrey garden rooms (My Retreat), a Sunningdale plumber and gas engineer (Talis Heating Solutions), staircase joinery (Bliss Stairs), a Porth holiday let (No. 1 Longshore), life coaching (Perspective Coaching), dog walking (Waggz), and community advocacy (Respect for Life). The through-line is local businesses that need the site to produce enquiries, not look pretty in a portfolio."
 			},
 			{
 				"q": "Can I see live examples, not just screenshots?",

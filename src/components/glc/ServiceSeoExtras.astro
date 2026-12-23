@@ -9,9 +9,9 @@ interface Props {
 const { extras } = Astro.props;
 
 const recentWork = [
-	"/website-design-for-respect-for-life/",
-	"/website-design-for-staircase-specialists/",
+	"/website-design-for-garden-rooms/",
 	"/website-design-for-plumbers/",
+	"/website-design-for-staircase-specialists/",
 ].flatMap((href) => {
 	const project = portfolio.find((item) => item.url === href);
 	return project ? [project] : [];

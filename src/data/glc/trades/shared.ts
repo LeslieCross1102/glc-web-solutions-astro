@@ -49,15 +49,27 @@ export interface PortfolioItem {
 
 export const portfolio: PortfolioItem[] = [
 	{
-		eyebrow: "Community Advocacy",
-		title: "Respect for Life",
-		text: "A volunteer-led community website for people, animals and the living world — current and future work, booklet covers, a founder-editable blog, and Cloudflare hosting.",
-		url: "/website-design-for-respect-for-life/",
+		eyebrow: "Home Improvement",
+		title: "My Retreat Garden Rooms",
+		text: "A premium garden rooms showcase for Surrey homeowners — imagery-led design, local SEO foundations and clear quote journeys.",
+		url: "/website-design-for-garden-rooms/",
 		image: {
-			src: "/glc/uploads/2026/12/respect-for-life-homepage-desktop.png",
+			src: "/glc/uploads/2026/08/my-retreat-garden-rooms-homepage-tablet.png",
 			width: 1024,
-			height: 640,
-			alt: "Respect for Life homepage with landscape hero and founder quotation",
+			height: 739,
+			alt: "My Retreat Garden Rooms homepage on a tablet",
+		},
+	},
+	{
+		eyebrow: "Local Trade Services",
+		title: "Talis Heating Solutions",
+		text: "A trust-first website for a Sunningdale plumber and gas engineer — mobile call paths, service clarity and local search foundations.",
+		url: "/website-design-for-plumbers/",
+		image: {
+			src: "/glc/uploads/2026/08/talis-heating-solutions-website-design-1024x595.png",
+			width: 1024,
+			height: 595,
+			alt: "Talis Heating Solutions website shown on laptop and smartphones",
 		},
 	},
 	{
@@ -109,27 +121,15 @@ export const portfolio: PortfolioItem[] = [
 		},
 	},
 	{
-		eyebrow: "Home Improvement",
-		title: "My Retreat Garden Rooms",
-		text: "A premium garden rooms showcase for Surrey homeowners — imagery-led design, local SEO foundations and clear quote journeys.",
-		url: "/website-design-for-garden-rooms/",
+		eyebrow: "Community Advocacy",
+		title: "Respect for Life",
+		text: "A volunteer-led community website for people, animals and the living world — current and future work, booklet covers, a founder-editable blog, and Cloudflare hosting.",
+		url: "/website-design-for-respect-for-life/",
 		image: {
-			src: "/glc/uploads/2026/08/my-retreat-garden-rooms-homepage-tablet.png",
+			src: "/glc/uploads/2026/12/respect-for-life-homepage-desktop.png",
 			width: 1024,
-			height: 739,
-			alt: "My Retreat Garden Rooms homepage on a tablet",
-		},
-	},
-	{
-		eyebrow: "Local Trade Services",
-		title: "Talis Heating Solutions",
-		text: "A trust-first website for a Sunningdale plumber and gas engineer — mobile call paths, service clarity and local search foundations.",
-		url: "/website-design-for-plumbers/",
-		image: {
-			src: "/glc/uploads/2026/08/talis-heating-solutions-website-design-1024x595.png",
-			width: 1024,
-			height: 595,
-			alt: "Talis Heating Solutions website shown on laptop and smartphones",
+			height: 640,
+			alt: "Respect for Life homepage with landscape hero and founder quotation",
 		},
 	},
 ];
