@@ -1,0 +1,216 @@
+---
+/**
+ * /website-ownership-and-terms/ — what clients own, what they pay and how they leave.
+ * Lines tagged P1 to P8 are proposed terms. Keep the EmDash entry in draft until Gareth approves them.
+ */
+import type { TemplateProps } from "../../../templates/types";
+import SectionFaq from "../shared/SectionFaq.astro";
+
+type Props = TemplateProps;
+
+const glance: [string, string][] = [
+	["Who owns the website", "You do, once it is paid for"],
+	["Moving to other hosting", "No extra charge"],
+	["Design", "Free. You pay only if you go ahead"],
+	["Website price", "£445, £995 or £3,495, one-off"],
+	["First year’s hosting and domain", "Included"],
+	["Hosting after that", "£150 a year, or use your own"],
+	["Domain renewal", "Charged separately, usually £10 to £15 a year"],
+	["Contract length", "None, unless you choose the managed service"],
+];
+
+const builds = [
+	{ name: "Professional Basic", price: "£445", size: "Up to 5 pages", revisions: "1 round", support: "Handover training" },
+	{ name: "Enterprise Plus", price: "£995", size: "Up to 10 pages", revisions: "2 rounds", support: "Training and 30 days" },
+	{ name: "Commerce Enterprise", price: "£3,495", size: "Up to 20 pages", revisions: "3 rounds", support: "Training and 60 days" },
+];
+
+const contents = [
+	["#own", "What you own"],
+	["#hosting", "Hosting and domain"],
+	["#paying", "Prices and payment"],
+	["#managed", "Managed service"],
+	["#moving-in", "Moving to GLC"],
+	["#leaving", "Cancelling and leaving"],
+];
+---
+
+<section class="glc-home-hero glc-home-hero--no-media">
+	<div class="glc-container glc-home-hero__grid">
+		<div class="glc-home-hero__body">
+			<span class="glc-eyebrow glc-eyebrow--micro">Ownership and terms</span>
+			<h1 class="glc-home-hero__title">You own your website</h1>
+			<p class="glc-home-hero__lead">
+				The code is yours, and you can move it to your own hosting at no extra charge. This page explains what you own, what you pay and how to leave.
+			</p>
+			<div class="glc-home-hero__actions">
+				<a class="glc-button glc-button--primary" href="/contacts/">Ask Gareth a question</a>
+				<a class="glc-button glc-button--secondary" href="/costs/">See all prices</a>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="glc-home-section glc-home-section--lowest">
+	<div class="glc-container"><div class="glc-terms">
+		<h2 id="glance">At a glance</h2>
+		<dl class="glc-terms__glance">
+			{glance.map(([term, value]) => (
+				<div>
+					<dt>{term}</dt>
+					<dd>{value}</dd>
+				</div>
+			))}
+		</dl>
+
+		<nav class="glc-terms__contents" aria-label="On this page">
+			<ul>
+				{contents.map(([href, label]) => <li><a href={href}>{label}</a></li>)}
+			</ul>
+		</nav>
+
+		<h2 id="own">What you own</h2>
+		{/* P2 */}
+		<p>Once your website is paid for, GLC transfers its rights in the finished site to you, in a signed document. You then own:</p>
+		<ul>
+			<li>the website’s code and design</li>
+			<li>the words and images GLC creates for it</li>
+			<li>everything you supplied, such as your logo and photos, which was always yours</li>
+			<li>your domain name, registered in your name</li>
+		</ul>
+		<p>Your Google Analytics and Search Console data is yours too.</p>
+		<h3>What belongs to other people</h3>
+		<p>
+			Most websites use some software, fonts or stock photos made by others, such as WordPress and its plugins. You can use them under their own licences, but neither of us owns them. GLC will tell you about any paid licence you would need to take over if you leave.
+		</p>
+
+		<h2 id="hosting">Hosting and domain</h2>
+		<p>Hosting is what keeps your website online. You choose who looks after it:</p>
+		<ul>
+			<li><strong>Keep your current hosting.</strong> GLC works with what you already have.</li>
+			<li><strong>Your account, managed for you.</strong> The hosting is in your name and GLC looks after it.</li>
+			<li><strong>You own the domain, GLC handles the hosting.</strong> Your web address stays yours.</li>
+			<li><strong>Host it yourself.</strong> Take the site and run it on your own hosting.</li>
+		</ul>
+		<p>
+			<strong>GLC hosting is £150 a year, and your first year is included in the price of your website.</strong> It covers hosting, general updates to your website’s software, and stored backups so the site can be restored if something goes wrong.
+		</p>
+		<p>Your domain is included for the first year. After that, its renewal is charged separately, usually £10 to £15 a year.</p>
+
+		<h2 id="paying">Prices and payment</h2>
+		<p>You see a design first, free of charge. If you do not like it, you pay nothing.</p>
+		<div class="glc-terms__scroll" tabindex="0" role="region" aria-label="Website packages">
+			<table>
+				<thead>
+					<tr><th scope="col">Website</th><th scope="col">Price</th><th scope="col">Changes included</th><th scope="col">After launch</th></tr>
+				</thead>
+				<tbody>
+					{builds.map((b) => (
+						<tr><th scope="row">{b.name}<span>{b.size}</span></th><td>{b.price}</td><td>{b.revisions}</td><td>{b.support}</td></tr>
+					))}
+				</tbody>
+			</table>
+		</div>
+		<h3>When you pay</h3>
+		{/* P1 */}
+		<ol>
+			<li><strong>Half when you approve the design</strong> and ask GLC to build it.</li>
+			<li><strong>Half when the website is ready,</strong> before it goes live.</li>
+		</ol>
+		{/* P7 */}
+		<p>
+			Invoices are due within 14 days. If you ask for something outside your package, you get a price first and nothing starts until you agree. GLC gives you at least 30 days’ notice of any change to a yearly or monthly price.
+		</p>
+
+		<h2 id="managed">Managed service</h2>
+		<p>
+			<strong>£200 up front, then £100 a month, with a 12-month minimum.</strong> The first year costs £1,400 in total. It includes an Enterprise Plus website of up to 10 pages, hosting, and up to two hours of work a month on support, updates, analytics and search. Unused time does not carry over.
+		</p>
+		<p>After 12 months, you can stay at £100 a month or move to hosting at £150 a year.</p>
+		<div class="glc-terms__scroll" tabindex="0" role="region" aria-label="Hosting and managed service compared">
+			<table>
+				<thead>
+					<tr><td></td><th scope="col">Hosting</th><th scope="col">Managed service</th></tr>
+				</thead>
+				<tbody>
+					<tr><th scope="row">Price</th><td>£150 a year</td><td>£200, then £100 a month</td></tr>
+					<tr><th scope="row">Website</th><td>Bought separately</td><td>Included</td></tr>
+					<tr><th scope="row">Hosting, updates and backups</th><td>Yes</td><td>Yes</td></tr>
+					<tr><th scope="row">Monthly work</th><td>No</td><td>Up to two hours</td></tr>
+					<tr><th scope="row">Domain renewal after year one</th><td>Extra</td><td>Extra</td></tr>
+					<tr><th scope="row">Minimum term</th><td>None</td><td>12 months</td></tr>
+				</tbody>
+			</table>
+		</div>
+
+		<h2 id="moving-in">Moving your website to GLC</h2>
+		<p>
+			<strong>Moving an existing website costs £445.</strong> That covers a check of your current site, the move, the updates the check shows it needs, and the first year’s hosting.
+		</p>
+		<p>
+			The price covers up to five page templates. A template is a page layout, such as your homepage, a service page or a blog article, and pages that share a layout count as one. Larger websites and online shops are quoted after the check. If you already own your domain, you keep it and carry on paying for its renewal.
+		</p>
+
+		<h2 id="leaving">Cancelling and leaving</h2>
+		<h3>Before your website is finished</h3>
+		{/* P3, P8 */}
+		<ul>
+			<li><strong>Before you approve the design:</strong> you owe nothing.</li>
+			<li><strong>After you approve it:</strong> GLC keeps the first payment for the work already done. You do not owe the second.</li>
+			<li><strong>If GLC cannot finish the work:</strong> you get back anything you have paid for work you have not received.</li>
+		</ul>
+		<h3>If you have GLC hosting</h3>
+		{/* P4 */}
+		<p>You can leave at any time. Tell GLC at least 30 days before your renewal date and you will not be charged for another year. Part-used years are not refunded.</p>
+		<h3>If you have the managed service</h3>
+		{/* P5; the 12-month minimum itself is confirmed */}
+		<p>
+			The 12-month minimum still applies if you leave early, so any months left in the first year are still due. The website is yours once those 12 months are paid. After that, you can leave with 30 days’ notice.
+		</p>
+		<h3>What you take with you</h3>
+		{/* P6 */}
+		<p>There is no leaving fee. Within 10 working days of your request, GLC sends you:</p>
+		<ul>
+			<li>a full copy of your website, including its files, content and images</li>
+			<li>control of your domain, if GLC manages it for you</li>
+			<li>ownership of your Google Analytics and Search Console accounts</li>
+		</ul>
+		<p>GLC will also answer your new developer’s questions about the move, and keeps a backup for 30 days after you leave in case anything is missing.</p>
+
+		<h2 id="agreement">Your agreement</h2>
+		<p>
+			This page is a plain summary. You get the full terms in writing before you pay anything, and those are the terms that apply. Nothing here reduces your legal rights, including any right to cancel you have as a consumer.
+		</p>
+		<p>
+			You deal directly with Gareth Cross, who runs GLC Web Solutions as a sole trader. Email <a href="mailto:gareth@glcwebsolutions.co.uk">gareth@glcwebsolutions.co.uk</a> or call <a href="tel:+447958793388">07958 793388</a>.
+		</p>
+	</div></div>
+</section>
+
+<SectionFaq context="ownership-terms" />
+
+<style>
+	.glc-terms { max-width: 52rem; color: var(--glc-on-surface); line-height: 1.65; }
+	.glc-terms h2 { margin: 3rem 0 0.75rem; font-size: 1.75rem; line-height: 1.25; scroll-margin-top: 6rem; }
+	.glc-terms h2:first-child { margin-top: 0; }
+	.glc-terms h3 { margin: 1.75rem 0 0.5rem; font-size: 1.2rem; line-height: 1.35; }
+	.glc-terms p { margin: 0 0 1rem; }
+	.glc-terms ul, .glc-terms ol { margin: 0 0 1.25rem; padding-left: 1.4rem; }
+	.glc-terms ul { list-style: disc; }
+	.glc-terms ol { list-style: decimal; }
+	.glc-terms li { margin: 0.4rem 0; }
+	.glc-terms a:not(.glc-button) { color: var(--glc-primary); text-decoration: underline; text-underline-offset: 0.15em; }
+	.glc-terms__glance { margin: 0; border-top: 1px solid var(--glc-outline-variant); }
+	.glc-terms__glance div { display: grid; gap: 0.1rem 1.5rem; padding: 0.75rem 0; border-bottom: 1px solid var(--glc-outline-variant); }
+	.glc-terms__glance dt { font-weight: 700; }
+	.glc-terms__glance dd { margin: 0; }
+	@media (min-width: 640px) { .glc-terms__glance div { grid-template-columns: 1fr 1.4fr; } }
+	.glc-terms__contents { margin: 2rem 0 0; }
+	.glc-terms__contents ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0; padding: 0; list-style: none; }
+	.glc-terms__contents li { margin: 0; }
+	.glc-terms__contents a { display: inline-block; padding: 0.65rem 0; }
+	.glc-terms__scroll { margin: 0 0 1.25rem; overflow-x: auto; }
+	.glc-terms table { width: 100%; margin: 0; border-collapse: collapse; border: 0; font-size: 1rem; }
+	.glc-terms th, .glc-terms td { padding: 0.7rem 0.75rem 0.7rem 0; border: 0; border-bottom: 1px solid var(--glc-outline-variant); text-align: left; vertical-align: top; }
+	.glc-terms tbody th span { display: block; font-weight: 400; }
+</style>

@@ -202,7 +202,7 @@ cachePublicPage(Astro);
 		{
 			post.data.featured_image && (
 				<div class="article-hero" {...post.edit.featured_image}>
-					<Image image={post.data.featured_image} />
+					<Image image={post.data.featured_image} priority />
 				</div>
 			)
 		}

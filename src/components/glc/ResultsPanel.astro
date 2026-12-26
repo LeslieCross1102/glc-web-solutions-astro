@@ -1,0 +1,78 @@
+---
+import type { CaseResult } from "../../data/glc/results";
+
+interface Props {
+	result?: CaseResult | null;
+	summaries?: CaseResult[];
+}
+
+const { result = null, summaries = [] } = Astro.props;
+const items = summaries.length > 0 ? summaries.filter((item) => item.permission) : result?.permission ? [result] : [];
+---
+
+{
+	items.length > 0 && (
+		<section class="glc-home-section glc-home-section--surface" id="glc-results" aria-labelledby="glc-results-title">
+			<div class="glc-container">
+				<header class="glc-home-heading">
+					<span class="glc-eyebrow glc-eyebrow--micro">Results</span>
+					<h2 class="glc-home-heading__title" id="glc-results-title">
+						{summaries.length > 0 ? "Search figures from published client work" : items[0]?.title}
+					</h2>
+				</header>
+				{items.map((item) => (
+					<article class="glc-results-panel">
+						{summaries.length > 0 && <h3>{item.title}</h3>}
+						<p>{item.summary}</p>
+						<table>
+							<thead>
+								<tr>
+									<th scope="col">Measure</th>
+									{item.metrics.some((metric) => metric.before) && <th scope="col">Before</th>}
+									<th scope="col">After</th>
+								</tr>
+							</thead>
+							<tbody>
+								{item.metrics.map((metric) => (
+									<tr>
+										<th scope="row">{metric.metric}</th>
+										{item.metrics.some((entry) => entry.before) && <td>{metric.before ?? "—"}</td>}
+										<td>{metric.after}</td>
+									</tr>
+								))}
+							</tbody>
+						</table>
+						<p class="glc-results-panel__meta">
+							{item.metrics[0]?.period} Source: {item.metrics[0]?.source}.
+						</p>
+					</article>
+				))}
+			</div>
+		</section>
+	)
+}
+
+<style>
+	.glc-results-panel {
+		margin: 0 0 1.75rem;
+	}
+	.glc-results-panel h3 {
+		margin: 0 0 0.5rem;
+	}
+	.glc-results-panel table {
+		width: 100%;
+		border-collapse: collapse;
+		margin: 0.75rem 0;
+	}
+	.glc-results-panel th,
+	.glc-results-panel td {
+		padding: 0.55rem 0.6rem 0.55rem 0;
+		border-bottom: 1px solid var(--glc-outline-variant, #d5e0db);
+		text-align: left;
+		vertical-align: top;
+	}
+	.glc-results-panel__meta {
+		color: var(--glc-on-surface-variant, #3d524b);
+		font-size: 0.95rem;
+	}
+</style>

@@ -1,0 +1,14 @@
+---
+description: GLC Web Solutions site rules for search, content and deploys
+alwaysApply: true
+---
+
+# GLC Web Solutions rules
+
+1. Never invent reviews, results, client names, prices or qualifications. Insert `TODO GARETH: ...` instead, and never deploy a page that still contains one.
+2. Do not delete content. Redirect it, and keep the source file.
+3. Edit `content/rendered/*.html`, then run `npm run optimise`. Do not hand-edit `public/glc/rendered/`, which is generated.
+4. Titles, descriptions and article text may live in EmDash (D1), not the repo. Read `.agents/skills/emdash-cli/` before changing them. Export the current values first.
+5. Before every deploy run `npm run typecheck` and `npm run build`, then check the preview URL.
+6. Do not print or commit anything from `.dev.vars` or `.env`.
+7. Prices come from the costs page only: £445, £995, £3,495; ads £550 setup and £150 or £500 a month; managed service £200 then £100 a month; website migration £445. Two prices are confirmed but not yet on that page: migration, in Task 5b, and hosting at £150 a year after the first year, in Task 1f.

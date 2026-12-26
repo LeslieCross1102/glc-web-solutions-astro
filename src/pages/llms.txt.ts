@@ -13,7 +13,7 @@ export const GET: APIRoute = ({ site }) => {
 
 	const body = `# GLC Web Solutions
 
-> Website design and development, SEO and GEO, Google and Meta paid ads, and digital and AI consultancy for sole traders and small businesses across London and the South-East. Based in ${businessAddressText()}. Gareth Cross designs and builds every site. Website packages start at £445.
+> Website design and development, SEO and GEO, Google and Meta paid ads, and digital and AI consultancy for sole traders and small businesses across London and the South-East. Based in ${businessAddressText()}. Gareth Cross designs and builds every site. Website packages start at £445. Clients own their site code and can move to their own hosting at no extra charge.
 
 Consultations are by call, WhatsApp, email (gareth@glcwebsolutions.co.uk) or video. Phone 07958 793388. There is no office to visit and no outsourced production team.
 
@@ -31,11 +31,13 @@ ${specialistList.map((trade) => page(`/services/${trade.slugs[0]}/`, trade.hero.
 ## Company
 
 ${page("/", "Home", "What GLC Web Solutions does, with prices and common questions.")}
-${page("/about/", "About", "Gareth Cross, director. He does the design, build, hosting and search himself.")}
+${page("/about/", "About", "Gareth Cross, founder. He does the design, build, hosting and search himself.")}
 ${page("/contacts/", "Contact", "Email, phone, WhatsApp and the enquiry form. Free consultation.")}
 ${page("/costs/", "Costs", "Website package prices and what each one includes.")}
+${page("/website-ownership-and-terms/", "Ownership and terms", "Clients own their website and can move it at no extra charge. Prices, payment, hosting and how to leave.")}
 ${page("/services/", "Services", "The four services and the local pages for Kent and South East London.")}
-${page("/services/website-design-and-development-services-in-dartford/", "Dartford", "Local page for the town where the business is based.")}
+${page("/services/website-design-and-development-services-in-gravesend/", "Gravesend", "Local page for the business's home town.")}
+${page("/services/website-design-and-development-services-in-dartford/", "Dartford", "Second local page, for Dartford and nearby towns.")}
 ${page("/all-posts/", "Blog", "Practical guides on websites, SEO, AI search and paid ads.")}
 ${page("/special-offer/", "Free website design", "A design within about 48 hours, with no obligation to continue.")}
 

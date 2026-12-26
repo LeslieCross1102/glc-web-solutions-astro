@@ -23,13 +23,20 @@ for (const group of locationGroups) {
 
 const city = (name: string) => ({ "@type": "City", name });
 
+const PACKAGES = [
+	{ name: "Professional Basic website", price: "445", description: "Up to 5 pages, one-off price" },
+	{ name: "Enterprise Plus website", price: "995", description: "Up to 10 pages, one-off price" },
+	{ name: "Commerce Enterprise website", price: "3495", description: "Up to 20 pages, one-off price" },
+	{ name: "Website hosting, updates and backups", price: "150", description: "Per year. First year included with every website package." },
+];
+
 /**
  * The only published business address. Consultations are remote, so this stays a
  * locality — no street or postcode is published on the site.
  */
 export const businessAddress = {
 	"@type": "PostalAddress" as const,
-	addressLocality: "Dartford",
+	addressLocality: "Gravesend",
 	addressRegion: "Kent",
 	addressCountry: "GB",
 };
@@ -59,11 +66,15 @@ function organization(origin: string) {
 		founder: {
 			"@type": "Person",
 			name: "Gareth Cross",
-			jobTitle: "Director",
+			jobTitle: "Founder",
 			url: `${origin}/about/`,
 			sameAs: ["https://www.linkedin.com/in/garethlcross/"],
 		},
-		sameAs: ["https://www.facebook.com/glcwebsolutions"],
+		sameAs: [
+			"https://www.facebook.com/glcwebsolutions",
+			"https://maps.app.goo.gl/qukgfjAo92RJCBXK6",
+		],
+		priceRange: "££",
 		areaServed: [
 			...hubs.map((hub) => city(hub.name)),
 			{ "@type": "AdministrativeArea", name: "Kent" },
@@ -90,10 +101,20 @@ function organization(origin: string) {
 		hasOfferCatalog: {
 			"@type": "OfferCatalog",
 			name: "Digital services",
-			itemListElement: SERVICES.map((service) => ({
-				"@type": "Offer",
-				itemOffered: { "@type": "Service", name: service.name, url: `${origin}${service.url}` },
-			})),
+			itemListElement: [
+				...SERVICES.map((service) => ({
+					"@type": "Offer",
+					itemOffered: { "@type": "Service", name: service.name, url: `${origin}${service.url}` },
+				})),
+				...PACKAGES.map((item) => ({
+					"@type": "Offer",
+					name: item.name,
+					description: item.description,
+					price: item.price,
+					priceCurrency: "GBP",
+					url: `${origin}/costs/`,
+				})),
+			],
 		},
 	};
 }

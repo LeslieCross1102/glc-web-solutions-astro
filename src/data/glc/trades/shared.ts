@@ -109,9 +109,9 @@ export const portfolio: PortfolioItem[] = [
 		},
 	},
 	{
-		eyebrow: "Local Business Growth",
+		eyebrow: "Near Gravesend",
 		title: "Waggz Dog Walking",
-		text: "Scaling a local service provider through GEO-targeted SEO and a mobile-first responsive design that prioritises customer trust.",
+		text: "A mobile-first dog walking website for Southfleet, Bean, Istead Rise, Longfield and New Barn, near Gravesend, with clear prices and simple ways to get in touch.",
 		url: "/website-design-for-dog-walkers/",
 		image: {
 			src: "/glc/uploads/2026/08/waggz-dog-walking-website-design.png",
@@ -136,7 +136,7 @@ export const portfolio: PortfolioItem[] = [
 
 export const areasPlaces = [
 	"Greater London — inner and outer boroughs",
-	"Kent — Dartford, Sevenoaks, Maidstone and the north Kent coast",
+	"Kent — Gravesend, Dartford, Sevenoaks, Maidstone and the north Kent coast",
 	"Surrey — Guildford, Woking, Reigate and the M25 towns",
 	"Sussex — Brighton, Crawley, Eastbourne and the coast",
 	"Essex — Romford, Chelmsford, Basildon and Thurrock",

@@ -17,6 +17,8 @@ import { publicOrigin } from "../../utils/canonical";
 import { serviceExtrasFor } from "../../data/glc/service-extras";
 import ServiceSeoExtras from "../../components/glc/ServiceSeoExtras.astro";
 import SpecialistIndex from "../../components/glc/SpecialistIndex.astro";
+import ResultsPanel from "../../components/glc/ResultsPanel.astro";
+import { proofSummaries, resultsFor, showProofSummary } from "../../data/glc/results";
 
 const slug = decodeSlug(Astro.params.slug);
 
@@ -48,6 +50,8 @@ const template = matched && (matched.replaceRendered || !rendered) ? matched : n
 const Template = template?.component;
 const renderedPage = template ? null : rendered;
 const extras = serviceExtrasFor(Astro.originPathname);
+const pageResults = resultsFor(Astro.originPathname);
+const proofSummary = showProofSummary(Astro.originPathname);
 const noIndex = slug === "glc-location-page-blocks" || Boolean(seo.robots?.includes("noindex"));
 ---
 
@@ -71,6 +75,8 @@ const noIndex = slug === "glc-location-page-blocks" || Boolean(seo.robots?.inclu
 		<>
 			<RenderedBody page={renderedPage} />
 			{extras && <ServiceSeoExtras extras={extras} />}
+			{pageResults && <ResultsPanel result={pageResults} />}
+			{proofSummary && <ResultsPanel summaries={proofSummaries} />}
 			{slug === "services" && <SpecialistIndex />}
 		</>
 	) : (

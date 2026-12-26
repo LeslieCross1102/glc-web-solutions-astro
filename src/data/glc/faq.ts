@@ -15,6 +15,30 @@ export interface FaqSection {
 
 /** `{{place}}` is replaced with the town name on location pages. */
 export const faqSections: Record<string, FaqSection> = {
+	"ownership-terms": {
+		"section_id": "glc-faq",
+		"eyebrow": "Questions people ask",
+		"title": "Ownership and leaving, answered",
+		"intro": "",
+		"items": [
+			{
+				"q": "Can another developer work on my website?",
+				"a": "Yes. Once the website is yours, anyone you choose can change it. You do not need permission from GLC."
+			},
+			{
+				"q": "Will my website disappear if I stop using GLC hosting?",
+				"a": "Not if you move it first. GLC gives you a full copy, and you can put it on other hosting before your GLC hosting ends."
+			},
+			{
+				"q": "Do I have to take the managed service?",
+				"a": "No. You can buy a website outright and pay £150 a year for hosting after the first year, or use your own hosting."
+			},
+			{
+				"q": "Who pays for the domain name?",
+				"a": "The first year is included with a new website. After that you pay for the renewal, usually £10 to £15 a year. The domain is registered in your name."
+			}
+		]
+	},
 	"home": {
 		"section_id": "glc-faq",
 		"eyebrow": "Questions people ask",
@@ -39,11 +63,19 @@ export const faqSections: Record<string, FaqSection> = {
 			},
 			{
 				"q": "Do I have to manage hosting and updates myself?",
-				"a": "No. Hosting, SSL, backups and updates can sit with us so you stay on the tools. There is also a full managed website service — £200 up front, then £100 a month on a 12-month minimum — with bi-weekly calls to review data and performance."
+				"a": "No. Hosting, SSL, backups and updates can sit with us so you stay on the tools. There is also a full managed website service — £200 up front, then £100 a month, with a 12-month minimum. The first-year total is £1,400. Up to two hours a month. Unused time does not carry over. A monthly review of your site's performance, within your two hours."
 			},
 			{
 				"q": "Where are you based, and who is this for?",
-				"a": "GLC Web Solutions is based in Dartford and works with sole traders and small businesses across London and the South-East — trades, pubs, holiday lets, coaches and local services. A free consultation is the starting point, by call, WhatsApp or the contact form."
+				"a": "GLC Web Solutions is based in Gravesend, and works across Dartford and the rest of Kent, with sole traders and small businesses across London and the South-East — trades, pubs, holiday lets, coaches and local services. A free consultation is the starting point, by call, WhatsApp or the contact form."
+			},
+			{
+				"q": "Do I own my website?",
+				"a": "Yes. You own your website's code, and you can move it to your own hosting at no extra charge."
+			},
+			{
+				"q": "Can I use my own hosting?",
+				"a": "Yes. GLC can work with your existing hosting, manage hosting in your own account, or look after the hosting while you own the domain. You choose."
 			}
 		]
 	},
@@ -67,7 +99,7 @@ export const faqSections: Record<string, FaqSection> = {
 			},
 			{
 				"q": "Where is GLC Web Solutions based?",
-				"a": "Dartford, United Kingdom. Work is one-to-one by call, WhatsApp, email or video consultation, with clients across London and the South-East."
+				"a": "GLC Web Solutions is based in Gravesend, and works across Dartford and the rest of Kent. Work is one-to-one by call, WhatsApp, email or video consultation, with clients across London and the South-East."
 			},
 			{
 				"q": "Can I still get senior-level work at a small-business price?",
@@ -123,7 +155,7 @@ export const faqSections: Record<string, FaqSection> = {
 			},
 			{
 				"q": "How much is the managed website service?",
-				"a": "£200 up front, then £100 per month on a 12-month minimum. It covers looking after the live site plus bi-weekly calls to review data and performance, so you can stay focused on the business."
+				"a": "£200 up front, then £100 a month, with a 12-month minimum. The first-year total is £1,400. It includes an Enterprise Plus website of up to 10 pages, hosting, and up to two hours of work a month on support, updates, analytics and SEO. Unused time does not carry over. A monthly review of your site's performance, within your two hours. After 12 months, you choose: stay on the managed service at £100 a month, or move to simple hosting at £150 a year."
 			},
 			{
 				"q": "How much do Google Ads and Meta Ads cost?",
@@ -135,7 +167,15 @@ export const faqSections: Record<string, FaqSection> = {
 			},
 			{
 				"q": "Are there hidden costs after I go live?",
-				"a": "No hidden fees on the published packages. Optional extras — managed service, ongoing SEO, paid ads — are listed separately so you can add them only where they save you time and money."
+				"a": "No. Your first year of hosting is included in the price of your website. After that, hosting with GLC is £150 a year, including general website updates and stored backups. Your domain renewal is charged separately, usually £10 to £15 a year. You can also use your own hosting. The managed service, ongoing SEO and paid ads are optional extras."
+			},
+			{
+				"q": "Do I own my website?",
+				"a": "Yes. You own your website's code, and you can move it to your own hosting at no extra charge."
+			},
+			{
+				"q": "Can I use my own hosting?",
+				"a": "Yes. GLC can work with your existing hosting, manage hosting in your own account, or look after the hosting while you own the domain. You choose."
 			}
 		]
 	},
@@ -147,7 +187,7 @@ export const faqSections: Record<string, FaqSection> = {
 		"items": [
 			{
 				"q": "How do I get in touch with GLC Web Solutions?",
-				"a": "Email gareth@glcwebsolutions.co.uk or gareth.cross@telegraph.co.uk, call 07958 793388, WhatsApp, or send the form on this page. You speak to Gareth. There is no sales script and no ticket queue."
+				"a": "Email gareth@glcwebsolutions.co.uk, call 07958 793388, WhatsApp, or send the form on this page. You speak to Gareth. There is no sales script and no ticket queue."
 			},
 			{
 				"q": "What hours can I call?",
@@ -219,11 +259,11 @@ export const faqSections: Record<string, FaqSection> = {
 			},
 			{
 				"q": "Do you host the website after launch?",
-				"a": "Hosting setup is available, and the optional managed service looks after the live site for you. You are not left with a handover PDF and no one to call."
+				"a": "First year's hosting and domain are included. Then £150 a year for hosting, plus your domain renewal. You can also use your own hosting. The optional managed service looks after the live site for you."
 			},
 			{
 				"q": "What does the £100/month managed service include?",
-				"a": "A full managed layer for the live website: £200 up front, then £100 per month with a 12-month minimum, plus bi-weekly calls to review data and performance. Daily backups and the test server from the original package stay in place."
+				"a": "£200 up front, then £100 a month, with a 12-month minimum. The first-year total is £1,400. It includes an Enterprise Plus website of up to 10 pages, hosting, and up to two hours of work a month on support, updates, analytics and SEO. Unused time does not carry over. A monthly review of your site's performance, within your two hours. After 12 months, you choose: stay at £100 a month, or move to hosting at £150 a year."
 			}
 		]
 	},
@@ -447,7 +487,7 @@ export const faqSections: Record<string, FaqSection> = {
 		"section_id": "glc-faq",
 		"eyebrow": "{{place}} questions",
 		"title": "Website services in {{place}} — answered",
-		"intro": "Design, hosting, SEO, GEO and paid ads for sole traders and small businesses — with prices that will not be beaten.",
+		"intro": "Design, hosting, SEO, GEO and paid ads for sole traders and small businesses. Fixed prices from £445. You see the design before you pay.",
 		"items": [
 			{
 				"q": "Do you offer website design in {{place}}?",
@@ -467,11 +507,19 @@ export const faqSections: Record<string, FaqSection> = {
 			},
 			{
 				"q": "Do I need to be based in {{place}} to work with you?",
-				"a": "No, but this page is for businesses serving {{place}} and the surrounding area. GLC is based in Dartford and works across London and the South-East by call, WhatsApp and video — you do not need to visit an office to get a site live."
+				"a": "No, but this page is for businesses serving {{place}} and the surrounding area. GLC is based in Gravesend, and works across Dartford and the rest of Kent, by call, WhatsApp and video — you do not need to visit an office to get a site live."
 			},
 			{
 				"q": "Who actually does the work?",
 				"a": "Gareth Cross designs, builds and looks after the site himself. No outsourced developers and no junior bench. You book a free consultation and speak to the person who will do the job."
+			},
+			{
+				"q": "Do I own my website?",
+				"a": "Yes. You own your website's code, and you can move it to your own hosting at no extra charge."
+			},
+			{
+				"q": "Can I use my own hosting?",
+				"a": "Yes. GLC can work with your existing hosting, manage hosting in your own account, or look after the hosting while you own the domain. You choose."
 			}
 		]
 	},

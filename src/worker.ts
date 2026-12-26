@@ -1,6 +1,7 @@
 import handler, { createScheduledHandler, PluginBridge } from "@emdash-cms/cloudflare/worker";
 
 import { specialistList } from "./data/glc/trades/specialists";
+import locationGroups from "./generated/footer-locations.json";
 import manifest from "./rendered/manifest.json";
 import {
 	CANONICAL_HOST,
@@ -28,6 +29,22 @@ const REDIRECTS = new Map<string, string>([
 	["/posts", "/all-posts/"],
 	["/posts/", "/all-posts/"],
 ]);
+/** Towns kept as their own page and rewritten with local content. */
+const GROWTH_TOWNS = new Set([
+	"Orpington", "West Wickham", "Biggin Hill", "Blackheath", "Eltham",
+	"Sidcup", "Beckenham", "Chislehurst", "Chatham", "Gillingham",
+]);
+/** Groups whose remaining near-identical pages now live on the main area page. */
+const RETIRED_GROUPS = new Set(["gravesend", "dartford", "rochester", "sevenoaks", "swanley", "other"]);
+const HUB_URLS = new Set(locationGroups.flatMap((group) => (group.url ? [group.url] : [])));
+
+for (const group of locationGroups) {
+	if (!RETIRED_GROUPS.has(group.key)) continue;
+	for (const item of group.items) {
+		if (HUB_URLS.has(item.url) || GROWTH_TOWNS.has(item.label)) continue;
+		REDIRECTS.set(item.url, group.url ?? "/services/");
+	}
+}
 /** Catalogue page used to build location layouts. Keep it reachable, but out of the index. */
 const NOINDEX_PATHS = new Set(["/glc-location-page-blocks/", "/glc-location-page-blocks"]);
 /** EmDash entry that renders at "/". */

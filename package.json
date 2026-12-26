@@ -14,6 +14,7 @@
     "deploy": "astro build && wrangler deploy",
     "typecheck": "astro check",
     "optimise": "node scripts/optimise.mjs",
+    "audit": "node scripts/audit.mjs",
     "fonts": "python3 scripts/fetch-fonts.py"
   },
   "dependencies": {

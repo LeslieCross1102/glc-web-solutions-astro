@@ -44,6 +44,7 @@ const { key, showcase: items, showcasePhones: phones, showcaseIntro: intro } = t
 							)}
 						</div>
 						<figcaption class={`glc-${key}-gallery__caption glc-trade-gallery__caption`}>
+							<strong>Example design</strong>
 							{item.title && <strong>{item.title}</strong>}
 							{item.caption && <span>{item.caption}</span>}
 						</figcaption>
@@ -58,6 +59,7 @@ const { key, showcase: items, showcasePhones: phones, showcaseIntro: intro } = t
 						<figure class={`glc-${key}-phones__item glc-trade-phones__item`}>
 							<Device trade={trade} device="phone" screen={phone.screen} />
 							<figcaption>
+								<strong>Example design</strong>
 								{phone.title && <strong>{phone.title}</strong>}
 								{phone.caption && <span>{phone.caption}</span>}
 							</figcaption>
