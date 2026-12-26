@@ -55,7 +55,7 @@ for (const trade of specialistList) {
 /** The blog, category and tag listings show every post on one page, so WordPress's page 2+ URLs go to page 1. */
 const PAGED_LISTING = /^\/(all-posts|category\/[^/]+|tag\/[^/]+)\/page\/\d+\/?$/;
 /** One public address for each category and tag. The slash form is the canonical. */
-const TAXONOMY_CANONICAL = /^\/(category|tag)\/([^/]+)$/;
+const TAXONOMY_CANONICAL = /^\/(category|tag)\/([^/]+)\/{0,}$/;
 /** Old EmDash collection prefixes. Public posts and pages live at the root permalink. */
 const POSTS_PREFIX = /^\/posts\/([^/]+)\/?$/;
 const PAGES_PREFIX = /^\/pages\/([^/]+)\/?$/;
@@ -170,7 +170,7 @@ async function rewritePublicHtml(response: Response): Promise<Response> {
 		.replace(/href="\/posts\/([^"?#]+)\/?"/g, 'href="/$1/"')
 		.replace(/href="\/posts\/?"/g, 'href="/all-posts/"')
 		.replace(/href="\/pages\/([^"?#]+)\/?"/g, 'href="/$1/"')
-		.replace(/href="\/(category|tag)\/([^"?#]+)"/g, 'href="/$1/$2/"');
+		.replace(/href="\/(category|tag)\/([^"?#/]+)\/{0,}"/g, 'href="/$1/$2/"');
 	const headers = new Headers(response.headers);
 	headers.delete("Content-Length");
 	return new Response(rewritten, { status: response.status, statusText: response.statusText, headers });

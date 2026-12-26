@@ -3,6 +3,8 @@ import {
 	getEmDashEntry,
 	getEmDashCollection,
 	getTermsForEntries,
+	getEntryTerms,
+	getTaxonomyTerms,
 	getSeoMeta,
 	decodeSlug,
 	getSiteSettings,
@@ -20,6 +22,8 @@ import { publicOrigin } from "../../utils/canonical";
 import { articleCtaFor } from "../../data/glc/article-cta";
 import ArticleCta from "../../components/glc/blog/ArticleCta.astro";
 import RelatedServices from "../../components/glc/blog/RelatedServices.astro";
+import PostTopics from "../../components/glc/blog/PostTopics.astro";
+import { topicPath } from "../../utils/blog";
 
 const slug = decodeSlug(Astro.params.slug);
 
@@ -78,6 +82,17 @@ const readingTime = getReadingTime(post.data.content);
 // This post's tags are already hydrated onto the entry by getEmDashEntry —
 // no extra query needed.
 const tags = post.data.terms?.tag ?? [];
+const categories = post.data.terms?.category ?? (await getEntryTerms("posts", post.data.id, "category"));
+const categoryCounts = new Map(
+	(await getTaxonomyTerms("category")).map((term) => [term.slug, term.count ?? 0]),
+);
+const postTopics = categories.map((term) => {
+	const count = categoryCounts.get(term.slug) ?? 0;
+	// Link whenever a topic archive exists: dedicated pages for topics with more than four posts,
+	// plus older category URLs the site already served.
+	const href = count > 0 ? topicPath(term.slug) : undefined;
+	return { slug: term.slug, label: term.label, href };
+});
 
 const rendered = getRenderedPage(Astro.originPathname);
 const renderedParts = rendered
@@ -174,6 +189,7 @@ cachePublicPage(Astro);
 	{renderedParts && renderedParts.length === 2 ? (
 		<>
 			<Fragment set:html={renderedParts[0]} />
+			<PostTopics topics={postTopics} />
 			{articleCta && <ArticleCta cta={articleCta} position="top" />}
 			<PortableText value={postBody} />
 			{articleCta && <ArticleCta cta={articleCta} position="end" />}
@@ -239,6 +255,26 @@ cachePublicPage(Astro);
 						<span class="meta-value">{readingTime} min</span>
 					</div>
 					{
+						postTopics.some((topic) => topic.slug !== "uncategorized") && (
+							<div class="meta-block">
+								<span class="meta-label">Topics</span>
+								<div class="meta-tags">
+									{postTopics
+										.filter((topic) => topic.slug !== "uncategorized")
+										.map((topic) =>
+											topic.href ? (
+												<a href={topic.href} class="meta-tag">
+													{topic.label}
+												</a>
+											) : (
+												<span class="meta-tag">{topic.label}</span>
+											),
+										)}
+								</div>
+							</div>
+						)
+					}
+					{
 						tags.length > 0 && (
 							<div class="meta-block">
 								<span class="meta-label">Tags</span>
@@ -285,6 +321,7 @@ cachePublicPage(Astro);
 						<span>{readingTime} min read</span>
 					</div>
 					<h1 class="article-title" {...post.edit.title}>{post.data.title}</h1>
+					<PostTopics topics={postTopics} />
 					{
 						post.data.excerpt && (
 							<p class="article-excerpt" {...post.edit.excerpt}>

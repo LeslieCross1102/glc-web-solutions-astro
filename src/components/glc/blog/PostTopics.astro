@@ -1,0 +1,65 @@
+---
+interface TopicLink {
+	slug: string;
+	label: string;
+	href?: string;
+}
+
+interface Props {
+	topics: TopicLink[];
+}
+
+const HIDDEN = new Set(["uncategorized"]);
+const topics = Astro.props.topics.filter((topic) => !HIDDEN.has(topic.slug));
+---
+
+{
+	topics.length > 0 && (
+		<ul class="glc-post-topics" role="list" aria-label="Topics">
+			{topics.map((topic) => (
+				<li>
+					{topic.href ? (
+						<a href={topic.href}>{topic.label}</a>
+					) : (
+						<span>{topic.label}</span>
+					)}
+				</li>
+			))}
+		</ul>
+	)
+}
+
+<style is:global>
+	.glc-post-topics {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.375rem;
+		margin: 0 0 1.25rem;
+		padding: 0;
+		list-style: none;
+	}
+
+	.glc-post-topics li {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.glc-post-topics a,
+	.glc-post-topics span {
+		display: inline-block;
+		padding: 0.25rem 0.625rem;
+		border-radius: 999px;
+		background: #e8eef5;
+		font-size: 0.75rem;
+		font-weight: 600;
+		color: #0b57d0;
+		text-decoration: none !important;
+	}
+
+	.glc-post-topics a:hover,
+	.glc-post-topics a:focus-visible {
+		background: #0b57d0;
+		color: #fff;
+	}
+</style>

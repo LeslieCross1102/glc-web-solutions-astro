@@ -7,7 +7,7 @@ function flatten(terms: Term[]): Term[] {
 	return terms.flatMap((term) => [term, ...flatten(term.children ?? [])]);
 }
 
-/** Category archives that have posts, at the Yoast path submitted to Google Search Console. */
+/** Category topic archives that have posts, including dedicated pages for topics with more than four posts. */
 export const GET: APIRoute = async ({ site }) => {
 	const base = site ?? new URL("https://glcwebsolutions.co.uk");
 	const slugs = new Set(

@@ -41,6 +41,10 @@ export interface BlogHeading {
 /** Topics left out of the filter bar; their posts still appear under "All". */
 const HIDDEN_TOPICS = new Set(["uncategorized"]);
 
+export function topicPath(slug: string): string {
+	return `/category/${slug}/`;
+}
+
 const images: Record<string, BlogImage> = postImages;
 
 function featuredImage(slug: string, title: string, featured: unknown): BlogImage | null {
@@ -109,12 +113,12 @@ export async function loadBlog() {
 	return { posts, topics, cacheHint };
 }
 
-/** Heading, intro and document title of a category page, shared with the blog page's in-place filter. */
+/** Heading, intro and document title of a category topic page. */
 export function topicHeading(topic: BlogTopic, siteTitle: string): BlogHeading {
 	return {
 		heading: `${topic.label} articles`,
 		intro:
-			listingDescription(`/category/${topic.slug}/`) ??
+			listingDescription(topicPath(topic.slug)) ??
 			`${topic.label} articles from the GLC Web Solutions blog.`,
 		title: `${topic.label} Articles | ${siteTitle}`,
 	};

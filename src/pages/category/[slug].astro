@@ -17,6 +17,12 @@ if (!term) {
 	return Astro.redirect("/404");
 }
 
+const topicCount = blog.posts.filter((post) => post.topics.some((topic) => topic.slug === term.slug)).length;
+// Existing category archives stay reachable. New dedicated topic pages are for topics with more than four posts.
+if (topicCount === 0) {
+	return Astro.redirect("/404");
+}
+
 if (Astro.cache?.enabled) Astro.cache.set(blog.cacheHint);
 cachePublicPage(Astro);
 

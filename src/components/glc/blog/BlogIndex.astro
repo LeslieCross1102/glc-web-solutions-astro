@@ -1,5 +1,5 @@
 ---
-import type { BlogHeading, BlogPost, BlogTopicCount } from "../../../utils/blog";
+import { topicPath, type BlogHeading, type BlogPost, type BlogTopicCount } from "../../../utils/blog";
 
 interface Props {
 	posts: BlogPost[];
@@ -13,7 +13,6 @@ interface Props {
 
 const { posts, topics, headings, active, total } = Astro.props;
 const current = (active ? headings.topics[active] : headings.all) ?? { heading: "", intro: "", title: "" };
-const filterable = !active;
 
 const FEATURED_SIZES = "(max-width: 900px) 100vw, 760px";
 const CARD_SIZES = "(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 400px";
@@ -21,12 +20,12 @@ const HIDDEN_PILLS = new Set(["uncategorized"]);
 
 const dateFormat = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });
 const chips = [
-	{ slug: "", label: "All", count: total, href: "/all-posts/", ...headings.all },
-	...topics.map((topic) => ({ ...topic, href: `/category/${topic.slug}/`, ...headings.topics[topic.slug]! })),
+	{ slug: "", label: "All", count: total, href: "/all-posts/" },
+	...topics.map((topic) => ({ ...topic, href: topicPath(topic.slug) })),
 ];
 ---
 
-<div class="glc-blog" data-blog-index data-filterable={filterable ? "" : undefined}>
+<div class="glc-blog" data-blog-index>
 	<header class="glc-blog__hero">
 		<div class="glc-container">
 			<p class="glc-blog__eyebrow">The GLC Blog</p>
@@ -43,10 +42,6 @@ const chips = [
 						<a
 							class="glc-blog__chip"
 							href={chip.href}
-							data-topic={chip.slug}
-							data-heading={chip.heading}
-							data-intro={chip.intro}
-							data-title={chip.title}
 							aria-current={(active ?? "") === chip.slug ? "page" : undefined}
 						>
 							{chip.label}
@@ -56,8 +51,6 @@ const chips = [
 				))}
 			</ul>
 		</nav>
-		<p class="glc-visually-hidden" aria-live="polite" data-blog-status></p>
-
 		{posts.length === 0 ? (
 			<p class="glc-blog__empty">No articles here yet. <a href="/all-posts/">See all articles</a>.</p>
 		) : (
@@ -91,7 +84,7 @@ const chips = [
 									<ul class="glc-blog-card__topics" role="list" aria-label="Topics">
 										{post.topics.filter((topic) => !HIDDEN_PILLS.has(topic.slug)).map((topic) => (
 											<li>
-												<a href={`/category/${topic.slug}/`} data-topic={topic.slug}>{topic.label}</a>
+												<a href={topicPath(topic.slug)}>{topic.label}</a>
 											</li>
 										))}
 									</ul>
@@ -114,59 +107,6 @@ const chips = [
 		)}
 	</div>
 </div>
-
-<script>
-	const root = document.querySelector<HTMLElement>("[data-blog-index][data-filterable]");
-	if (root) {
-		const chips = [...root.querySelectorAll<HTMLAnchorElement>(".glc-blog__chip")];
-		const items = [...root.querySelectorAll<HTMLElement>(".glc-blog__item")];
-		const filters = root.querySelector<HTMLElement>("[data-blog-filters]")!;
-		const heading = root.querySelector<HTMLElement>("[data-blog-heading]")!;
-		const intro = root.querySelector<HTMLElement>("[data-blog-intro]")!;
-		const status = root.querySelector<HTMLElement>("[data-blog-status]")!;
-		const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
-
-		const apply = (topic: string) => {
-			const chip = chips.find((item) => item.dataset.topic === topic) ?? chips[0]!;
-			let shown = 0;
-			for (const item of items) {
-				const match = !topic || item.dataset.topics!.split(" ").includes(topic);
-				const featured = match && shown === 0;
-				item.hidden = !match;
-				item.classList.toggle("is-featured", featured);
-				const image = item.querySelector<HTMLImageElement>("img[srcset]");
-				if (image) image.sizes = (featured ? image.dataset.sizesFeatured : image.dataset.sizesCard) ?? "";
-				if (match) shown++;
-			}
-			for (const item of chips) {
-				if (item === chip) item.setAttribute("aria-current", "page");
-				else item.removeAttribute("aria-current");
-			}
-			heading.textContent = chip.dataset.heading ?? "";
-			intro.textContent = chip.dataset.intro ?? "";
-			document.title = chip.dataset.title ?? document.title;
-			status.textContent = `Showing ${shown} ${shown === 1 ? "article" : "articles"}`;
-		};
-
-		root.addEventListener("click", (event) => {
-			const link = (event.target as Element).closest<HTMLAnchorElement>("a[data-topic]");
-			if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-			const topic = link.dataset.topic!;
-			if (topic && !chips.some((chip) => chip.dataset.topic === topic)) return;
-			event.preventDefault();
-			if (link.href !== location.href) history.pushState({ topic }, "", link.href);
-			apply(topic);
-			if (filters.getBoundingClientRect().top < 0) {
-				filters.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth" });
-			}
-		});
-
-		addEventListener("popstate", () => {
-			const chip = chips.find((item) => new URL(item.href).pathname === location.pathname);
-			apply(chip?.dataset.topic ?? "");
-		});
-	}
-</script>
 
 <style>
 	.glc-blog {
