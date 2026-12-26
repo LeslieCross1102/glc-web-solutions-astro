@@ -1,35 +1,8 @@
 import { tradeHref, tradeLabel } from "../data/glc/trades/catalog";
 import { specialistSpecs } from "../data/glc/trades/specialists";
+import stitchExamples from "../data/glc/trades/stitch-examples.json";
 
-const CARD_SIZES = "(max-width: 480px) 59vw, (max-width: 800px) 252px, (max-width: 1100px) 284px, 343px";
-
-const alts: Record<string, string> = {
-	roofers: "Roofer replacing clay tiles on a house roof",
-	builders: "Builder laying bricks on a house extension",
-	carpenters: "Carpenter planing oak in a workshop",
-	painters: "Decorator rolling paint onto a wall",
-	locksmiths: "Locksmith fitting a brass deadlock",
-	"pest-control": "Pest control technician inspecting eaves with a torch",
-	cleaners: "Cleaner wiping an office window",
-	"window-cleaners": "Window cleaner using a water-fed pole",
-	removals: "Movers carrying a sofa to a removal van",
-	"heating-engineers": "Heating engineer servicing a boiler",
-	"kitchen-fitters": "Kitchen fitter installing shaker cabinets",
-	"bathroom-fitters": "Bathroom fitter tiling a shower wall",
-	"tree-surgeons": "Tree surgeon pruning an oak",
-	driveways: "Newly laid block-paved driveway",
-	solar: "Solar panels on a house roof",
-	dentists: "Dental surgery with a treatment chair",
-	physiotherapists: "Physiotherapist treating a patient",
-	"hair-salons": "Hairdresser cutting a client's hair",
-	"beauty-salons": "Beauty salon treatment room",
-	restaurants: "Restaurant dining room",
-	accountants: "Accountant working at a desk",
-	solicitors: "Solicitor's office",
-	"driving-instructors": "Driving instructor and learner in a car with an L plate",
-	"estate-agents": "Estate agent at a terraced house door",
-	"dog-groomers": "Dog groomer with a small dog",
-};
+type DeviceKind = "laptop" | "tablet" | "phone";
 
 interface TradeCard {
 	href: string;
@@ -37,45 +10,94 @@ interface TradeCard {
 	excerpt: string;
 	alt: string;
 	src: string;
-	srcset?: string;
 	width: number;
 	height: number;
+	device: DeviceKind;
+	urlLabel: string;
+}
+
+const devices: Record<string, DeviceKind> = {
+	electricians: "laptop",
+	pubs: "phone",
+	landscapers: "tablet",
+	roofers: "laptop",
+	builders: "tablet",
+	carpenters: "phone",
+	painters: "laptop",
+	locksmiths: "phone",
+	"pest-control": "tablet",
+	cleaners: "phone",
+	"window-cleaners": "laptop",
+	removals: "tablet",
+	"heating-engineers": "phone",
+	"kitchen-fitters": "laptop",
+	"bathroom-fitters": "tablet",
+	"tree-surgeons": "laptop",
+	driveways: "phone",
+	solar: "tablet",
+	dentists: "phone",
+	physiotherapists: "laptop",
+	"hair-salons": "tablet",
+	"beauty-salons": "phone",
+	restaurants: "laptop",
+	accountants: "tablet",
+	solicitors: "phone",
+	"driving-instructors": "laptop",
+	"estate-agents": "tablet",
+	"dog-groomers": "phone",
+};
+
+const mockupSize: Record<DeviceKind, { width: number; height: number }> = {
+	laptop: { width: 1280, height: 800 },
+	tablet: { width: 820, height: 1024 },
+	phone: { width: 500, height: 844 },
+};
+
+function mockupSrc(key: string, device: DeviceKind): string {
+	if (device === "tablet") return `/glc/assets/images/trades/mockups/${key}-website-home-tablet.webp`;
+	if (device === "phone") return `/glc/assets/images/trades/mockups/${key}-website-home-mobile.webp`;
+	return `/glc/assets/images/trades/mockups/${key}-website-home.webp`;
+}
+
+function urlLabel(key: string): string {
+	return (stitchExamples as Record<string, { urlLabel: string }>)[key]?.urlLabel ?? `${key}.co.uk`;
+}
+
+function mockupCard(key: string, href: string, title: string, excerpt: string): TradeCard {
+	const device = devices[key] ?? "laptop";
+	const size = mockupSize[device];
+	return {
+		href,
+		title,
+		excerpt,
+		alt: `Example website design for ${title.toLowerCase()}`,
+		src: mockupSrc(key, device),
+		width: size.width,
+		height: size.height,
+		device,
+		urlLabel: urlLabel(key),
+	};
 }
 
 const existingCards: TradeCard[] = [
-	{
-		href: "/services/website-design-for-electricians/",
-		title: "Electricians",
-		excerpt: "Call-outs, quotes and local search for NICEIC electricians.",
-		alt: "Example website design for electricians",
-		src: "/glc/assets/images/electricians/electrician-website-hero-desktop.webp",
-		srcset:
-			"/glc/assets/images/electricians/electrician-website-hero-desktop-w64.webp 64w, /glc/assets/images/electricians/electrician-website-hero-desktop-w80.webp 80w, /glc/assets/images/electricians/electrician-website-hero-desktop-w96.webp 96w, /glc/assets/images/electricians/electrician-website-hero-desktop-w128.webp 128w, /glc/assets/images/electricians/electrician-website-hero-desktop-w160.webp 160w, /glc/assets/images/electricians/electrician-website-hero-desktop-w200.webp 200w, /glc/assets/images/electricians/electrician-website-hero-desktop-w240.webp 240w, /glc/assets/images/electricians/electrician-website-hero-desktop-w280.webp 280w, /glc/assets/images/electricians/electrician-website-hero-desktop-w320.webp 320w, /glc/assets/images/electricians/electrician-website-hero-desktop-w400.webp 400w, /glc/assets/images/electricians/electrician-website-hero-desktop-w480.webp 480w, /glc/assets/images/electricians/electrician-website-hero-desktop.webp 557w",
-		width: 557,
-		height: 379,
-	},
-	{
-		href: "/services/website-design-for-pubs/",
-		title: "Pubs",
-		excerpt: "Menus, events and bookings so you can stay behind the bar.",
-		alt: "Example website design for pubs",
-		src: "/glc/assets/images/pubs/pub-photo-hearth.webp",
-		srcset:
-			"/glc/assets/images/pubs/pub-photo-hearth-w64.webp 64w, /glc/assets/images/pubs/pub-photo-hearth-w80.webp 80w, /glc/assets/images/pubs/pub-photo-hearth-w96.webp 96w, /glc/assets/images/pubs/pub-photo-hearth-w128.webp 128w, /glc/assets/images/pubs/pub-photo-hearth-w160.webp 160w, /glc/assets/images/pubs/pub-photo-hearth-w200.webp 200w, /glc/assets/images/pubs/pub-photo-hearth-w240.webp 240w, /glc/assets/images/pubs/pub-photo-hearth-w280.webp 280w, /glc/assets/images/pubs/pub-photo-hearth-w320.webp 320w, /glc/assets/images/pubs/pub-photo-hearth-w400.webp 400w, /glc/assets/images/pubs/pub-photo-hearth-w480.webp 480w, /glc/assets/images/pubs/pub-photo-hearth-w560.webp 560w, /glc/assets/images/pubs/pub-photo-hearth-w640.webp 640w, /glc/assets/images/pubs/pub-photo-hearth-w720.webp 720w",
-		width: 1536,
-		height: 1024,
-	},
-	{
-		href: "/services/website-design-for-landscape-gardeners/",
-		title: "Landscape gardeners",
-		excerpt: "Galleries, estimators and consultations for garden businesses.",
-		alt: "Example website design for landscape gardeners",
-		src: "/glc/assets/images/landscapers/garden-photo-dusk.webp",
-		srcset:
-			"/glc/assets/images/landscapers/garden-photo-dusk-w64.webp 64w, /glc/assets/images/landscapers/garden-photo-dusk-w80.webp 80w, /glc/assets/images/landscapers/garden-photo-dusk-w96.webp 96w, /glc/assets/images/landscapers/garden-photo-dusk-w128.webp 128w, /glc/assets/images/landscapers/garden-photo-dusk-w160.webp 160w, /glc/assets/images/landscapers/garden-photo-dusk-w200.webp 200w, /glc/assets/images/landscapers/garden-photo-dusk-w240.webp 240w, /glc/assets/images/landscapers/garden-photo-dusk-w280.webp 280w, /glc/assets/images/landscapers/garden-photo-dusk-w320.webp 320w, /glc/assets/images/landscapers/garden-photo-dusk-w400.webp 400w, /glc/assets/images/landscapers/garden-photo-dusk-w480.webp 480w, /glc/assets/images/landscapers/garden-photo-dusk-w560.webp 560w, /glc/assets/images/landscapers/garden-photo-dusk-w640.webp 640w, /glc/assets/images/landscapers/garden-photo-dusk-w720.webp 720w",
-		width: 1536,
-		height: 1024,
-	},
+	mockupCard(
+		"electricians",
+		"/services/website-design-for-electricians/",
+		"Electricians",
+		"Call-outs, quotes and local search for NICEIC electricians.",
+	),
+	mockupCard(
+		"pubs",
+		"/services/website-design-for-pubs/",
+		"Pubs",
+		"Menus, events and bookings so you can stay behind the bar.",
+	),
+	mockupCard(
+		"landscapers",
+		"/services/website-design-for-landscape-gardeners/",
+		"Landscape gardeners",
+		"Galleries, estimators and consultations for garden businesses.",
+	),
 ];
 
 function sentence(value: string): string {
@@ -87,24 +109,38 @@ function sentence(value: string): string {
 function specialistCards(): TradeCard[] {
 	return specialistSpecs.map((spec) => {
 		const title = tradeLabel(spec.key);
-		return {
-			href: tradeHref(spec.key),
-			title,
-			excerpt: sentence(spec.faqFocus),
-			alt: alts[spec.key] ?? title,
-			src: `/glc/assets/images/trades/${spec.slug}.webp`,
-			width: 960,
-			height: 600,
-		};
+		return mockupCard(spec.key, tradeHref(spec.key), title, sentence(spec.faqFocus));
 	});
+}
+
+function deviceHtml(card: TradeCard): string {
+	const img = `<img width="${card.width}" height="${card.height}" class="glc-home-blog-card__image" src="${escapeAttr(card.src)}" alt="${escapeAttr(card.alt)}" loading="lazy" decoding="async" />`;
+	if (card.device === "laptop") {
+		return `<span class="glc-device glc-device--laptop">
+			<span class="glc-device__chrome">
+				<span class="glc-device__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+				<span class="glc-device__url">${escapeText(card.urlLabel)}</span>
+			</span>
+			<span class="glc-device__screen">${img}</span>
+		</span>`;
+	}
+	if (card.device === "tablet") {
+		return `<span class="glc-device glc-device--tablet">
+			<span class="glc-device__camera" aria-hidden="true"></span>
+			<span class="glc-device__screen">${img}</span>
+		</span>`;
+	}
+	return `<span class="glc-device glc-device--phone">
+		<span class="glc-device__notch" aria-hidden="true"></span>
+		<span class="glc-device__screen">${img}</span>
+	</span>`;
 }
 
 function cardHtml(card: TradeCard): string {
 	const href = escapeAttr(card.href);
-	const srcset = card.srcset ? ` srcset="${escapeAttr(card.srcset)}" sizes="${CARD_SIZES}"` : "";
-	return `<article class="glc-home-blog-card glc-home-trades__card" data-glc-carousel-card>
-	<a class="glc-home-blog-card__media" href="${href}">
-		<img${srcset} width="${card.width}" height="${card.height}" class="glc-home-blog-card__image" src="${escapeAttr(card.src)}" alt="${escapeAttr(card.alt)}" loading="lazy" decoding="async" />
+	return `<article class="glc-home-blog-card glc-home-trades__card glc-home-trades__card--${card.device}" data-glc-carousel-card data-glc-device="${card.device}">
+	<a class="glc-home-blog-card__media glc-home-trades__media" href="${href}">
+		${deviceHtml(card)}
 	</a>
 	<div class="glc-home-blog-card__body">
 		<span class="glc-eyebrow glc-eyebrow--micro">Website design for</span>

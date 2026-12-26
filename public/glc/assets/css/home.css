@@ -1206,6 +1206,156 @@
 	background-color: var(--glc-surface-container-lowest);
 }
 
+.glc-home-trades__media {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	aspect-ratio: 5 / 4;
+	padding: 0.9rem 0.85rem 0.75rem;
+	background:
+		radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.72), transparent 46%),
+		var(--glc-surface-container-high);
+}
+
+.glc-home-trades__media .glc-device {
+	pointer-events: none;
+}
+
+.glc-home-trades__media .glc-device--laptop {
+	width: 100%;
+	background: #1b1d22;
+	border-radius: 0.9rem;
+	box-shadow: 0 22px 48px rgba(15, 23, 42, 0.18);
+	overflow: hidden;
+	border: 1px solid rgba(15, 23, 42, 0.2);
+}
+
+.glc-home-trades__media .glc-device__chrome {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	padding: 0.45rem 0.7rem;
+	background: #262830;
+}
+
+.glc-home-trades__media .glc-device__dots {
+	display: flex;
+	gap: 0.28rem;
+}
+
+.glc-home-trades__media .glc-device__dots i {
+	width: 0.45rem;
+	height: 0.45rem;
+	border-radius: 50%;
+	background: #5c6370;
+	display: block;
+}
+
+.glc-home-trades__media .glc-device__dots i:first-child {
+	background: #ff6b6b;
+}
+
+.glc-home-trades__media .glc-device__dots i:nth-child(2) {
+	background: #ffd166;
+}
+
+.glc-home-trades__media .glc-device__dots i:nth-child(3) {
+	background: #6bd46b;
+}
+
+.glc-home-trades__media .glc-device__url {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	text-align: center;
+	font-size: 0.7rem;
+	letter-spacing: 0.02em;
+	color: #9aa3b2;
+	background: #14161c;
+	border-radius: 999px;
+	padding: 0.2rem 0.7rem;
+}
+
+.glc-home-trades__media .glc-device--laptop .glc-device__screen {
+	display: block;
+	aspect-ratio: 16 / 10.2;
+	overflow: hidden;
+	background: #0b1220;
+}
+
+.glc-home-trades__media .glc-device--tablet {
+	width: min(72%, 13.5rem);
+	background: #111318;
+	border-radius: 1.15rem;
+	padding: 0.7rem 0.45rem 0.8rem;
+	box-shadow: 0 18px 40px rgba(15, 23, 42, 0.24);
+	border: 1px solid rgba(15, 23, 42, 0.4);
+}
+
+.glc-home-trades__media .glc-device__camera {
+	display: block;
+	width: 0.42rem;
+	height: 0.42rem;
+	margin: 0 auto 0.4rem;
+	border-radius: 50%;
+	background: #05060a;
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.glc-home-trades__media .glc-device--tablet .glc-device__screen {
+	display: block;
+	aspect-ratio: 3 / 4;
+	overflow: hidden;
+	border-radius: 0.7rem;
+	background: #0b1220;
+}
+
+.glc-home-trades__media .glc-device--phone {
+	width: min(46%, 8.6rem);
+	background: #0c0e13;
+	border-radius: 1.65rem;
+	padding: 0.7rem 0.45rem 0.85rem;
+	box-shadow: 0 18px 40px rgba(15, 23, 42, 0.28);
+	border: 1px solid rgba(15, 23, 42, 0.45);
+}
+
+.glc-home-trades__media .glc-device__notch {
+	display: block;
+	width: 34%;
+	height: 0.55rem;
+	margin: 0 auto 0.45rem;
+	background: #05060a;
+	border-radius: 999px;
+}
+
+.glc-home-trades__media .glc-device--phone .glc-device__screen {
+	display: block;
+	aspect-ratio: 9 / 17.2;
+	overflow: hidden;
+	border-radius: 1rem;
+	background: #0b1220;
+}
+
+.glc-home-trades__media .glc-device__screen img,
+.glc-home-trades .glc-home-blog-card:hover .glc-home-trades__media img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: top center;
+	transform: none;
+}
+
+.glc-home-trades .glc-home-blog-card:hover .glc-home-trades__media .glc-device {
+	transform: translateY(-2px);
+}
+
+.glc-home-trades__media .glc-device {
+	transition: transform 700ms var(--glc-ease);
+}
+
 /* ---------------------------------------------------------------------------
  * Client examples — three-up track that scrolls when there are more items
  * ------------------------------------------------------------------------ */
