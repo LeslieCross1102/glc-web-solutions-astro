@@ -1,8 +1,7 @@
 import { tradeHref, tradeLabel } from "../data/glc/trades/catalog";
 import { specialistSpecs } from "../data/glc/trades/specialists";
-import stitchExamples from "../data/glc/trades/stitch-examples.json";
 
-type DeviceKind = "laptop" | "tablet" | "phone";
+type DeviceKind = "laptop" | "tablet" | "phone" | "mixed";
 
 interface TradeCard {
 	href: string;
@@ -13,11 +12,10 @@ interface TradeCard {
 	width: number;
 	height: number;
 	device: DeviceKind;
-	urlLabel: string;
 }
 
 const devices: Record<string, DeviceKind> = {
-	electricians: "laptop",
+	electricians: "mixed",
 	pubs: "phone",
 	landscapers: "tablet",
 	roofers: "laptop",
@@ -28,54 +26,51 @@ const devices: Record<string, DeviceKind> = {
 	"pest-control": "tablet",
 	cleaners: "phone",
 	"window-cleaners": "laptop",
-	removals: "tablet",
+	removals: "mixed",
 	"heating-engineers": "phone",
 	"kitchen-fitters": "laptop",
 	"bathroom-fitters": "tablet",
-	"tree-surgeons": "laptop",
+	"tree-surgeons": "mixed",
 	driveways: "phone",
 	solar: "tablet",
 	dentists: "phone",
 	physiotherapists: "laptop",
 	"hair-salons": "tablet",
 	"beauty-salons": "phone",
-	restaurants: "laptop",
+	restaurants: "mixed",
 	accountants: "tablet",
 	solicitors: "phone",
 	"driving-instructors": "laptop",
 	"estate-agents": "tablet",
-	"dog-groomers": "phone",
+	"dog-groomers": "mixed",
 };
 
-const mockupSize: Record<DeviceKind, { width: number; height: number }> = {
-	laptop: { width: 1280, height: 800 },
-	tablet: { width: 820, height: 1024 },
-	phone: { width: 500, height: 844 },
-};
+const SHOT_WIDTH = 1120;
+const SHOT_HEIGHT = 896;
 
 function mockupSrc(key: string, device: DeviceKind): string {
-	if (device === "tablet") return `/glc/assets/images/trades/mockups/${key}-website-home-tablet.webp`;
-	if (device === "phone") return `/glc/assets/images/trades/mockups/${key}-website-home-mobile.webp`;
-	return `/glc/assets/images/trades/mockups/${key}-website-home.webp`;
+	return `/glc/assets/images/trades/mockups/devices/${key}-${device}.webp`;
 }
 
-function urlLabel(key: string): string {
-	return (stitchExamples as Record<string, { urlLabel: string }>)[key]?.urlLabel ?? `${key}.co.uk`;
+function deviceAlt(title: string, device: DeviceKind): string {
+	const name = title.toLowerCase();
+	if (device === "laptop") return `Example website design for ${name} on a laptop`;
+	if (device === "tablet") return `Example website design for ${name} on a tablet`;
+	if (device === "phone") return `Example website design for ${name} on a phone`;
+	return `Example website design for ${name} on laptop, tablet and phone`;
 }
 
 function mockupCard(key: string, href: string, title: string, excerpt: string): TradeCard {
 	const device = devices[key] ?? "laptop";
-	const size = mockupSize[device];
 	return {
 		href,
 		title,
 		excerpt,
-		alt: `Example website design for ${title.toLowerCase()}`,
+		alt: deviceAlt(title, device),
 		src: mockupSrc(key, device),
-		width: size.width,
-		height: size.height,
+		width: SHOT_WIDTH,
+		height: SHOT_HEIGHT,
 		device,
-		urlLabel: urlLabel(key),
 	};
 }
 
@@ -113,34 +108,11 @@ function specialistCards(): TradeCard[] {
 	});
 }
 
-function deviceHtml(card: TradeCard): string {
-	const img = `<img width="${card.width}" height="${card.height}" class="glc-home-blog-card__image" src="${escapeAttr(card.src)}" alt="${escapeAttr(card.alt)}" loading="lazy" decoding="async" />`;
-	if (card.device === "laptop") {
-		return `<span class="glc-device glc-device--laptop">
-			<span class="glc-device__chrome">
-				<span class="glc-device__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-				<span class="glc-device__url">${escapeText(card.urlLabel)}</span>
-			</span>
-			<span class="glc-device__screen">${img}</span>
-		</span>`;
-	}
-	if (card.device === "tablet") {
-		return `<span class="glc-device glc-device--tablet">
-			<span class="glc-device__camera" aria-hidden="true"></span>
-			<span class="glc-device__screen">${img}</span>
-		</span>`;
-	}
-	return `<span class="glc-device glc-device--phone">
-		<span class="glc-device__notch" aria-hidden="true"></span>
-		<span class="glc-device__screen">${img}</span>
-	</span>`;
-}
-
 function cardHtml(card: TradeCard): string {
 	const href = escapeAttr(card.href);
 	return `<article class="glc-home-blog-card glc-home-trades__card glc-home-trades__card--${card.device}" data-glc-carousel-card data-glc-device="${card.device}">
 	<a class="glc-home-blog-card__media glc-home-trades__media" href="${href}">
-		${deviceHtml(card)}
+		<img width="${card.width}" height="${card.height}" class="glc-home-blog-card__image" src="${escapeAttr(card.src)}" alt="${escapeAttr(card.alt)}" loading="lazy" decoding="async" />
 	</a>
 	<div class="glc-home-blog-card__body">
 		<span class="glc-eyebrow glc-eyebrow--micro">Website design for</span>
